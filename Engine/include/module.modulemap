@@ -1,0 +1,4 @@
+module ArgonCore [system] {
+    header "argon_core.h"
+    export *
+}

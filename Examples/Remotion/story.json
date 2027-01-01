@@ -1,0 +1,11 @@
+{
+  "name": "MOTION NOTES",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "scenes": [
+    {"title": "Every orbit starts with a nudge.", "seconds": 2.4, "accent": "#91ebce"},
+    {"title": "Every rhythm needs a pause.", "seconds": 2.8, "accent": "#ffc287"},
+    {"title": "Where do you begin?", "seconds": 2.4, "accent": "#b8acff"}
+  ]
+}

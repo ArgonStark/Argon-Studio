@@ -1,0 +1,11 @@
+[package]
+name = "argon-studio-core"
+version = "0.2.0"
+edition = "2021"
+rust-version = "1.77"
+description = "Shared media analysis and timing engine for Argon Studio"
+publish = false
+
+[lib]
+name = "argon_core"
+crate-type = ["staticlib", "rlib", "cdylib"]

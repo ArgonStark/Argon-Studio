@@ -1,0 +1,380 @@
+import AppKit
+import SwiftUI
+
+@main @MainActor final class Application: NSObject, NSApplicationDelegate {
+  static let shared = Application()
+  var window: NSWindow!
+  var studio: Studio!
+  private var pendingDocument: URL?
+  func application(_ sender: NSApplication, open urls: [URL]) {
+    guard let file = urls.first(where: { $0.isFileURL && $0.pathExtension.lowercased() == "argon" })
+    else { return }
+    guard let studio else {
+      pendingDocument = file
+      return
+    }
+    guard !studio.test else { return }
+    if studio.busy {
+      studio.error = "Finish the active task before opening another project."
+      return
+    }
+    window.makeKeyAndOrderFront(nil)
+    studio.loadDocument(file)
+    if urls.count > 1 {
+      studio.status = "Opened the first document. Use File → Open for another project."
+    }
+  }
+  static func main() {
+    let app = NSApplication.shared
+    app.delegate = shared
+    app.setActivationPolicy(.regular)
+    app.run()
+  }
+  func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
+  func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+    if studio.busy || studio.rendering != nil {
+      let alert = NSAlert()
+      alert.messageText = "Stop active tasks and quit?"
+      alert.informativeText =
+        "Unfinished exports will be lost. Remote jobs may continue and incur charges."
+      alert.addButton(withTitle: "Keep working")
+      alert.addButton(withTitle: "Quit")
+      if alert.runModal() == .alertFirstButtonReturn { return .terminateCancel }
+    }
+    if !studio.test && studio.dirty {
+      do { try studio.flush() } catch {
+        let alert = NSAlert()
+        alert.messageText = "Could not save the current project"
+        alert.informativeText = error.localizedDescription
+        alert.addButton(withTitle: "Keep working")
+        alert.addButton(withTitle: "Quit without saving")
+        if alert.runModal() == .alertFirstButtonReturn { return .terminateCancel }
+      }
+    }
+    return .terminateNow
+  }
+  func applicationWillTerminate(_ note: Notification) {
+    if !studio.test { try? studio.flush() }
+    studio.stop()
+    studio.renderRunner?.cancel()
+    studio.invalidate()
+  }
+  func applicationDidFinishLaunching(_ note: Notification) {
+    let check = CommandLine.arguments.contains("--studio-check")
+    studio = Studio(test: check)
+    let host = NSHostingView(rootView: Root().environmentObject(studio))
+    window = NSWindow(
+      contentRect: NSRect(x: 0, y: 0, width: 1430, height: 885),
+      styleMask: [.titled, .resizable, .closable, .miniaturizable], backing: .buffered, defer: false
+    )
+    window.title = "Argon Studio"
+    window.titlebarAppearsTransparent = true
+    window.isReleasedWhenClosed = false
+    window.appearance = NSAppearance(named: .darkAqua)
+    window.backgroundColor = NSColor(calibratedWhite: 0.11, alpha: 1)
+    window.contentView = host
+    window.minSize = NSSize(width: 1100, height: 750)
+    let screen = (NSScreen.main?.visibleFrame.size ?? CGSize(width: 1440, height: 900))
+    window.setContentSize(
+      NSSize(width: min(screen.width - 25, 1520), height: min(screen.height - 45, 940)))
+    window.center()
+    window.setFrameAutosaveName(check ? "Test Window" : "Studio Window")
+    menu()
+    window.makeKeyAndOrderFront(nil)
+    if check {
+      Task { await self.check(host) }
+    } else {
+      NSApp.activate(ignoringOtherApps: true)
+      if let pending = pendingDocument {
+        pendingDocument = nil
+        application(NSApp, open: [pending])
+      }
+    }
+  }
+  func check(_ v: NSView) async {
+    do {
+      guard studio.library.count >= 419,
+        studio.library.allSatisfy({
+          $0.demo.beats.count == 3 && $0.poster != nil && $0.movie != nil
+        })
+      else { throw Failure("Missing creative library") }
+      let dir = URL(fileURLWithPath: CommandLine.arguments.last!)
+      studio.checkFolder = dir
+      for i in 0...22 {
+        if i == 6 {
+          studio.setBoard(
+            Storyboard.local("یک ریلز ۱۵ ثانیه‌ای فارسی از غروب با رنگ گرم بساز", project: studio.p))
+          precondition(studio.p.storyboard?.ratio == "9:16" && studio.p.storyboard?.length == 15)
+          studio.creativePrompt = studio.p.storyboard!.brief
+          studio.sourceMode = 2
+        } else if i == 20 {
+          studio.openEpisode(.demo)
+          studio.episodeForm = ContentBrief(
+            kind: .demo, subject: "A board in three steps", opening: "Start with the finished cut.",
+            facts: "Open your project.\nChoose a clip.\nAdd a caption.",
+            closing: "Try it on your next edit.", runtime: 20, ratio: "16:9",
+            audience: "Independent creators", narrate: false, effects: true)
+        } else if i == 21 {
+          studio.makeEpisode(false)
+          guard studio.p.storyboard?.shots.count == 5 else {
+            throw Failure("Episode was not prepared.")
+          }
+        } else if i == 22 {
+          studio.boardTimeline(append: false)
+          precondition(studio.page == 10 && studio.p.fit && studio.cueList.count == 2)
+          studio.planEffects = true
+          studio.openSound(captions: studio.p.visibleCaptions)
+          studio.p.soundNotes =
+            "A calm voice for the walkthrough. Add a soft tap on each action and leave the opening quiet."
+          studio.voiceOptions.service = .router
+          studio.soundModel = "Codex"
+          guard studio.cueList.count == 7 else { throw Failure("Sound draft incomplete.") }
+          print("Project use cases, sound cues and screen framing OK")
+        } else if i >= 18 {
+          studio.page = 9
+          studio.community.load()
+          while studio.community.syncing { try await Task.sleep(nanoseconds: 50_000_000) }
+          guard let snapshot = studio.community.snapshot, snapshot.catalog.library.count >= 419,
+            snapshot.catalog.styles.count >= 40
+          else { throw Failure("Missing community catalog") }
+          if i == 19 {
+            studio.community.group = "Persian hooks"
+            studio.community.chosen = "persian-mistake"
+            let card = snapshot.catalog.styles.first { $0.id == "orbit-identity" }!
+            _ = try await studio.community.io.asset(card, video: true, source: nil)
+            print("Offline Community Prompts and custom video OK")
+          }
+        } else if i == 17 {
+          studio.p.tag(studio.p.media[0], text: "hero, eclipse")
+          studio.manage("Assets")
+        } else if i >= 14 {
+          if i == 14 {
+            studio.p.variants = CutVariant.drafts(
+              topic: "Earth", persian: false, goal: "Discussion")
+            studio.p.metrics = [
+              Metric(label: "Demo · Opening A", views: 1120, shares: 47, seconds: 7),
+              Metric(label: "Demo · Opening B", views: 950, shares: 56, seconds: 11),
+            ]
+            studio.variantCovers(studio.p.variants)
+            while studio.busy { try await Task.sleep(nanoseconds: 50_000_000) }
+            guard studio.testFrames.count == 3 else {
+              throw Failure(studio.error ?? "Missing variant frames.")
+            }
+            let jobs = try studio.prepareJobs(
+              DeliveryRecipe.presets[3], variants: studio.p.variants, folder: dir)
+            precondition(
+              jobs.count == 9 && jobs[0].project.ratio == "9:16" && jobs[1].project.ratio == "4:5"
+                && jobs[2].project.ratio == "16:9")
+            studio.recipe = DeliveryRecipe.presets[3]
+          }
+          studio.deliverySection = ["Versions", "Workflows", "Results"][i - 14]
+          studio.manage("Delivery")
+        } else if i == 13 {
+          studio.openLanguages()
+        } else if i == 12 {
+          studio.page = 0
+          studio.choose(2)
+          studio.guide = PlatformGuide.all[1]
+          studio.overlayGuide = true
+          studio.p.ratio = "9:16"
+          studio.p.position = 0.66
+          studio.fitCaptions()
+          studio.inspector = 1
+        } else if i == 11 {
+          studio.openMotion()
+        } else if i > 6 {
+          if i == 7 {
+            var sample = Project.demo()
+            sample.brandName = "Orbital"
+            sample.phase = "Editing"
+            sample.brief =
+              "Travel from the launch pad to the edge of our solar system in 30 seconds."
+            sample.tasks = [Commitment(title: "Review opening shot", destination: "Shorts")]
+            sample.cast = [
+              Persona(
+                name: "Mission lead", silhouette: "Reflective helmet and a gold-tinted visor.",
+                wardrobe: "White flight suit with dark blue gloves.", reference: sample.media[1].id)
+            ]
+            studio.p = sample
+            try studio.flush()
+            try studio.store.write(sample.asKit, id: UUID(), kind: .brand)
+            var mini = sample.copyForReuse(title: "Ice & light")
+            mini.clips = [mini.clips[3]]
+            mini.ratio = "9:16"
+            mini.phase = "Review"
+            try studio.store.write(mini, id: UUID())
+            try studio.store.write(
+              mini, id: UUID(), kind: .version, title: "Short opening", owner: studio.activeID)
+            mini.name = "Northern skies"
+            mini.clips = [sample.clips[5]]
+            mini.phase = "Ready"
+            try studio.store.write(mini, id: UUID())
+          }
+          studio.manage(["Projects", "Brand kits", "Characters", "Calendar"][i - 7])
+        } else {
+          studio.page = i
+        }
+        try await Task.sleep(nanoseconds: 700_000_000)
+        v.layoutSubtreeIfNeeded()
+        guard let rep = v.bitmapImageRepForCachingDisplay(in: v.bounds) else {
+          throw Failure("Snapshot failed")
+        }
+        v.cacheDisplay(in: v.bounds, to: rep)
+        try rep.representation(using: .png, properties: [:])!.write(
+          to: dir.appendingPathComponent("Native-\(i).png"))
+      }
+      let localFX = studio.cueList.filter { $0.kind == .effect }
+      studio.submitSounds(localFX, options: studio.voiceOptions, requests: [:])
+      while studio.busy { try await Task.sleep(nanoseconds: 50_000_000) }
+      guard studio.p.sounds.count == 2,
+        studio.p.sounds.allSatisfy({ $0.role == "Effect" && !$0.peaks.isEmpty })
+      else { throw Failure(studio.error ?? "Effects missing.") }
+      studio.submitSounds([localFX[1]], options: studio.voiceOptions, requests: [:])
+      while studio.busy { try await Task.sleep(nanoseconds: 50_000_000) }
+      precondition(studio.p.sounds.count == 2)
+      print("Sound studio generates and replaces an individual effect")
+      studio.p = Project.demo()
+      let sample = MachineSample()
+      guard sample.memory > 0, sample.free > 0 else { throw Failure("System sample unavailable") }
+      print("System metrics OK · GPU", sample.gpu, sample.percent as Any)
+      for kit in EngineKit.allCases {
+        let data = try kit.payload(studio.p, edge: 540, seconds: 1, samples: 3)
+        let dst = dir.appendingPathComponent(UUID().uuidString)
+        try kit.export(dst, code: kit.code, config: data, buildWith: nil)
+        guard fm.fileExists(atPath: dst.appendingPathComponent(kit.entry).path) else {
+          throw Failure("Kit missing code")
+        }
+      }
+      print("Engine project generation OK")
+      studio.overlayGuide = false
+      studio.p.ratio = "16:9"
+      let cache = QuickPlayer()
+      await cache.refresh(project: studio.p, shot: 1)
+      guard let preview = cache.view, preview.isMuted else {
+        throw Failure("Shot proxy failed · " + cache.issue)
+      }
+      for _ in 0..<60 where preview.currentItem?.status != .readyToPlay {
+        try await Task.sleep(nanoseconds: 50_000_000)
+      }
+      guard preview.currentItem?.status == .readyToPlay else {
+        throw Failure(
+          "Preview cannot play · "
+            + (preview.currentItem?.error?.localizedDescription ?? "AVPlayer not ready"))
+      }
+      cache.clear()
+      print("Muted live shot loop OK")
+      studio.choose(2)
+      studio.page = 0
+      studio.inspector = 1
+      studio.splitHere()
+      precondition(studio.p.clips.count == 7)
+      studio.undo()
+      precondition(studio.p.clips.count == 6)
+      studio.redo()
+      precondition(studio.p.clips.count == 7)
+      var q = Project.demo()
+      q.clips = Array(q.clips.prefix(1))
+      q.clips[0].seconds = 0.9
+      let jobs = (0..<2).map { i in
+        OutputJob(
+          project: q, folder: dir.appendingPathComponent(UUID().uuidString), all: ["16:9"],
+          size: 360, loopSeconds: i == 0 ? 0.15 : nil, titleCard: i == 0 ? "Opening A" : nil)
+      }
+      studio.queue = jobs
+      studio.processQueue()
+      while studio.rendering != nil { try await Task.sleep(nanoseconds: 100_000_000) }
+      guard studio.renderLog.count == 2, studio.renderLog.allSatisfy({ $0.hasPrefix("Complete") })
+      else { throw Failure(studio.renderLog.joined()) }
+      for job in jobs {
+        let review = try String(
+          contentsOf: job.folder.appendingPathComponent("Video-16x9.review.txt"), encoding: .utf8)
+        precondition(review.contains("Review notes"))
+      }
+      for suffix in ["loop.mp4", "loop.srt", "title.jpg"] {
+        guard
+          fm.fileExists(atPath: jobs[0].folder.appendingPathComponent("Video-16x9." + suffix).path)
+        else { throw Failure("Missing delivery " + suffix) }
+      }
+      print("Render queue, 9 variant targets, title, loop and review reports OK")
+      studio.compare()
+      while studio.busy { try await Task.sleep(nanoseconds: 100_000_000) }
+      guard studio.comparisons.count == 2 else { throw Failure(studio.error ?? "A/B test failed") }
+      studio.showing = false
+      studio.page = 0
+      studio.animatic("First shot\nنمای دوم")
+      precondition(studio.p.clips.count == 2)
+      let folder = dir.appendingPathComponent(UUID().uuidString)
+      try studio.p.package(at: folder)
+      let audit = try JSONDecoder().decode(
+        Project.self, from: Data(contentsOf: folder.appendingPathComponent("Project.argon")))
+      precondition(audit.clips.count == 2)
+      print("A/B frame render, animatic and portable archive OK")
+      studio.history.add("Test", "سلام", "Demo")
+      precondition(studio.history.read("سلام").count == 1)
+      print(
+        "NATIVE CHECK PASS \(studio.library.count) entries, native screens, undo/redo and journal")
+      exit(0)
+    } catch {
+      print(error.localizedDescription)
+      exit(1)
+    }
+  }
+  func menu() {
+    let main = NSMenu()
+    func submenu(_ name: String) -> NSMenu {
+      let top = main.addItem(withTitle: name, action: nil, keyEquivalent: "")
+      let m = NSMenu(title: name)
+      top.submenu = m
+      return m
+    }
+    func add(_ m: NSMenu, _ title: String, _ key: String, _ selector: Selector) {
+      m.addItem(withTitle: title, action: selector, keyEquivalent: key)
+    }
+    let a = submenu("Argon Studio")
+    add(a, "About Argon Studio", "", #selector(NSApplication.orderFrontStandardAboutPanel(_:)))
+    add(a, "Hide Argon Studio", "h", #selector(NSApplication.hide(_:)))
+    add(a, "Quit Argon Studio", "q", #selector(NSApplication.terminate(_:)))
+    let file = submenu("File")
+    for (idx, title) in [
+      "New project", "Open…", "Save", "Save as…", "Import media…", "Export…", "Project details",
+      "Show local data", "Undo timeline", "Redo timeline", "Creative tools",
+      "Projects and versions",
+    ].enumerated() {
+      let item = file.addItem(
+        withTitle: title, action: #selector(action(_:)),
+        keyEquivalent: ["n", "o", "s", "S", "i", "e", "p", "", "z", "Z", "k", "t"][idx])
+      item.target = self
+      item.tag = idx
+    }
+    let edit = submenu("Edit")
+    add(edit, "Cut", "x", #selector(NSText.cut(_:)))
+    add(edit, "Copy", "c", #selector(NSText.copy(_:)))
+    add(edit, "Paste", "v", #selector(NSText.paste(_:)))
+    add(edit, "Select All", "a", #selector(NSText.selectAll(_:)))
+    let w = submenu("Window")
+    add(w, "Minimize", "m", #selector(NSWindow.miniaturize(_:)))
+    add(w, "Close", "w", #selector(NSWindow.performClose(_:)))
+    NSApp.windowsMenu = w
+    NSApp.mainMenu = main
+  }
+  @objc func action(_ sender: NSMenuItem) {
+    let s = studio!
+    guard !s.busy, !s.showing else { return }
+    switch sender.tag {
+    case 0:
+      s.new(Project())
+      s.page = 4
+    case 1: s.open()
+    case 2: s.save()
+    case 3: s.save(as: true)
+    case 4: s.importFiles()
+    case 5: if !s.p.clips.isEmpty { s.present("Export") }
+    case 6: s.present("Project")
+    case 7: NSWorkspace.shared.open(support)
+    case 8: s.undo()
+    case 9: s.redo()
+    case 11: s.manage()
+    default: s.present("Desk")
+    }
+  }
+}

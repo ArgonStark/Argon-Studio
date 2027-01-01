@@ -1,0 +1,84 @@
+# Argon Studio
+
+Make a video about something you built. Start with a short brief and your own screen recordings, shape the shots on a timeline, then export a captioned cut with narration, covers and credits.
+
+[Watch the silent product tour](Prompts/media/studio-feature-demo.mp4) · [Browse community prompts](Prompts/README.md) · [Build on macOS](#build-on-macos) · [Contribute](CONTRIBUTING.md)
+
+![Argon Studio on macOS with a sample sequence on the timeline](Documentation/Images/editor.jpg)
+
+## Try a first edit
+
+In **Create → Project content**, choose **Feature demo**. Import a recording of a change someone can see. Use a test account and hide notifications. Enter one confirmed step per line or select a few lines from a README using **From notes**. Choose **Build local storyboard** to try the edit offline, or **Use in Director** to review a prompt before sending it to a connected model.
+
+> Make a 20-second feature demo for a first-time visitor. Open on the finished board. Show where to add a column, drag one card into it, then hold the result for two seconds. Keep the whole interface visible. Use only my recording. Preserve its speech and add one quiet tap.
+
+1. Inspect the shots, text and timing. Attach the right footage to every draft image. Use **Build timeline** to start editing.
+2. Open **Sound studio**. Plan voice, effects or the placement of an imported music track. Adjust a cue and regenerate that line alone.
+3. Review the cut on mute and with sound. Save a version, try a second opening and export. Reuse the identity for the next episode.
+
+[Ten production workflows](Documentation/UseCases.md) · [Speech and sound](Documentation/Audio.md) · [Platform and creative references](Documentation/LibrarySources.md)
+
+| Start with evidence | Place sound by shot |
+| --- | --- |
+| ![Feature brief](Documentation/Images/brief.jpg) | ![Voice and effects](Documentation/Images/sound.jpg) |
+
+## What is in the Mac app
+
+- **Director** builds a timed, editable shot list. Codex uses the local App Server for ChatGPT sign-in, model selection, optional research, specialist delegation and reviewable requests to other providers. A local planner works from supplied material without a model.
+- **Editing** includes a primary sequence with timed layers, captions and overlapping audio, crop, speed ramps, moves, transitions, keyframes, grades, selective regeneration and undo. An automatic short preview and full renders provide different levels of review.
+- **Projects** store brand kits, cast notes, calendars, reference boards, versions, reusable assets and templates. Export a portable folder to move media between machines. Projects live on the Mac.
+- **Media** can come from recordings, imports, Rust motion scenes, public video search, provider generation, local ComfyUI or the [Blender and Remotion examples](Examples/README.md). Automatic search targets eligible Wikimedia Commons video files and keeps source credits. Check rights and context before publication.
+- **Delivery** supports batches, platform framing guides, A/B openings, captions including right-to-left text, quality reports, covers, post drafts and imported performance data. Review the final upload in the destination app.
+- **Language** in the interface is English. Content can use other languages. The library includes English and Persian hooks.
+
+See the [feature map](Documentation/Features.md) for implementation details and limits across the 143 requested capabilities.
+
+## Community Prompts
+
+![Community prompt browser](Documentation/Images/community.jpg)
+
+Browse [41 reusable editing briefs](Prompts/README.md) and [419 technique studies](Prompts/library/README.md). Every entry has a prompt and a silent visual example. Some include a native look. Others teach a technique that needs different source material or production tools. A preview illustrates the idea and does not predict a model's output.
+
+Open **Library → Community Prompts** for the bundled catalog. **Sync GitHub** resolves a public repository revision. Load a sample on demand and reuse the saved copy offline. You can select a public fork, inspect its examples and return to the official catalog. A sync cannot execute project code or authorize model calls.
+
+[Share a prompt](Prompts/CONTRIBUTING.md) or [suggest one in the browser](https://github.com/ArgonStark/Argon-Studio/issues/new?template=prompt.yml). Sample projects include [a product tour](Prompts/edits/studio-feature-demo.md), [a 3D reveal](Prompts/edits/orbit-identity.md) and [motion graphics](Prompts/edits/data-in-motion.md).
+
+## Build on macOS
+
+The native target is macOS 14 or later. Development and local tests use Apple silicon. Use Xcode or its command line tools with a recent Swift compiler, a stable Rust toolchain with Cargo, Python 3.10+ and FFmpeg with FFprobe and H.264 support. Use a Rust toolchain compatible with your deployment target. The workspace has no third-party Rust crates.
+
+```sh
+git clone https://github.com/ArgonStark/Argon-Studio.git
+cd Argon-Studio
+swiftc --version
+cargo --version
+ffmpeg -version
+ffprobe -version
+ARGON_RELEASE=1 zsh build.sh
+open "outputs/Argon Studio.app"
+```
+
+The build produces a locally ad-hoc signed bundle. Public distribution with a verified developer identity and notarization requires separate release work. Keep FFmpeg and FFprobe installed. Set tool paths in the app if they are outside the usual locations. A smaller [desktop companion](Desktop/README.md) supports editing portable projects on Windows and shares the Rust engine.
+
+## Connect tools when you need them
+
+![AI connections and provider options](Documentation/Images/connections.jpg)
+
+1. Open **AI connections** and select Codex to use a supported local CLI or Codex installation. Sign in through the account flow. Account access, models, usage and capabilities vary.
+2. For a separate service, enter its key in the app, select the task model and allow access in the current project. Enter your own estimate and budget. Keys go to the macOS Keychain. Review what will leave the Mac before submitting.
+3. In **Plan production**, Codex can propose calls for the enabled services. Review the provider, destination shot and prompt before running a request. Provider charges and account limits are separate. Cost estimates are local records.
+4. For a completely local session, use imported material, the local board, Rust motion and effects, and an installed voice. Music discovery supplies dated track names, artists and sources. Bring an authorized audio file to edit to a song.
+
+[Provider details and data flow](Documentation/Connections.md) · [Security](SECURITY.md) · [Source and asset notices](Documentation/Attribution.md)
+
+## Development
+
+```sh
+cargo test --offline --locked
+zsh Tests/run.sh
+ARGON_DECODE=1 python3 Tests/check_gallery.py
+```
+
+The default tests use local fixtures and synthetic media. Network and account checks are separate and opt-in. See [the contribution guide](CONTRIBUTING.md) to run them or rebuild examples.
+
+Code and original prompt text are available under [MIT](LICENSE). Third-party marks, models, software and credited samples retain their own terms. Argon Studio is an independent project.

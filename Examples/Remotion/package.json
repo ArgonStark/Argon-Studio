@@ -1,0 +1,15 @@
+{
+  "name": "argon-studio-compositions",
+  "version": "0.2.0",
+  "private": true,
+  "scripts": {
+    "start": "remotion studio index.jsx",
+    "render": "remotion render index.jsx Story ../Story.mp4 --props=story.json"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.553",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "remotion": "4.0.553"
+  }
+}

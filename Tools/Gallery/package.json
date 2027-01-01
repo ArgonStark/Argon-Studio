@@ -1,0 +1,11 @@
+{
+  "name": "argon-studio-gallery",
+  "private": true,
+  "version": "0.2.0",
+  "scripts": {
+    "build": "node build.cjs"
+  },
+  "dependencies": {
+    "playwright": "1.62.1"
+  }
+}

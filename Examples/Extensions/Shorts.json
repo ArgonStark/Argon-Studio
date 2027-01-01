@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "name": "Two social cuts",
+  "steps": ["Caption margins", "Duck music", "Burn captions"],
+  "grade": "Original",
+  "interval": 2.5,
+  "targets": [
+    {"outlet": "Instagram Reels", "edge": 1080, "fps": 30},
+    {"outlet": "YouTube Shorts", "edge": 720, "fps": 30}
+  ],
+  "loop": 0.4
+}

@@ -1,0 +1,41 @@
+# Editable projects
+
+The examples are silent. They do not require an API key or access to your own files.
+Use the examples as independent projects, or open **Production desk → Engines**
+in Argon Studio to export fresh ones from the current project.
+
+## Orbit · Blender
+
+Open the supplied Studio.blend if available, or run this command from Blender's
+example directory with Blender 5 on your PATH.
+
+```sh
+blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python studio.py -- scene.json Studio.blend
+```
+
+Open Studio.blend to change the geometry, materials, keyframes and camera. The
+example loops once in 96 frames at 24 fps. To import the result in Argon Studio,
+choose **Blender animation**, set the source frame rate to 24 and choose your
+trusted .blend. The camera and settings are editable in Blender. The imported
+clip is a flattened video. On macOS you can use
+`/Applications/Blender.app/Contents/MacOS/Blender` in place of `blender`.
+
+## Motion notes · Remotion
+
+Open the Remotion directory. Review package.json and the lockfile before
+installation. With Node 22 or newer and npm, run the following commands.
+
+```sh
+npm ci
+npm start
+```
+
+Edit story.json for the scene copy, color, duration, fps and aspect ratio.
+Edit index.jsx for the layout and animation. To render, run `npm run render`
+or use **Remotion composition** in Argon Studio with index.jsx and the ID
+`Story`. The renderer may fetch a browser binary. The included video preview
+was rendered at half resolution.
+
+Tools and dependencies retain their own terms. Check the
+[Remotion license](https://www.remotion.dev/license) for your use case.
+Use only trusted project code. These processes can access files on your system.
