@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "release-source",
+  "name": "Find recent releases",
+  "summary": "Draft a question for a trusted project service. Select a read-only tool in AI connections.",
+  "target": "reference",
+  "author": "Argon Studio",
+  "fields": [
+    {
+      "id": "project",
+      "label": "Public project",
+      "kind": "text",
+      "sample": "Orbit"
+    },
+    {
+      "id": "count",
+      "label": "Releases",
+      "kind": "choice",
+      "sample": "3",
+      "choices": [
+        "1",
+        "2",
+        "3",
+        "5",
+        "10"
+      ]
+    }
+  ],
+  "template": "Find the {{count}} most recent public releases for {{project}}. Include only published titles, dates, public links and user-visible changes. Skip drafts and private notes."
+}

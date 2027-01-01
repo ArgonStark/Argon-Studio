@@ -5,6 +5,8 @@ import UniformTypeIdentifiers
 @MainActor final class Studio: ObservableObject {
   lazy var community = CommunityHub(test: test)
   @Published var page = 0
+  @Published var extensionID = "feature-proof"
+  @Published var extensionValues = [String: [String: String]]()
   @Published var episodeForm = ContentBrief()
   @Published var sourceSamples = [FrameSample]()
   @Published var sampleQuestion = ""
@@ -34,6 +36,15 @@ import UniformTypeIdentifiers
   @Published var stagedID: UUID?
   @Published var targetBoardShot: UUID?
   @Published var placeVoiceHere = false
+  @Published var mcpChoice: ReadTool? {
+    didSet {
+      if oldValue != mcpChoice { clearMCPResult() }
+    }
+  }
+  @Published var mcpBrief = ""
+  @Published var mcpArguments = "{}"
+  @Published var mcpExpanded = false
+  @Published var mcpExcerpt = ""
   @Published var mcpResponse = ""
   @Published var player: AVPlayer?
   @Published var previewURL: URL?
@@ -189,6 +200,9 @@ import UniformTypeIdentifiers
   func account(_ login: Bool) {
     startJob(login ? "Complete login in the browser" : "Checking App Server") { r in
       self.session = try await Task.detached { try r.appServer(login ? .login : .status) }.value
+      if let previous = self.mcpChoice, !self.session.inventory.contains(previous) {
+        self.mcpChoice = nil
+      }
       self.log("Account and models refreshed")
     }
   }
@@ -434,7 +448,10 @@ import UniformTypeIdentifiers
     planEffects = false
     planMusic = false
     soundModel = "On device"
-    mcpResponse = ""
+    mcpChoice = nil
+    extensionValues = [:]
+    mcpBrief = ""
+    clearMCPResult()
     targetBoardShot = nil
     placeVoiceHere = false
     activeID = id ?? UUID()

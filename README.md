@@ -57,6 +57,12 @@ Open **Library → Community Prompts** for the bundled catalog. **Sync GitHub** 
 
 [Share a prompt](Prompts/CONTRIBUTING.md) or [suggest one in the browser](https://github.com/ArgonStark/Argon-Studio/issues/new?template=prompt.yml). Sample projects include [a product tour](Prompts/edits/studio-feature-demo.md), [a 3D reveal](Prompts/edits/orbit-identity.md) and [motion graphics](Prompts/edits/data-in-motion.md).
 
+## Reusable project tools
+
+Choose **Library → Extensions** to try [nine working forms](Extensions/README.md) for release notes, a Persian hook, narration direction, zooming into a screen, editing metrics, planning exports and more. **Save template → Duplicate with my values** keeps a personal copy on this Mac. **Inspect JSON** reviews a contributor's file before installation. The [external renderer example](Examples/Progress/README.md) turns a reviewed job into a three-second motion graphic.
+
+![A project brief with a worked example and prompt preview](Documentation/Images/extensions.jpg)
+
 ## Build on macOS
 
 The native target is macOS 14 or later. Development and local tests use Apple silicon. Use Xcode or its command line tools with a recent Swift compiler, a stable Rust toolchain with Cargo, Python 3.10+ and FFmpeg with FFprobe and H.264 support. Use a Rust toolchain compatible with your deployment target. The workspace has no third-party Rust crates.

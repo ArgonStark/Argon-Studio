@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "id": "numbers-to-motion",
+  "name": "A metric in motion",
+  "summary": "Open an editable Rust bar chart. The sample numbers illustrate a layout. Replace them with verified values in Motion studio.",
+  "target": "motion",
+  "author": "Argon Studio",
+  "fields": [
+    {
+      "id": "metric",
+      "label": "Metric title",
+      "kind": "text",
+      "sample": "Weekly exports"
+    },
+    {
+      "id": "unit",
+      "label": "Unit",
+      "kind": "text",
+      "sample": "videos"
+    }
+  ],
+  "template": "{{metric}} · {{unit}}",
+  "motion": {
+    "style": 4,
+    "palette": 1,
+    "values": [
+      9,
+      18,
+      12,
+      27,
+      32,
+      46
+    ],
+    "seconds": 4
+  }
+}

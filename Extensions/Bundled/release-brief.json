@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "id": "release-brief",
+  "name": "Ship notes to a short",
+  "summary": "Prepare a release announcement with two changes and an honest next step.",
+  "target": "director",
+  "author": "Argon Studio",
+  "fields": [
+    {
+      "id": "project",
+      "label": "Project",
+      "kind": "text",
+      "sample": "Orbit"
+    },
+    {
+      "id": "version",
+      "label": "Release",
+      "kind": "text",
+      "sample": "0.8"
+    },
+    {
+      "id": "first",
+      "label": "First change",
+      "kind": "text",
+      "sample": "Pin a reusable filter"
+    },
+    {
+      "id": "second",
+      "label": "Second change",
+      "kind": "text",
+      "sample": "Compare two saved views"
+    },
+    {
+      "id": "next",
+      "label": "Next step",
+      "kind": "text",
+      "sample": "Try both on the demo board"
+    }
+  ],
+  "template": "Write and storyboard a 22-second release note for {{project}} {{version}}. Start on a finished screen. Show {{first}}, then {{second}}. Use a separate close-up of each action. Finish with this next step: {{next}}. Preserve exact UI text. Mark any missing demo shot instead of making claims. Keep the original sound beneath light narration."
+}

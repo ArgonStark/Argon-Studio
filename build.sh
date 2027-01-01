@@ -25,8 +25,11 @@ for name in Posters Previews Providers Stills; do
   cp "$res/$name/"* "$dir/Resources/$name/"
 done
 mkdir -p "$dir/Resources/Engines/"{Blender,Remotion}
+cp Examples/Progress/example.mp4 "$dir/Resources/Engines/Progress.mp4"
 cp Examples/Blender/{studio.py,scene.json} "$dir/Resources/Engines/Blender/"
 cp Examples/Remotion/{index.jsx,story.json,package.json,package-lock.json} "$dir/Resources/Engines/Remotion/"
+mkdir -p "$dir/Resources/Extensions"
+cp Extensions/Bundled/*.json "$dir/Resources/Extensions/"
 mkdir -p "$dir/Resources/Tutorial"
 cp Documentation/Images/{editor,create,frames,drawing,sound}.jpg "$dir/Resources/Tutorial/"
 mkdir -p "$dir/Resources/Prompts"

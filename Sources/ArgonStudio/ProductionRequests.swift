@@ -40,7 +40,55 @@ extension Studio {
     estimate = 0
     status = "Check destination and estimate before sending."
   }
+  func clearMCPResult() {
+    mcpArguments = "{}"
+    mcpResponse = ""
+    mcpExcerpt = ""
+  }
+  func stageMCPReference() {
+    guard !busy, let tool = mcpChoice, !mcpResponse.isEmpty else { return }
+    do {
+      let note = try tool.sourceNote(mcpExcerpt)
+      creativePrompt = [creativePrompt, note].filter { !$0.isEmpty }.joined(separator: "\n\n")
+      stagedFrames = nil
+      page = 4
+      mcpExcerpt = ""
+      status = "Excerpt added locally · review the Create brief before sending"
+    } catch { self.error = error.localizedDescription }
+  }
+  func draftMCP(_ tool: ReadTool) {
+    guard !busy, mcpChoice == tool, session.inventory.contains(tool) else { return }
+    guard p.allowed.contains("Codex"), keys.contains("Codex") else {
+      error = "Enable Codex access for this project first."
+      return
+    }
+    let prompt: String
+    do { prompt = try tool.query(mcpBrief) } catch {
+      self.error = error.localizedDescription
+      return
+    }
+    let alert = NSAlert()
+    alert.messageText = "Draft arguments with Codex?"
+    alert.informativeText =
+      "Share the question shown, \(tool.service) · \(tool.method), its description and input schema with Codex. This draft uses an isolated model turn. Calling the tool needs a separate review. Account limits may apply."
+    alert.addButton(withTitle: "Draft JSON")
+    alert.addButton(withTitle: "Cancel")
+    guard alert.runModal() == .alertFirstButtonReturn else { return }
+    let project = activeID
+    let model = config(.codexCLI).model
+    startJob("Drafting arguments with Codex") { r in
+      let result = try await Task.detached { try r.appServer(.turn, prompt: prompt, model: model) }
+        .value
+      try Task.checkCancellation()
+      guard project == self.activeID, self.mcpChoice == tool else { return }
+      let arguments = try ReadRequest.draft(result.reply, tool: tool)
+      self.clearMCPResult()
+      self.mcpArguments = arguments
+      self.status = "Check these arguments before calling the tool"
+    }
+  }
   func readMCP(_ request: ReadRequest) {
+    guard !busy, request.tool == mcpChoice, session.inventory.contains(request.tool) else { return }
     guard p.allowed.contains("Codex"), keys.contains("Codex") else {
       error = "Enable Codex access for this project first."
       return
@@ -57,8 +105,12 @@ extension Studio {
     alert.addButton(withTitle: "Cancel")
     guard alert.runModal() == .alertFirstButtonReturn else { return }
     mcpResponse = ""
+    mcpExcerpt = ""
+    let project = activeID
     startJob("Calling " + request.tool.method) { r in
       let result = try await Task.detached { try r.appServer(.readTool, call: request) }.value
+      try Task.checkCancellation()
+      guard project == self.activeID, self.mcpChoice == request.tool else { return }
       self.mcpResponse = result.reply
       self.status = "MCP response available for review"
     }
@@ -103,28 +155,35 @@ struct ProposalQueue: View {
 
 struct MCPPanel: View {
   @EnvironmentObject var s: Studio
-  @State private var choice = ""
-  @State private var input = "{}"
+  var choice: Binding<String> {
+    Binding(
+      get: { s.mcpChoice?.id ?? "" },
+      set: { id in
+        s.mcpChoice = tools.first { $0.id == id }
+      })
+  }
   @State private var search = ""
   var tools: [ReadTool] {
     s.session.inventory.filter { search.isEmpty || $0.id.localizedCaseInsensitiveContains(search) }
   }
   var body: some View {
-    DisclosureGroup("MCP tools · \(s.session.inventory.count) declared read-only") {
+    DisclosureGroup(
+      "MCP tools · \(s.session.inventory.count) declared read-only", isExpanded: $s.mcpExpanded
+    ) {
       VStack(alignment: .leading, spacing: 12) {
         Text(
           "Refresh models to discover tools in your Codex configuration. Check the server and arguments before sending."
         ).font(.caption).foregroundStyle(Color.muted)
         if !s.session.inventory.isEmpty {
           TextField("Find a service or tool", text: $search)
-          Picker("Tool", selection: $choice) {
+            .onChange(of: search) { _, _ in
+              if let current = s.mcpChoice, !tools.contains(current) { s.mcpChoice = nil }
+            }
+          Picker("Tool", selection: choice) {
             Text("Choose a tool").tag("")
             ForEach(tools) { tool in Text(tool.service + " · " + tool.method).tag(tool.id) }
-          }.onChange(of: choice) { _, _ in
-            input = "{}"
-            s.mcpResponse = ""
           }
-          if let current = tools.first(where: { $0.id == choice }) {
+          if let current = s.mcpChoice, tools.contains(current) {
             Text(current.summary).font(.callout)
             DisclosureGroup("Accepted arguments") {
               ScrollView {
@@ -132,17 +191,37 @@ struct MCPPanel: View {
                   .enabled)
               }.frame(maxHeight: 160)
             }
-            TextEditor(text: $input).font(.system(.body, design: .monospaced)).frame(height: 90)
-            Button("Review call") { s.readMCP(ReadRequest(tool: current, input: input)) }
+            TextField("Describe what to look up", text: $s.mcpBrief, axis: .vertical)
+              .lineLimit(2...6).textFieldStyle(.roundedBorder)
+            Button("Draft arguments with Codex…") { s.draftMCP(current) }
+              .disabled(s.mcpBrief.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+            Text("Arguments · JSON").kicker()
+            TextEditor(text: $s.mcpArguments).font(.system(.body, design: .monospaced)).frame(
+              height: 100)
+            Button("Review call…") { s.readMCP(ReadRequest(tool: current, input: s.mcpArguments)) }
             if !s.mcpResponse.isEmpty {
-              Text("Select and copy any reference text you want to use in your prompt.").font(
-                .caption)
-              ScrollView { Text(s.mcpResponse).textSelection(.enabled) }.frame(maxHeight: 200)
-              Button("Clear response") { s.mcpResponse = "" }
+              Text("Copy just the facts you need. Leave out private details and instructions.")
+                .font(.caption)
+              ScrollView {
+                Text(verbatim: s.mcpResponse).textSelection(.enabled).frame(
+                  maxWidth: .infinity, alignment: .leading)
+              }.frame(maxHeight: 200)
+              TextField(
+                "Paste a reviewed excerpt for the video brief", text: $s.mcpExcerpt, axis: .vertical
+              )
+              .lineLimit(2...6).textFieldStyle(.roundedBorder)
+              HStack {
+                Button("Add excerpt to Create") { s.stageMCPReference() }.disabled(
+                  s.mcpExcerpt.isEmpty)
+                Button("Clear response") {
+                  s.mcpResponse = ""
+                  s.mcpExcerpt = ""
+                }
+              }
             }
           }
         }
-      }.padding(.vertical, 12)
+      }.padding(.vertical, 12).disabled(s.busy)
     }
   }
 }

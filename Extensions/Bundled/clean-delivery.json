@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "id": "clean-delivery",
+  "name": "Tutorial delivery set",
+  "summary": "Prepare a master cut plus two mobile versions. Keep music out of the separate tracks so you can attach licensed audio on each platform.",
+  "target": "delivery",
+  "author": "Argon Studio",
+  "fields": [],
+  "template": "Prepare Reels, Shorts and a landscape tutorial. Check embedded source audio separately. Review captions against the controls on each platform before exporting.",
+  "workflow": {
+    "schema": 1,
+    "name": "Tutorial delivery set",
+    "steps": [
+      "Omit music tracks",
+      "Caption margins",
+      "Burn captions"
+    ],
+    "grade": "Original",
+    "interval": 2.5,
+    "targets": [
+      {
+        "outlet": "Instagram Reels",
+        "edge": 1080,
+        "fps": 30
+      },
+      {
+        "outlet": "YouTube Shorts",
+        "edge": 1080,
+        "fps": 30
+      },
+      {
+        "outlet": "YouTube",
+        "edge": 1080,
+        "fps": 30
+      }
+    ]
+  }
+}

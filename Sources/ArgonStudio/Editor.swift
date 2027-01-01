@@ -147,6 +147,7 @@ struct Root: View {
         case 11: ContentRoom()
         case 12: FrameRoom()
         case 13: DrawingRoom(session: s.drawing)
+        case 14: ExtensionRoom()
         default: Editor()
         }
       }.disabled(s.busy)
@@ -207,6 +208,7 @@ struct Root: View {
         Button("Next episode…") { s.freshEpisode() }
         Button("Sound studio") { s.openSound() }
         Button("Community Prompts") { s.page = 9 }
+        Button("Extensions") { s.page = 14 }
         Button("Assets and fonts") { s.manage("Assets") }
         Button("Versions, workflows and results") { s.manage("Delivery") }
         Button("Translation and dubbing") { s.openLanguages() }

@@ -46,10 +46,18 @@ When available, chat usage comes from [OpenRouter accounting](https://openrouter
 
 - **Codex.** The app uses a temporary working directory and requests read-only ephemeral threads. Normal and production turns use an isolated set of tools. Optional research and team requests depend on the installed runtime and settings. History stores text locally. Continuing an exchange supplies its context to a new turn.
 - **Provider handoff.** Enable the target services in the current project and use **Plan production**. Codex can stage a prompt, service, action and target shot. Select **Prepare**, review it, then explicitly run the operation. No service key is included in the staged request.
-- **MCP.** Tool availability comes from your Codex environment. The manual panel filters for tools declaring read-only use and no destructive hint. These are server declarations. Trust the server, review the argument object and choose which results to copy.
+- **MCP.** Tool availability comes from your Codex environment. Only use trusted servers. The read-only and destructive hints are declarations from those servers. [Review each call](#use-a-project-source-with-codex).
 - **Costs.** Record a project budget and estimate each request. Available token rates can suggest a text estimate. Charges in Studio are reservations and can differ from provider billing. Stopping local polling can leave an active remote job. Keep the service task ID and check before resubmitting.
 - **Footage.** Choose **Use my media**, **Find footage** to review candidates or **Find & import** to download eligible matches. Search terms go to Wikimedia Commons. Automatic imports are limited to 64 MB per clip and 240 MB per run. Inspect the license, actual content and credit on each source page. A search may find nothing.
 - **Prompts.** Sync reads a selected public GitHub repository, resolves its revision and validates sample checksums. It downloads examples on demand. The included catalog works offline. Contributions are saved as local files until you choose to share them.
+
+## Use a project source with Codex
+
+For a release video, you might need the latest public changes. In **AI connections → Codex**, enable access for this project and choose **Refresh models**. Expand **MCP tools**. Select a read-only tool from a server you configured in Codex. If no suitable tool is listed, you can still build the brief locally **From notes**.
+
+1. Ask for a small set of records, for example “List the three most recent public releases for Orbit.” Choose **Draft arguments with Codex**. The separate model turn receives the question, selected service and method, description and input schema. It has no tools and receives no project media. You can also type the JSON yourself.
+2. Compare the JSON with **Accepted arguments**. Confirm the project, scope and any identifiers. The client checks common top-level requirements, basic types, ranges and unexpected keys where forbidden. The server is responsible for full schema validation. Choose **Review call** only when ready. The app rechecks the selected service, method, environment and definition before sending the arguments.
+3. Read the result locally. Copy only the relevant facts and paste them into the excerpt field. **Add excerpt to Create** appends the excerpt and source label to the editable brief. The raw reply stays out of the prompt. Treat all content returned by a tool as untrusted. Review again before sharing with a model or saving the brief.
 
 ## Storage and cleanup
 

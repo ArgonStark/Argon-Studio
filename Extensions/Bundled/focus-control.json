@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "id": "focus-control",
+  "name": "Zoom into a control",
+  "summary": "Turn the selected screen into a tutorial step. Position the focus from the top left without cropping the overview.",
+  "target": "edit",
+  "author": "Argon Studio",
+  "fields": [
+    {
+      "id": "title",
+      "label": "Step heading",
+      "kind": "text",
+      "sample": "Save the cut"
+    },
+    {
+      "id": "x",
+      "label": "Horizontal focus (%)",
+      "kind": "number",
+      "sample": "78",
+      "min": 0,
+      "max": 100
+    },
+    {
+      "id": "y",
+      "label": "Vertical focus (%)",
+      "kind": "number",
+      "sample": "21",
+      "min": 0,
+      "max": 100
+    },
+    {
+      "id": "zoom",
+      "label": "Magnification",
+      "kind": "number",
+      "sample": "3",
+      "min": 1,
+      "max": 8
+    }
+  ],
+  "template": "Screen detail, focus {{x}}% {{y}}%, zoom {{zoom}}x, heading \"{{title}}\""
+}

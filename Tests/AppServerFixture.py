@@ -31,8 +31,13 @@ record = {
             "name": name, "annotations": {"readOnlyHint": safe},
             "inputSchema": {"type": "object"},
         }
-        for name, safe in (("read", True), ("write", False))
+        for name, safe in (("read", True), ("write", False), ("fake", 1))
     },
+}
+
+record["tools"]["unsafe"] = {
+    "name": "unsafe", "annotations": {"readOnlyHint": True, "destructiveHint": True},
+    "inputSchema": {"type": "object"},
 }
 
 if first["method"] == "account/read":

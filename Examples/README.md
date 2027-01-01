@@ -4,6 +4,10 @@ The examples are silent. They do not require an API key or access to your own fi
 Use the examples as independent projects, or open **Production desk → Engines**
 in Argon Studio to export fresh ones from the current project.
 
+## Build progress · independent renderer
+
+Use [the progress example](Progress/README.md) to implement a JSON render adapter in another language. The app can export a job and import the resulting MP4. The sample runs outside the editor.
+
 ## Orbit · Blender
 
 Open the supplied Studio.blend if available, or run this command from Blender's

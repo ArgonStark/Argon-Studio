@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "id": "feature-proof",
+  "name": "One feature in 20 seconds",
+  "summary": "Turn a small improvement into a before-and-after demo. Fill in what your recording actually shows.",
+  "target": "director",
+  "author": "Argon Studio",
+  "fields": [
+    {
+      "id": "feature",
+      "label": "What changed?",
+      "kind": "text",
+      "sample": "Save a custom workspace"
+    },
+    {
+      "id": "friction",
+      "label": "Previous friction",
+      "kind": "text",
+      "sample": "I kept rearranging panels before each edit"
+    },
+    {
+      "id": "action",
+      "label": "One visible action",
+      "kind": "text",
+      "sample": "Choose Focus from the layout menu"
+    },
+    {
+      "id": "payoff",
+      "label": "Visible result",
+      "kind": "text",
+      "sample": "The preview expands and extra panels disappear"
+    },
+    {
+      "id": "language",
+      "label": "Script language",
+      "kind": "choice",
+      "sample": "English",
+      "choices": [
+        "English",
+        "Persian",
+        "Italian",
+        "Spanish",
+        "French"
+      ]
+    }
+  ],
+  "template": "Make a 20-second vertical feature demo in {{language}} about {{feature}} for a first-time user. Use only the supplied recording. Open with this result: {{payoff}}. Show the friction briefly: {{friction}}. Replay one clear action: {{action}}. Hold on the result, then invite viewers to try it. Keep interface labels legible, leave room for captions and flag any missing footage. Use no invented numbers or promises."
+}

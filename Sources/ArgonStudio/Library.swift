@@ -99,6 +99,12 @@ struct LibraryView: View {
               .system(size: 12, weight: .semibold)
             ).lineLimit(1).minimumScaleFactor(0.8).frame(maxWidth: .infinity)
           }.buttonStyle(ActionStyle(active: true))
+          Button {
+            s.page = 14
+          } label: {
+            Label("Extensions", systemImage: "puzzlepiece.extension")
+              .font(.system(size: 12, weight: .semibold)).frame(maxWidth: .infinity)
+          }.buttonStyle(ActionStyle())
           Toggle("Saved only", isOn: $s.savedOnly)
           Divider()
           ScrollView {
@@ -354,110 +360,122 @@ struct Connections: View {
             }
           }
         }.frame(width: 230).card()
-        ScrollView {
-          VStack(alignment: .leading, spacing: 19) {
-            HStack {
-              Badge(a: a)
-              Text(a.id).font(.title.bold())
-              Spacer()
-              Text(connected ? (a == .codexCLI ? "CLI found" : "Key saved") : "Setup needed")
-                .foregroundStyle(connected ? Color.minty : .orange)
-            }
-            Divider()
-            if a == .codexCLI {
-              Button("Welcome and sign-in…") { s.page = 5 }
-              Text("Codex App Server · \(s.session.account) \(s.session.usage)")
+        ScrollViewReader { reader in
+          ScrollView {
+            VStack(alignment: .leading, spacing: 19) {
               HStack {
-                Button("Refresh models") { s.account(false) }
-                Button("Sign in with ChatGPT") { s.account(true) }
-              }
-              Picker("Model", selection: config(\.model)) {
-                Text("Account default").tag("")
-                ForEach(s.session.models, id: \.self) { Text($0) }
-              }
-              Toggle("Delegate to specialist agents", isOn: $s.group)
-              Toggle("Allow web research", isOn: $s.research)
-              if !s.session.tools.isEmpty {
-                Text("MCP · " + s.session.tools.joined(separator: ", ")).font(.caption)
-                  .textSelection(.enabled)
-              }
-              Text(
-                "App Server uses your installed Codex configuration. Requests for extra approvals are declined."
-              ).foregroundStyle(Color.muted)
-              Button("Save model") { s.saveKey() }
-              MCPPanel()
-              Text(codex ?? "Install the Codex desktop app or CLI to continue.").font(.caption)
-                .textSelection(.enabled)
-            } else {
-              HStack {
-                Text("API key").bold()
+                Badge(a: a)
+                Text(a.id).font(.title.bold())
                 Spacer()
-                Label("macOS Keychain", systemImage: "lock").font(.caption).foregroundStyle(
-                  Color.muted)
+                Text(connected ? (a == .codexCLI ? "CLI found" : "Key saved") : "Setup needed")
+                  .foregroundStyle(connected ? Color.minty : .orange)
               }
-              SecureField(connected ? "Enter a replacement key" : "Paste key here", text: $s.apiKey)
-                .textFieldStyle(.roundedBorder)
-              if a == .custom {
-                TextField("Full HTTPS chat completions URL", text: config(\.endpoint))
-              }
-              if a != .fal {
-                LabeledContent("Model") { TextField("Model ID", text: config(\.model)) }
-              }
-              if connected && [.router, .eleven, .open, .google, .claude].contains(a) {
-                Button(a == .eleven ? "Check key and load voices" : "Test saved key") {
-                  s.testConnection()
+              Divider()
+              if a == .codexCLI {
+                Button("Welcome and sign-in…") { s.page = 5 }
+                Text("Codex App Server · \(s.session.account) \(s.session.usage)")
+                HStack {
+                  Button("Refresh models") { s.account(false) }
+                  Button("Sign in with ChatGPT") { s.account(true) }
                 }
-              }
-              if connected && [.router, .open, .claude, .google].contains(a) {
-                ModelBrowser().id(a.id)
-              }
-              if a == .eleven && !s.voices.isEmpty {
-                Menu("Choose authorized voice") {
-                  ForEach(s.voices.keys.sorted(), id: \.self) { id in
-                    Button(s.voices[id] ?? id) { config(\.voice).wrappedValue = id }
+                Picker("Model", selection: config(\.model)) {
+                  Text("Account default").tag("")
+                  ForEach(s.session.models, id: \.self) { Text($0) }
+                }
+                Toggle("Delegate to specialist agents", isOn: $s.group)
+                Toggle("Allow web research", isOn: $s.research)
+                if !s.session.tools.isEmpty {
+                  Text("MCP · " + s.session.tools.joined(separator: ", ")).font(.caption)
+                    .textSelection(.enabled)
+                }
+                Text(
+                  "App Server uses your installed Codex configuration. Requests for extra approvals are declined."
+                ).foregroundStyle(Color.muted)
+                Button("Save model") { s.saveKey() }
+                MCPPanel().id("mcp-start").task(id: s.mcpExpanded) {
+                  if s.mcpExpanded {
+                    await Task.yield()
+                    if !Task.isCancelled { reader.scrollTo("mcp-start", anchor: .top) }
                   }
                 }
-              }
-              if a == .eleven || a == .fish {
-                LabeledContent("Voice ID") { TextField("Authorized voice", text: config(\.voice)) }
-              }
-              HStack {
-                Button("Save settings") { s.saveKey() }.buttonStyle(ActionStyle(primary: true))
-                if connected {
-                  Spacer()
-                  Button("Remove key", role: .destructive) { confirm = true }
-                }
-              }
-              Text(
-                "Keys stay out of project files and prompts. Argon attaches the key to the provider request after you approve it."
-              ).font(.callout).foregroundStyle(Color.muted)
-            }
-            Divider()
-            Toggle("Allow \(a.id) in this project", isOn: permission).toggleStyle(.switch).disabled(
-              !connected)
-            Text("Tasks").kicker()
-            ForEach(a.tasks, id: \.self) { t in
-              Button {
-                if s.task == t && s.provider == a && !s.draft.isEmpty {
-                  s.page = 0
-                  s.inspector = 0
-                } else {
-                  s.route(a, t, t == "Narrate" ? s.p.script : "")
-                }
-              } label: {
+                Text(codex ?? "Install the Codex desktop app or CLI to continue.").font(.caption)
+                  .textSelection(.enabled)
+              } else {
                 HStack {
-                  Text(t)
+                  Text("API key").bold()
                   Spacer()
-                  Image(systemName: "arrow.right")
+                  Label("macOS Keychain", systemImage: "lock").font(.caption).foregroundStyle(
+                    Color.muted)
                 }
-              }.buttonStyle(ActionStyle()).disabled(!permission.wrappedValue || !connected)
-            }
-            if a == .runway { RunwayLink() }
-            if a == .fal {
-              Text("Image via FLUX Schnell · Video via Kling 2.5 Turbo Pro").foregroundStyle(
-                Color.muted)
-            }
-          }.padding(4)
+                SecureField(
+                  connected ? "Enter a replacement key" : "Paste key here", text: $s.apiKey
+                )
+                .textFieldStyle(.roundedBorder)
+                if a == .custom {
+                  TextField("Full HTTPS chat completions URL", text: config(\.endpoint))
+                }
+                if a != .fal {
+                  LabeledContent("Model") { TextField("Model ID", text: config(\.model)) }
+                }
+                if connected && [.router, .eleven, .open, .google, .claude].contains(a) {
+                  Button(a == .eleven ? "Check key and load voices" : "Test saved key") {
+                    s.testConnection()
+                  }
+                }
+                if connected && [.router, .open, .claude, .google].contains(a) {
+                  ModelBrowser().id(a.id)
+                }
+                if a == .eleven && !s.voices.isEmpty {
+                  Menu("Choose authorized voice") {
+                    ForEach(s.voices.keys.sorted(), id: \.self) { id in
+                      Button(s.voices[id] ?? id) { config(\.voice).wrappedValue = id }
+                    }
+                  }
+                }
+                if a == .eleven || a == .fish {
+                  LabeledContent("Voice ID") {
+                    TextField("Authorized voice", text: config(\.voice))
+                  }
+                }
+                HStack {
+                  Button("Save settings") { s.saveKey() }.buttonStyle(ActionStyle(primary: true))
+                  if connected {
+                    Spacer()
+                    Button("Remove key", role: .destructive) { confirm = true }
+                  }
+                }
+                Text(
+                  "Keys stay out of project files and prompts. Argon attaches the key to the provider request after you approve it."
+                ).font(.callout).foregroundStyle(Color.muted)
+              }
+              Divider()
+              Toggle("Allow \(a.id) in this project", isOn: permission).toggleStyle(.switch)
+                .disabled(
+                  !connected)
+              Text("Tasks").kicker()
+              ForEach(a.tasks, id: \.self) { t in
+                Button {
+                  if s.task == t && s.provider == a && !s.draft.isEmpty {
+                    s.page = 0
+                    s.inspector = 0
+                  } else {
+                    s.route(a, t, t == "Narrate" ? s.p.script : "")
+                  }
+                } label: {
+                  HStack {
+                    Text(t)
+                    Spacer()
+                    Image(systemName: "arrow.right")
+                  }
+                }.buttonStyle(ActionStyle()).disabled(!permission.wrappedValue || !connected)
+              }
+              if a == .runway { RunwayLink() }
+              if a == .fal {
+                Text("Image via FLUX Schnell · Video via Kling 2.5 Turbo Pro").foregroundStyle(
+                  Color.muted)
+              }
+            }.padding(4)
+          }
         }.frame(maxWidth: .infinity).card(21)
         ScrollView {
           VStack(alignment: .leading, spacing: 15) {

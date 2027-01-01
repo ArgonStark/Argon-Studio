@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "id": "build-progress",
+  "name": "Build progress dial",
+  "summary": "Save a silent progress graphic job for the example renderer in Examples/Progress. Import the resulting MP4 into your edit.",
+  "target": "engine",
+  "author": "Argon Studio",
+  "fields": [
+    {
+      "id": "label",
+      "label": "Short label in English",
+      "kind": "text",
+      "sample": "Project update"
+    },
+    {
+      "id": "progress",
+      "label": "Completed milestone (%)",
+      "kind": "number",
+      "sample": "72",
+      "min": 0,
+      "max": 100
+    },
+    {
+      "id": "accent",
+      "label": "Accent",
+      "kind": "choice",
+      "sample": "Mint",
+      "choices": [
+        "Mint",
+        "Apricot",
+        "Lilac"
+      ]
+    }
+  ],
+  "template": "Animate the dial to {{progress}} percent. Use {{accent}} with the label {{label}}.",
+  "seconds": 3
+}

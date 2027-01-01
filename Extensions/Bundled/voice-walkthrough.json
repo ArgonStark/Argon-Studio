@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "id": "voice-walkthrough",
+  "name": "Narrate a walkthrough",
+  "summary": "Prepare direction for a voice track, minimal action cues and a clean ending. Choose the actual voice in Sound studio.",
+  "target": "sound",
+  "author": "Argon Studio",
+  "fields": [
+    {
+      "id": "language",
+      "label": "Language",
+      "kind": "choice",
+      "sample": "Persian",
+      "choices": [
+        "English",
+        "Persian",
+        "Italian",
+        "Spanish",
+        "French"
+      ]
+    },
+    {
+      "id": "tone",
+      "label": "Vocal direction",
+      "kind": "choice",
+      "sample": "Calm and conversational",
+      "choices": [
+        "Calm and conversational",
+        "Confident and concise",
+        "Friendly and playful"
+      ]
+    },
+    {
+      "id": "signal",
+      "label": "Action cue",
+      "kind": "choice",
+      "sample": "Soft tap",
+      "choices": [
+        "Soft tap",
+        "Key press",
+        "Soft brush"
+      ]
+    }
+  ],
+  "template": "Narrate each visible action in {{language}}. {{tone}}. Shorten sentences so each ends before the next cut. Keep product names exact. Leave pauses over the result. Add one quiet {{signal}} only where the user presses a control. No music."
+}

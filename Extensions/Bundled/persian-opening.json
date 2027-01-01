@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "id": "persian-opening",
+  "name": "A Persian opening",
+  "summary": "Start with a familiar frustration, then use a visible result as the hook. Keep the product name intact.",
+  "target": "director",
+  "author": "Argon Studio",
+  "fields": [
+    {
+      "id": "project",
+      "label": "Project name",
+      "kind": "text",
+      "sample": "Orbit"
+    },
+    {
+      "id": "problem",
+      "label": "Pain point",
+      "kind": "text",
+      "sample": "هر بار باید پنجره‌ها رو از اول می‌چیدم"
+    },
+    {
+      "id": "move",
+      "label": "Single action",
+      "kind": "text",
+      "sample": "چیدمان رو ذخیره کردم"
+    },
+    {
+      "id": "proof",
+      "label": "On-screen result",
+      "kind": "text",
+      "sample": "همه‌چیز با یک کلیک برگشت"
+    }
+  ],
+  "template": "برای {{project}} یک ویدیوی عمودی ۱۵ ثانیه‌ای با گفتار محاوره‌ای فارسی طراحی کن. با تصویر نتیجه باز کن و بگو «{{proof}}». خیلی کوتاه مشکل را بگو «{{problem}}». بعد فقط این کار را به‌صورت تصویری نشان بده «{{move}}». برچسب‌های واقعی رابط کاربری را عوض نکن. زیرنویس‌ها کوتاه و راست‌به‌چپ باشند. آمار یا قول اضافه نساز."
+}

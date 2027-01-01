@@ -1,0 +1,14 @@
+{
+  "brief" : "Animate the dial to 72 percent. Use Mint with the label Project update.",
+  "extension" : "build-progress",
+  "fps" : 30,
+  "height" : 960,
+  "parameters" : {
+    "accent" : "Mint",
+    "label" : "Project update",
+    "progress" : "72"
+  },
+  "schema" : 1,
+  "seconds" : 3,
+  "width" : 540
+}

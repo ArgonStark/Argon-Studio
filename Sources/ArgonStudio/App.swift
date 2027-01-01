@@ -498,6 +498,73 @@ import SwiftUI
         sheet.removeFromSuperview()
       }
       print("Mocked successful, uncertain and over-budget requests and usage screens OK")
+      func screen(_ index: Int) async throws {
+        try await Task.sleep(nanoseconds: 500_000_000)
+        v.layoutSubtreeIfNeeded()
+        guard let rep = v.bitmapImageRepForCachingDisplay(in: v.bounds) else {
+          throw Failure("Native snapshot unavailable.")
+        }
+        v.cacheDisplay(in: v.bounds, to: rep)
+        try rep.representation(using: .png, properties: [:])!.write(
+          to: dir.appendingPathComponent("Native-\(index).png"))
+      }
+      let mock = ReadTool(
+        service: "Example", method: "releaseLog", summary: "Recent published releases.",
+        schema: #"{"type":"object","required":["project","limit"]}"#)
+      studio.session.inventory = [mock]
+      studio.mcpChoice = mock
+      studio.mcpExpanded = true
+      studio.providerChoice = .codexCLI
+      studio.page = 2
+      studio.mcpBrief = "Get the last 3 releases for Orbit."
+      studio.mcpArguments = #"{"project":"Orbit","limit":3}"#
+      studio.mcpResponse = "New drawing tools. Private draft text."
+      studio.mcpExcerpt = "New drawing tools."
+      try await screen(27)
+      studio.stageMCPReference()
+      precondition(
+        studio.page == 4 && studio.creativePrompt.contains("New drawing tools.")
+          && !studio.creativePrompt.contains("Private draft text.") && studio.mcpExcerpt.isEmpty)
+      studio.mcpChoice = nil
+      precondition(studio.mcpArguments == "{}" && studio.mcpResponse.isEmpty)
+      print("MCP review, manual excerpt and tool change OK")
+      let bundled = try studio.extensions.list()
+      guard bundled.items.count >= 9, bundled.skipped == 0 else {
+        throw Failure("Missing extension files.")
+      }
+      studio.page = 14
+      try await screen(29)
+      studio.extensionID = "numbers-to-motion"
+      try await screen(30)
+      let clipCount = studio.p.clips.count
+      for item in bundled.items {
+        let ext = item.manifest
+        if ext.target == .engine { continue }
+        let original = studio.p
+        try studio.stageExtension(ext, values: ext.samples)
+        guard !studio.busy, studio.p.clips.count == clipCount, !studio.showing else {
+          throw Failure("Unexpected extension action.")
+        }
+        switch ext.target {
+        case .director: precondition(studio.page == 4 && !studio.creativePrompt.isEmpty)
+        case .reference:
+          precondition(studio.page == 2 && studio.mcpChoice == nil && !studio.mcpBrief.isEmpty)
+        case .motion: precondition(studio.page == 7 && studio.animation == ext.motion)
+        case .delivery: precondition(studio.page == 6 && studio.deliverySection == "Workflows")
+        case .sound: precondition(studio.page == 10 && !(studio.p.soundNotes ?? "").isEmpty)
+        case .edit: precondition(studio.page == 0 && studio.plan != nil && studio.p == original)
+        case .engine: break
+        }
+      }
+      studio.extensionID = "build-progress"
+      studio.page = 14
+      try await screen(31)
+      studio.importFiles([resources.appendingPathComponent("Engines/Progress.mp4")])
+      while studio.busy { try await Task.sleep(nanoseconds: 50_000_000) }
+      guard studio.p.clips.count == clipCount + 1, let result = studio.p.clips.last,
+        !result.asset.audio, abs(result.seconds - 3) < 0.01
+      else { throw Failure("Engine sample did not import.") }
+      print("Bundled extension routing, native proposal review and external job import OK")
       print(
         "NATIVE CHECK PASS \(studio.library.count) entries, native screens, undo/redo and journal")
       exit(0)

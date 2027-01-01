@@ -16,6 +16,11 @@ struct CreateView: View {
               Text("Director").font(.title2.bold())
               Spacer()
               Button {
+                s.page = 14
+              } label: {
+                Image(systemName: "puzzlepiece.extension")
+              }.help("Extensions · reusable project forms")
+              Button {
                 s.present("History")
               } label: {
                 Image(systemName: "clock.arrow.circlepath")

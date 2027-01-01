@@ -6,6 +6,10 @@ An editing idea, reproducible issue, better example, language test or code chang
 
 Follow [the prompt contribution guide](Prompts/CONTRIBUTING.md) to add one reusable edit, a worked example and a silent preview. No build is required to [suggest a prompt](https://github.com/ArgonStark/Argon-Studio/issues/new?template=prompt.yml). A new creator should be able to judge the result using their own material.
 
+## Share a project tool
+
+Use [Extensions](Extensions/README.md) for tools with editable fields or an external render job. Add a data-only JSON manifest, a fictional worked example and a test for the receiving screen. Validate the sample with the native test suite and check that it never sends a request on installation. Keep executable renderer examples separate from their manifest.
+
 ## Work on the app
 
 1. Fork the repository and branch from `main`. Write down which creator workflow you are improving and how you will check it.
@@ -52,7 +56,7 @@ Use `zsh Tools/Perf/run.sh` for the local timing comparison. It checks specific 
 ### Opt-in checks
 
 - `zsh Tests/community.sh --live` fetches the public prompt catalog and sample files.
-- `zsh Tests/protocol.sh --cli` checks a local Codex installation, account protocol and empty ephemeral threads. `--live-demo` sends a short sample storyboard prompt using your signed-in account and may consume account capacity.
+- `zsh Tests/protocol.sh --cli` checks a local Codex installation, account protocol and empty ephemeral threads. `--live-demo` sends a short sample storyboard prompt using your signed-in account and may consume account capacity. The alternative `--live-query` sends an invented release question and dummy tool definition to test a JSON draft. It never calls a release service.
 - `zsh Tests/sound.sh --mac-voice` synthesizes a sample locally. `--directory` reads the public OpenRouter speech catalog.
 - `zsh Tests/frames.sh --ocr` checks text recognition locally. `--live` sends three public Argon Studio demonstration frames to an isolated Codex turn using the signed-in account.
 - `zsh Tests/live-film.sh --live` uses a connected account and public footage services. Review the source, usage and output before running. Keep downloaded material outside the repository.

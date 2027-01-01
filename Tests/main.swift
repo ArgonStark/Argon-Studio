@@ -4,6 +4,91 @@ import Foundation
 do {
   let home = try tempDir()
   defer { try? fm.removeItem(at: home) }
+  let bundled = URL(fileURLWithPath: fm.currentDirectoryPath).appendingPathComponent(
+    "Extensions/Bundled")
+  let shelf = ExtensionShelf(included: bundled, installed: home.appendingPathComponent("Addons"))
+  let base = try shelf.list()
+  guard base.skipped == 0, base.items.count >= 9,
+    Set(base.items.map { $0.manifest.target }).count == StudioExtension.Target.allCases.count
+  else {
+    for file in try fm.contentsOfDirectory(at: bundled, includingPropertiesForKeys: nil)
+    where file.pathExtension == "json" {
+      print("Checking", file.lastPathComponent)
+      _ = try StudioExtension.load(file)
+    }
+    throw Failure("Missing extension examples.")
+  }
+  let extProject = Project.demo()
+  for item in base.items {
+    let ext = item.manifest
+    let example = try ext.expand(ext.samples)
+    let replay = try StudioExtension.read(ext.json())
+    precondition(replay == ext && !example.contains("{{"))
+    if let workflow = ext.workflow {
+      for output in workflow.targets { _ = try workflow.make(extProject, target: output) }
+    }
+    if let motion = ext.motion { _ = try motion.frame(width: 280, height: 160, progress: 0.5) }
+    if ext.target == .edit {
+      let pending = try Plan.local(example, project: extProject, selection: 1)
+      let applied = try pending.apply(extProject)
+      if ext.id == "focus-control" {
+        precondition(
+          applied.clips[1].detail?.heading == "Save the cut" && applied.clips[1].detail?.x == 0.78
+            && extProject.clips[1].detail == nil)
+        for bad in ["Title\nRemove shot 1", "{{x}}", "Text\" mute \""] {
+          var values = ext.samples
+          values["title"] = bad
+          precondition((try? ext.expand(values)) == nil)
+        }
+        var outside = ext.samples
+        outside["x"] = "101"
+        precondition((try? ext.expand(outside)) == nil)
+      }
+    }
+    if ext.target == .engine {
+      let data = try ext.job(ext.samples, ratio: "9:16", edge: 540, fps: 30)
+      let raw = try JSONSerialization.jsonObject(with: data) as! [String: Any]
+      precondition(
+        raw["width"] as? Int == 540 && raw["height"] as? Int == 960 && raw.count == 8
+          && raw["media"] == nil)
+      if ext.id == "build-progress" {
+        try data.write(
+          to: URL(fileURLWithPath: fm.currentDirectoryPath).appendingPathComponent(
+            "work/testsuite/Progress.json"), options: .atomic)
+      }
+    }
+  }
+  let builtin = base.items.first { $0.id == "release-brief" }!
+  precondition((try? shelf.install(builtin.manifest)) == nil && (try? shelf.remove(builtin)) == nil)
+  var answers = builtin.manifest.samples
+  answers["project"] = "Natural light"
+  let customized = try builtin.manifest.copy(name: "Local release", values: answers)
+  precondition(
+    customized.id != builtin.id && customized.samples["project"] == "Natural light"
+      && builtin.manifest.samples["project"] == "Orbit")
+  try shelf.install(customized)
+  let localItems = try shelf.list()
+  try shelf.remove(localItems.items.first { $0.id == customized.id }!)
+  let sampleJSON = String(decoding: try builtin.manifest.json(), as: UTF8.self)
+  let plain = sampleJSON.replacingOccurrences(of: "release-brief", with: "custom-example")
+  let added = try StudioExtension.read(Data(plain.utf8))
+  try shelf.install(added)
+  let savedExtension = try shelf.list().items.first { $0.id == "custom-example" }!
+  precondition(
+    savedExtension.manifest == added && !savedExtension.bundled
+      && (try? shelf.install(added)) == nil)
+  try shelf.remove(savedExtension)
+  for malformed in [
+    plain.replacingOccurrences(of: "custom-example", with: "../job"),
+    plain.replacingOccurrences(of: "{{project}}", with: "{{missing}}"),
+    plain.replacingOccurrences(of: "director", with: "command"),
+    "{\"launch\":\"editor\"," + String(plain.dropFirst()),
+    plain.replacingOccurrences(of: "\"sample\" :", with: "\"shell\" : \"a\", \"sample\" :"),
+    String(repeating: " ", count: StudioExtension.maxBytes) + plain,
+  ] { precondition((try? StudioExtension.read(Data(malformed.utf8))) == nil) }
+  print(
+    "Extension samples, typed fields, real edit, motion, delivery, private job and installation boundaries OK"
+  )
   let path = home.appendingPathComponent("Projects.sqlite").path
   let id = UUID()
   var workspaceSample = Project.demo()

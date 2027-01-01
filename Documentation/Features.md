@@ -16,7 +16,7 @@ The main application is the native Mac editor. Read each row for the actual scop
 | 4 | AI Director | Connected | Create and revise a storyboard, stage production requests and review edits to the timeline. Local templates are also available. |
 | 5 | Conversation History | Local | Search and delete stored exchanges or continue with their text as context in a fresh turn. |
 | 6 | Multi-Agent System | Connected | Enable specialist delegation on supported Codex turns. Assignment and actual fan-out depend on the runtime and model. |
-| 7 | MCP Integration | Partial | Inspect available MCP tools in the local Codex environment and review calls to tools advertised as read-only. No general write access. |
+| 7 | MCP Integration | Connected | Ask Codex to draft arguments for a selected read-only tool. Review the call and move a chosen excerpt into the video brief. The app exposes no general write access. |
 | 8 | Custom AI Instructions | Local | Save persistent creative directions with a project or brand kit and include them in planning. |
 | 9 | Agent Activity Monitor | Local | History and activity show local jobs, App Server events, staged proposals and errors. External providers expose different progress detail. |
 | 10 | Permission Management | Local | Project scopes, explicit request review, restricted agent tools and file pickers control the main data paths. External engines require trust. |
@@ -204,7 +204,7 @@ The main application is the native Mac editor. Read each row for the actual scop
 | 137 | Usage Monitor | Connected | Review per-project request status, reservations, reported tokens and OpenRouter credits. Refresh available Codex, OpenRouter key and ElevenLabs plan counters. CSV export stays local. |
 | 138 | Resource Monitor | Local | Inspect current CPU, memory, disk and supported GPU information. Availability depends on the machine. |
 | 139 | Local Database | Local | SQLite stores workspace records, version history, brand data and conversations. Media, preferences and creative indexes use separate stores. |
-| 140 | Plugin System | Partial | Extend the library with JSON, sync prompt catalogs, connect reviewed MCP tools or use external engines. There is no general binary plug-in SDK. |
+| 140 | Plugin System | Local | Install or duplicate data-only extensions for seven native routes. Export a render job for your own engine and import the resulting clip. Studio never loads executable plug-ins. |
 | 141 | Keyboard Shortcuts | Local | Use Mac menu shortcuts for project, editing and production tools. |
 | 142 | Customizable Workspace | Local | Swap side panels, change their widths, move the timeline, set zoom and save named layouts. Choose a layout to open on launch. |
 | 143 | Automation Workflows | Local | Save an ordered recipe with grading, framing, beat, caption, mix or logo steps. Run it across several delivery formats. |
