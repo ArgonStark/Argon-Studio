@@ -47,8 +47,11 @@ extension Studio {
       } else {
         let request = Client(
           provider: service, config: settings, key: try Vault.get(self.keyID(service)))
-        self.p.charges[service.id, default: 0] += amount
-        result = try await request.chat(prompt)
+        result = try await self.metered(
+          request, "Translate", estimate: amount, characters: prompt.count
+        ) { client in
+          try await client.chat(prompt)
+        }
       }
       try Task.checkCancellation()
       self.history.add(self.p.name + " · " + target, prompt, result)
@@ -97,10 +100,11 @@ extension Studio {
       for (i, line) in eligible.enumerated() {
         try Task.checkCancellation()
         self.log("Narration · \(i+1) / \(eligible.count)")
-        self.p.charges[service.id, default: 0] += price
-        try self.flush()
-        let response = try await api.create(
-          line.text, task: "Narrate", portrait: false, record: { _ in })
+        let response = try await self.metered(
+          api, "Dubbing", estimate: price, characters: line.text.count
+        ) { client in
+          try await client.create(line.text, task: "Narrate", portrait: false, record: { _ in })
+        }
         guard case .file(let data, let ext) = response else {
           throw Failure("Expected an audio clip.")
         }

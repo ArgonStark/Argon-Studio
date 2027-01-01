@@ -296,6 +296,7 @@ struct GalleryDetails: View {
 struct Connections: View {
   @EnvironmentObject var s: Studio
   @State var confirm = false
+  @State private var monitor = false
   var a: Provider { s.providerChoice }
   func config(_ key: WritableKeyPath<Config, String>) -> Binding<String> {
     Binding(
@@ -482,6 +483,13 @@ struct Connections: View {
               }.buttonStyle(.plain)
             }
             Divider()
+            Button {
+              monitor = true
+            } label: {
+              Label("Usage & forecast", systemImage: "chart.bar.xaxis")
+            }.buttonStyle(ActionStyle()).sheet(isPresented: $monitor) {
+              UsageMonitor().environmentObject(s)
+            }
             Label("Estimated budget", systemImage: "wallet.pass").font(.headline)
             Text("$" + String(format: "%.2f", s.p.spend)).font(.largeTitle.bold())
             ProgressView(value: max(0, min(1, s.p.spend / max(s.p.budget, 0.01))))
@@ -499,7 +507,7 @@ struct Connections: View {
               }
             }
             Text(
-              "Manual estimates only. Adjust after checking your provider invoices. Provider-side limits still apply."
+              "Local estimates. Adjust after checking provider invoices. Provider limits still apply."
             ).font(.callout).foregroundStyle(Color.muted)
             if let job = UserDefaults.standard.string(forKey: "lastJob") {
               Text("Last submitted job").kicker()

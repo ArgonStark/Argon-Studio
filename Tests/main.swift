@@ -566,6 +566,37 @@ do {
   print(
     "English and Persian local edits, source indexes, duplicate, deletion, linked pointers, sound and relink OK"
   )
+  let costs = WorkspaceStore(home.appendingPathComponent("Costs.sqlite").path)
+  let customer = UUID()
+  var item = UsageEntry(
+    project: customer, provider: .router, action: "Plan edit", reserved: 0.35, characters: 41)
+  try costs.write(changed, id: customer, active: true, reservation: item)
+  let saved = try costs.usage(customer)
+  precondition(saved.count == 1 && saved[0] == item && saved[0].status == .pending)
+  item.status = .received
+  item.usage = ReportedUsage(input: 100, output: 10, total: 110, credits: 0.14)
+  try costs.saveUsage(item)
+  let received = try costs.usage(customer)
+  precondition(received.count == 1 && received[0].usage.total == 110)
+  precondition(
+    UsageEntry.csv(received).contains("100,10,110,0.14")
+      && !UsageEntry.csv(received).contains("هر روز"))
+  let otherID = UUID()
+  do {
+    try costs.write(targeted, id: otherID, active: true, reservation: item)
+    preconditionFailure("cross-project reservation")
+  } catch {}
+  let unrelated = try costs.usage(otherID)
+  precondition(unrelated.isEmpty && (try? costs.read(otherID)) == nil)
+  let forecast = ProductionForecast(
+    images: 2, videos: 1, voices: 4, effects: 3, takes: 2, imageRate: 0.1, videoRate: 1.2,
+    voiceRate: 0.05, extra: 0.4)
+  precondition(
+    forecast.valid && forecast.attempts == 13 && forecast.unpriced == 3
+      && abs(forecast.total - 3.4) < 0.00001)
+  precondition(ProductionForecast.remaining(changed).voices == 0)
+  print(
+    "Atomic project reservations, usage isolation, CSV, status replacement and cost forecast OK")
   let plan = try Plan.parse(
     #"{"summary":"Launch","shots":[{"source":0,"seconds":3,"caption":"سلام","grade":"Solar dusk","motion":"Still","transition":"Fade"}],"narration":"Voice","visualPrompt":"Earth"}"#
   )

@@ -454,6 +454,50 @@ import SwiftUI
       }
       print(
         "Tutorial, live detail preview, shot-bound pointers, moved cues and drawing replacement OK")
+      studio.keys.insert(Provider.router.id)
+      studio.p.allowed = [Provider.router.id]
+      let isolated = Client(
+        provider: .router, config: Config(.router), key: "isolated-offline-test")
+      let answer = try await studio.metered(isolated, "Storyboard", estimate: 0.24, characters: 140)
+      { api in
+        await api.report(["usage": ["total_tokens": 70, "cost": 0.013]])
+        return "Confirmed"
+      }
+      do {
+        let _: String = try await studio.metered(
+          isolated, "Translate", estimate: 0.05, characters: 40
+        ) { _ in
+          throw Failure("Simulated transport error")
+        }
+        preconditionFailure("A failed request was marked complete")
+      } catch {}
+      do {
+        let _: String = try await studio.metered(isolated, "Write", estimate: 1000, characters: 2) {
+          _ in
+          preconditionFailure("A request over budget was allowed to run")
+        }
+        preconditionFailure("Missing budget error")
+      } catch {}
+      let spent = try studio.store.usage(studio.activeID)
+      precondition(
+        answer == "Confirmed" && spent.count == 2 && spent[0].status == .uncertain
+          && spent[1].usage.total == 70)
+      precondition(abs(studio.p.spend - 0.29) < 0.000001)
+      for i in [0, 2] {
+        let sheet = NSHostingView(rootView: UsageMonitor(section: i).environmentObject(studio!))
+        sheet.frame = CGRect(x: 20, y: 20, width: 860, height: 600)
+        v.addSubview(sheet)
+        try await Task.sleep(nanoseconds: 350_000_000)
+        sheet.layoutSubtreeIfNeeded()
+        guard let rep = sheet.bitmapImageRepForCachingDisplay(in: sheet.bounds) else {
+          throw Failure("Missing usage screen")
+        }
+        sheet.cacheDisplay(in: sheet.bounds, to: rep)
+        try rep.representation(using: .png, properties: [:])!.write(
+          to: dir.appendingPathComponent("Native-\(26+i).png"))
+        sheet.removeFromSuperview()
+      }
+      print("Mocked successful, uncertain and over-budget requests and usage screens OK")
       print(
         "NATIVE CHECK PASS \(studio.library.count) entries, native screens, undo/redo and journal")
       exit(0)

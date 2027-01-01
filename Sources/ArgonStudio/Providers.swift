@@ -188,6 +188,7 @@ struct Client {
   let provider: Provider, config: Config, key: String
   var session: URLSession = Client.secure
   var pollSeconds = 4.0
+  var onUsage: (@MainActor (ReportedUsage) -> Void)?
   static let secure: URLSession = {
     let c = URLSessionConfiguration.ephemeral
     c.urlCache = nil
@@ -307,11 +308,13 @@ struct Client {
         request(
           "https://generativelanguage.googleapis.com/v1beta/models/\(clean(config.model)):generateContent",
           body: body))
+      await report(result)
       let content = (result["candidates"] as? [Map])?.first?["content"] as? Map
       answer = (content?["parts"] as? [Map])?.compactMap { $0["text"] as? String }.joined()
     case .claude:
       body["max_tokens"] = 6000
       let result = try await json(request("https://api.anthropic.com/v1/messages", body: body))
+      await report(result)
       answer = (result["content"] as? [Map])?.compactMap { $0["text"] as? String }.joined()
     default:
       let path =
@@ -319,6 +322,7 @@ struct Client {
         ? "https://openrouter.ai/api/v1/chat/completions"
         : provider == .open ? "https://api.openai.com/v1/chat/completions" : config.endpoint
       let data = try await json(request(path, body: body))
+      await report(data)
       answer = ((data["choices"] as? [Map])?.first?["message"] as? Map)?["content"] as? String
     }
     guard let text = answer, !text.isEmpty else { throw Failure("No text in provider response.") }
@@ -340,6 +344,7 @@ struct Client {
       request(
         "https://api.openai.com/v1/audio/transcriptions",
         headers: ["Content-Type": "multipart/form-data; boundary=\(boundary)"], form: data))
+    await report(result)
     guard let text = result["text"] as? String else { throw Failure("Transcription unavailable.") }
     let cues = (result[words ? "words" : "segments"] as? [Map] ?? []).compactMap { item -> Cue? in
       guard let a = item["start"] as? Double, let b = item["end"] as? Double, a < b,

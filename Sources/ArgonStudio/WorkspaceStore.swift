@@ -41,6 +41,9 @@ final class WorkspaceStore {
          archived INTEGER NOT NULL DEFAULT 0, header BLOB NOT NULL, payload BLOB NOT NULL);
         CREATE INDEX IF NOT EXISTS by_kind ON records(kind,archived,updated);
         CREATE TABLE IF NOT EXISTS session (slot INTEGER PRIMARY KEY, id TEXT);
+        CREATE TABLE IF NOT EXISTS usage_log(
+          id TEXT PRIMARY KEY, project TEXT NOT NULL, started REAL NOT NULL, payload BLOB NOT NULL);
+        CREATE INDEX IF NOT EXISTS usage_history ON usage_log(project, started DESC);
         """
       sqlite3_exec(db, schema, nil, nil, nil)
     }
@@ -75,7 +78,7 @@ final class WorkspaceStore {
   }
   func write(
     _ p: Project, id: UUID, kind: RecordType = .project, title: String? = nil, owner: UUID? = nil,
-    active: Bool = false
+    active: Bool = false, reservation: UsageEntry? = nil
   ) throws {
     _ = try p.checked()
     let header = LibraryRecord(
@@ -103,6 +106,12 @@ final class WorkspaceStore {
     try run("BEGIN IMMEDIATE")
     do {
       guard sqlite3_step(insert) == SQLITE_DONE else { throw problem() }
+      if let reservation {
+        guard reservation.project == id, kind == .project else {
+          throw Failure("Check the project for this reservation.")
+        }
+        try saveUsage(reservation)
+      }
       if active {
         let stmt = try query("INSERT OR REPLACE INTO session(slot,id) VALUES(1,?)")
         defer { sqlite3_finalize(stmt) }
@@ -143,6 +152,37 @@ final class WorkspaceStore {
     }
     guard code == SQLITE_DONE else { throw problem() }
     return records
+  }
+  func saveUsage(_ record: UsageEntry) throws {
+    guard record.reserved.isFinite, record.reserved >= 0, record.characters >= 0,
+      record.action.count <= 100
+    else {
+      throw Failure("Invalid local usage record.")
+    }
+    let insert = try query(
+      """
+      INSERT INTO usage_log (id,project,started,payload) VALUES(?,?,?,?)
+      ON CONFLICT(id) DO UPDATE SET payload=excluded.payload WHERE project=excluded.project
+      """)
+    defer { sqlite3_finalize(insert) }
+    bind(record.id, 1, insert)
+    bind(record.project, 2, insert)
+    sqlite3_bind_double(insert, 3, record.date.timeIntervalSince1970)
+    try store(JSONEncoder().encode(record), at: 4, in: insert)
+    guard sqlite3_step(insert) == SQLITE_DONE, sqlite3_changes(db) == 1 else { throw problem() }
+  }
+  func usage(_ id: UUID) throws -> [UsageEntry] {
+    let q = try query("SELECT payload FROM usage_log WHERE project=? ORDER BY started DESC")
+    defer { sqlite3_finalize(q) }
+    bind(id, 1, q)
+    var entries = [UsageEntry]()
+    var rc = sqlite3_step(q)
+    while rc == SQLITE_ROW {
+      entries.append(try JSONDecoder().decode(UsageEntry.self, from: bytes(0, q)))
+      rc = sqlite3_step(q)
+    }
+    guard rc == SQLITE_DONE else { throw problem() }
+    return entries
   }
   func archive(_ id: UUID, _ state: Bool) throws {
     let stmt = try query("UPDATE records SET archived=? WHERE id=?")

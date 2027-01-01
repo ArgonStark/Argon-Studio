@@ -13,13 +13,18 @@ final class MockHTTP: URLProtocol {
     switch host {
     case "openrouter.ai", "api.openai.com", "demo.invalid":
       precondition(bearer == "Bearer fake")
-      if path.contains("audio/speech") {
+      if path.hasSuffix("/v1/key") {
+        precondition(request.httpMethod == "GET" && request.httpBody == nil)
+        body =
+          #"{"data":{"usage":1.25,"usage_daily":0.1,"usage_weekly":0.3,"usage_monthly":0.42,"limit":4,"limit_remaining":2.75,"limit_reset":"monthly","label":"secret"}}"#
+      } else if path.contains("audio/speech") {
         precondition(host == "openrouter.ai" && request.httpMethod == "POST")
         body = "bytes"
       } else if path.contains("transcriptions") {
         body = #"{"text":"hello","words":[{"word":"hello","start":0.0,"end":0.6}]}"#
       } else {
-        body = #"{"choices":[{"message":{"content":"test"}}]}"#
+        body =
+          #"{"choices":[{"message":{"content":"test"}}],"usage":{"prompt_tokens":80,"completion_tokens":12,"total_tokens":92,"cost":0.003}}"#
       }
     case "api.anthropic.com":
       precondition(request.value(forHTTPHeaderField: "x-api-key") == "fake")
@@ -29,7 +34,13 @@ final class MockHTTP: URLProtocol {
       body = #"{"candidates":[{"content":{"parts":[{"text":"test"}]}}]}"#
     case "api.elevenlabs.io":
       precondition(request.value(forHTTPHeaderField: "xi-api-key") == "fake")
-      body = "bytes"
+      if path.hasSuffix("/user/subscription") {
+        precondition(request.httpMethod == "GET")
+        body =
+          #"{"character_count":2000,"character_limit":5000,"next_character_count_reset_unix":1799000010,"email":"PRIVATE"}"#
+      } else {
+        body = "bytes"
+      }
     case "api.fish.audio":
       precondition(bearer == "Bearer fake")
       body = "bytes"
@@ -80,6 +91,55 @@ final class MockHTTP: URLProtocol {
     let conf = URLSessionConfiguration.ephemeral
     conf.protocolClasses = [MockHTTP.self]
     let mock = URLSession(configuration: conf)
+    var router = Client(provider: .router, config: Config(.router), key: "fake", session: mock)
+    let credit = try await router.accountCounters()
+    precondition(
+      credit.lines.count == 7 && credit.text.contains("2.7500") && !credit.text.contains("secret"))
+    let characters = try await Client(
+      provider: .eleven, config: Config(.eleven), key: "fake", session: mock
+    ).accountCounters()
+    precondition(
+      characters.lines.count == 3 && characters.text.contains("Character usage")
+        && !characters.text.contains("PRIVATE"))
+    let hidden = try? AccountSnapshot.parse(
+      ["data": ["usage": true, "label": "key"]], provider: .router)
+    precondition(hidden == nil)
+    var events = [ReportedUsage]()
+    router.onUsage = { events.append($0) }
+    _ = try await router.chat("A private prompt")
+    precondition(
+      events.count == 1 && events[0].input == 80 && events[0].output == 12
+        && events[0].credits == 0.003)
+    let aggregated = ReportedUsage.parse(
+      [
+        "usage": [
+          "deferred_tools_details": [
+            "total_tokens": 222, "prompt_tokens": 120, "completion_tokens": 102,
+          ], "total_tokens": 144, "cost": 0.09,
+        ]
+      ], from: .router)
+    precondition(aggregated.total == 222 && aggregated.credits == 0.09)
+    let open = ReportedUsage.parse(
+      ["response": ["usage": ["input_tokens": 8, "output_tokens": 9, "cost": 190]]], from: .open)
+    precondition(open.total == 17 && open.credits == nil)
+    let claude = ReportedUsage.parse(
+      [
+        "usage": [
+          "input_tokens": 10, "cache_creation_input_tokens": 5, "cache_read_input_tokens": 9,
+          "output_tokens": 3,
+        ]
+      ], from: .claude)
+    precondition(claude.input == 24 && claude.total == 27)
+    let google = ReportedUsage.parse(
+      ["usageMetadata": ["promptTokenCount": 7, "candidatesTokenCount": 8, "totalTokenCount": 20]],
+      from: .google)
+    precondition(google.input == 7 && google.total == 20)
+    precondition(
+      ReportedUsage.parse(
+        ["usage": ["total_tokens": -1, "prompt_tokens": true, "cost": Double.infinity]],
+        from: .router
+      ).empty)
+    print("Account scopes, provider token usage, missing values and untrusted metadata OK")
     for a in Provider.allCases where a != .codexCLI {
       var options = Config(a)
       options.endpoint = "https://demo.invalid/v1/chat/completions"

@@ -155,9 +155,10 @@ extension Studio {
         }.value
       } else {
         let api = Client(provider: a, config: options, key: try Vault.get(self.keyID(a)))
-        self.p.charges[a.id, default: 0] += fee
-        try self.flush()
-        answer = try await api.chat(text)
+        answer = try await self.metered(api, "Plan sound", estimate: fee, characters: text.count) {
+          client in
+          try await client.chat(text)
+        }
       }
       try Task.checkCancellation()
       self.history.add(copy.name + " · Sound", text, answer)
@@ -269,9 +270,11 @@ extension Studio {
             else {
               throw Failure("Check project access and remaining budget.")
             }
-            self.p.charges[service.id, default: 0] += v.cost(cue)
-            try self.flush()
-            file = try await api.produceSound(cue, options: v)
+            file = try await self.metered(
+              api, cue.kind.id, estimate: v.cost(cue), characters: cue.text.count
+            ) { client in
+              try await client.produceSound(cue, options: v)
+            }
           } else {
             file = nil
           }

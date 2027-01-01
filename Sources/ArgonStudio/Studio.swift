@@ -284,13 +284,8 @@ import UniformTypeIdentifiers
     startJob("Checking " + a.id) { _ in
       let client = Client(provider: a, config: self.config(a), key: try Vault.get(self.keyID(a)))
       let obj = try await client.json(client.request(url))
-      if a == .router, let meta = obj["data"] as? Client.Map {
-        var notes = [String]()
-        if let v = meta["usage"] as? Double { notes.append("Key usage · $" + number(v)) }
-        if let v = meta["limit_remaining"] as? Double {
-          notes.append("Remaining key limit · $" + number(v))
-        }
-        self.usageNotes[a] = notes.joined(separator: "\n")
+      if a == .router {
+        self.usageNotes[a] = try? AccountSnapshot.parse(obj, provider: a).text
       }
       if a == .eleven, let list = obj["voices"] as? [Client.Map] {
         self.voices = [:]
@@ -829,7 +824,6 @@ import UniformTypeIdentifiers
       self.error = error.localizedDescription
       return
     }
-    if amount > 0 { p.charges[a.id, default: 0] += amount }
     let team = group && bridge == nil
     let web = research && bridge == nil
     let portrait = (boardID == nil ? p.ratio : p.storyboard?.ratio) == "9:16"
@@ -855,7 +849,10 @@ import UniformTypeIdentifiers
         defer { try? fm.removeItem(at: dir) }
         let url = dir.appendingPathComponent("speech.mp3")
         try await Task.detached { try r.extractAudio(source, to: url) }.value
-        let (text, cues) = try await client.transcribe(url, words: action == "Word captions")
+        let (text, cues) = try await self.metered(client, action, estimate: amount, characters: 0) {
+          service in
+          try await service.transcribe(url, words: action == "Word captions")
+        }
         let start = self.start
         let mapped = cues.compactMap { cue -> Cue? in
           let a = source.playbackTime(cue.start + source.start)
@@ -876,12 +873,15 @@ import UniformTypeIdentifiers
           image = try await Task.detached { try r.inputFrame(source.asset, portrait: portrait) }
             .value
         }
-        answer = try await client.create(input, task: action, portrait: portrait, image: image) {
-          id in
-          Task { @MainActor in
-            self.jobID = id
-            self.status = "Provider job · " + id
-            UserDefaults.standard.set(a.id + " · " + id, forKey: "lastJob")
+        answer = try await self.metered(client, action, estimate: amount, characters: input.count) {
+          service in
+          try await service.create(input, task: action, portrait: portrait, image: image) {
+            id in
+            Task { @MainActor in
+              self.jobID = id
+              self.status = "Provider job · " + id
+              UserDefaults.standard.set(a.id + " · " + id, forKey: "lastJob")
+            }
           }
         }
       }

@@ -125,7 +125,6 @@ extension Studio {
         self.error = error.localizedDescription
         return
       }
-      p.charges[a.id, default: 0] += charge
     }
     let config = model.map { self.config($0) }
     stagedFrames = nil
@@ -143,8 +142,12 @@ extension Studio {
             }.reply
           }.value
         } else {
-          reply = try await Client(provider: model, config: config, key: key).chat(
-            input, pictures: frames.pictures)
+          let client = Client(provider: model, config: config, key: key)
+          reply = try await self.metered(
+            client, "Storyboard", estimate: charge, characters: input.count
+          ) { api in
+            try await api.chat(input, pictures: frames.pictures)
+          }
         }
         try Task.checkCancellation()
         self.history.add(project.name + " · Director · " + model.id, text, reply)

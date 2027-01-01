@@ -85,6 +85,8 @@ The build produces a locally ad-hoc signed bundle. Public distribution with a ve
 
 [Provider details and data flow](Documentation/Connections.md) · [Security](SECURITY.md) · [Source and asset notices](Documentation/Attribution.md)
 
+See [project costs and usage](Documentation/Connections.md#project-costs-and-usage) for local estimates, provider counters, previous requests and a render timing sample.
+
 ## Development
 
 ```sh

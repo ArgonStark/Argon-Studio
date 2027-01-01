@@ -62,7 +62,7 @@ The main application is the native Mac editor. Read each row for the actual scop
 | 40 | Audience Targeting | Local | Save audience and destination in a brand kit and use them in episode prompts. |
 | 41 | Emotional Direction | Local | Describe mood and tone in the brief or project direction. Use these notes to choose a look and sound. |
 | 42 | Platform Simulator | Local | Preview interface-safe framing guides. Verify the actual published layout in each destination. |
-| 43 | Creative Cost Estimator | Partial | Use available model rates, project reservations and a render estimate. Provider fees and render times can differ. |
+| 43 | Creative Cost Estimator | Local | Price remaining visuals, retries and voice lines. Time an export sample locally to forecast runtime and output size. Enter service rates for your plan. |
 
 ## 4. Pre-Production
 
@@ -104,7 +104,7 @@ The main application is the native Mac editor. Read each row for the actual scop
 | 67 | AI-Powered Editing | Connected | Review a structured edit plan before applying it. A local command parser handles common changes without an account. |
 | 68 | Manual Editing Controls | Local | Change duration, source range, order, crop, rotation, scale and framing. Split or duplicate clips. |
 | 69 | Live Preview | Local | Loop the shot, preview a 15-second run with joins or review the full cut. Opt in to hear the mix. Edits rebuild a reduced-resolution preview. |
-| 70 | Scene Editor | Local | Work on one shot at a time using the inspector, trim controls and local preview. |
+| 70 | Scene Editor | Local | Replace a picture, set a screen inset, place a linked click or arrow, and edit each shot independently. |
 | 71 | Layer Management | Local | Control layer order, visibility, opacity, timing, content and position. |
 | 72 | Keyframe Editor | Local | Move path points and interpolate position, size, rotation and opacity with linear, smooth, ease-in, ease-out or hold curves. |
 | 73 | Speed Control | Local | Set start and end speeds. The renderer adjusts video timing and source audio together. |
@@ -201,7 +201,7 @@ The main application is the native Mac editor. Read each row for the actual scop
 | 134 | Cross-Platform Desktop Application | Partial | The native Mac editor and Windows companion share Rust and the project format. Advanced tools and render fidelity differ. |
 | 135 | Dependency Manager | Local | Find locally installed media and AI tools and configure executable paths. Dependencies are installed separately. |
 | 136 | API Provider Manager | Local | Store API keys in the macOS Keychain, select project permissions and review each operation. |
-| 137 | Usage Monitor | Partial | Read Codex usage where exposed and record estimated external spending locally. No unified provider billing feed. |
+| 137 | Usage Monitor | Connected | Review per-project request status, reservations, reported tokens and OpenRouter credits. Refresh available Codex, OpenRouter key and ElevenLabs plan counters. CSV export stays local. |
 | 138 | Resource Monitor | Local | Inspect current CPU, memory, disk and supported GPU information. Availability depends on the machine. |
 | 139 | Local Database | Local | SQLite stores workspace records, version history, brand data and conversations. Media, preferences and creative indexes use separate stores. |
 | 140 | Plugin System | Partial | Extend the library with JSON, sync prompt catalogs, connect reviewed MCP tools or use external engines. There is no general binary plug-in SDK. |

@@ -30,6 +30,18 @@ Choose an image-capable model. Codex receives temporary local inputs through [Ap
 
 A model directory lists possibilities. Confirm that a model supports the task, expected parameters and selected output type. A saved key indicates local storage. A service test or directory request, where supported, checks access but does not validate a complete generation.
 
+## Project costs and usage
+
+Open **AI connections → Usage & forecast**. The three tabs answer different questions.
+
+- **Project requests** shows local reservations and responses for this project on this Mac. It records an estimate and an unconfirmed entry atomically before attempting an approved external API operation. A reply and any available numeric usage update the same row. An interrupted call keeps the estimate. Check the provider before you retry. An empty field in the CSV means the service did not supply that number. The request log contains service names, task categories, dates, status, character counts and numeric usage. It excludes prompts, credentials and file paths. It stays in the local workspace database. Older projects can have reservations from before this log existed.
+- **Accounts** can refresh Codex account limits, [OpenRouter key counters](https://openrouter.ai/docs/api_reference/limits) and [ElevenLabs subscription counters](https://elevenlabs.io/docs/api-reference/user/subscription/get). The scope depends on the provider. The key cap and the account credit balance are different numbers. A key can be used by multiple projects. Refresh requires metadata access on the key. These snapshots stay in memory.
+- **Forecast** counts unassigned production visuals and pending sound cues. Change counts for a hybrid production, price each request and choose how many visual takes to budget for. Zero prices are visible for review. **Time selected shot** renders up to eight seconds on this Mac with the current output settings. The estimate scales that sample to one full export. Other scenes, codecs and machine load can change the result. No provider is called. These planning figures are temporary.
+
+For example, four images at $0.08 each and two clips at $0.90 each with two attempts per visual would cost an estimated $4.24 before speech and other services. These are illustrative prices. Set them from your own account. A forecast does not change the spending limit.
+
+When available, chat usage comes from [OpenRouter accounting](https://openrouter.ai/docs/guides/guides/usage-accounting), [OpenAI](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create), [Anthropic](https://platform.claude.com/docs/en/api/messages/create), [Gemini](https://ai.google.dev/api/generate-content) or a compatible response. [Realtime](https://developers.openai.com/api/reference/resources/realtime/server-events) can report usage in the final response event. Token conventions vary by service. Credits are recorded only for OpenRouter when reported. Billing and adjustments stay with the service. Review the local estimates against your statement. Codex uses its own account limits. Metadata checks and local operations are outside the request table.
+
 ## Review and execution
 
 - **Codex.** The app uses a temporary working directory and requests read-only ephemeral threads. Normal and production turns use an isolated set of tools. Optional research and team requests depend on the installed runtime and settings. History stores text locally. Continuing an exchange supplies its context to a new turn.

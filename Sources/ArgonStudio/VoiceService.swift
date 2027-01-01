@@ -314,7 +314,10 @@ extension Client {
             case .string(let s): data = Data(s.utf8)
             @unknown default: throw Failure("Unsupported voice event.")
             }
-            if let file = try acc.receive(data) { return file }
+            if let file = try acc.receive(data) {
+              if let record = try? json(data) { await report(record) }
+              return file
+            }
           }
           throw CancellationError()
         }, onCancel: { ws.cancel(with: .goingAway, reason: nil) })

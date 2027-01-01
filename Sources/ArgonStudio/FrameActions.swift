@@ -125,7 +125,6 @@ extension Studio {
       ask.addButton(withTitle: "Cancel")
       guard ask.runModal() == .alertFirstButtonReturn else { return }
       let key = model == .codexCLI ? "" : try Vault.get(keyID(model))
-      if charge > 0 { p.charges[model.id, default: 0] += charge }
       stagedFrames = nil
       startJob("Reviewing frames · \(model.id)") { r in
         let result: String
@@ -135,8 +134,12 @@ extension Studio {
               .reply
           }.value
         } else {
-          result = try await Client(provider: model, config: options, key: key).chat(
-            input, pictures: reviewed.pictures)
+          let client = Client(provider: model, config: options, key: key)
+          result = try await self.metered(
+            client, "Review frames", estimate: charge, characters: input.count
+          ) { api in
+            try await api.chat(input, pictures: reviewed.pictures)
+          }
         }
         try Task.checkCancellation()
         self.sampleNotes = String(result.prefix(24000))

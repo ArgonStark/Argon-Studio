@@ -57,9 +57,11 @@ extension Studio {
         }.value
       } else {
         let api = Client(provider: model, config: settings, key: try Vault.get(self.keyID(model)))
-        self.p.charges[model.id, default: 0] += price
-        try self.flush()
-        response = try await api.chat(prompt)
+        response = try await self.metered(
+          api, "Delivery versions", estimate: price, characters: prompt.count
+        ) { client in
+          try await client.chat(prompt)
+        }
       }
       try Task.checkCancellation()
       self.history.add(self.p.name + " · Versions", prompt, response)
