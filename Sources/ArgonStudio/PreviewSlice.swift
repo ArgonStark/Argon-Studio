@@ -116,7 +116,15 @@ extension Project {
       }
       soundDraft = plan
     }
+    for i in layers.indices {
+      if var pin = layers[i].marker, pin.shot == parts[0].id, pin.delay >= t {
+        pin.shot = parts[1].id
+        pin.delay -= t
+        layers[i].marker = pin
+      }
+    }
     clips.replaceSubrange(index...index, with: parts)
+    alignGeneratedSound()
     return true
   }
 }

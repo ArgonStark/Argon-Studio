@@ -197,7 +197,8 @@ struct Desk: View {
         let shots = s.p.clips.enumerated().map {
           Plan.Shot(
             source: $0.offset, seconds: $0.element.seconds, caption: $0.element.caption,
-            grade: $0.element.grade, motion: $0.element.motion, transition: $0.element.transition)
+            grade: $0.element.grade, motion: $0.element.motion, transition: $0.element.transition,
+            detail: $0.element.detail, sourceGain: $0.element.gain)
         }
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys]

@@ -8,6 +8,8 @@ Make a video about something you built. Start with a short brief and your own sc
 
 ## Try a first edit
 
+For an editable example, choose **Create → Open tutorial**. Try the English or Persian script. Each screen has its own replaceable image, zoom target, animated pointer and sound cue. The optional narration uses local voices. See [six-shot tutorial and local edit examples](Documentation/UseCases.md#first-cut-with-the-built-in-tutorial).
+
 In **Create → Project content**, choose **Feature demo**. Import a recording of a change someone can see. Use a test account and hide notifications. Enter one confirmed step per line or select a few lines from a README using **From notes**. Choose **Build local storyboard** to try the edit offline, or **Use in Director** to review a prompt before sending it to a connected model.
 
 > Make a 20-second feature demo for a first-time visitor. Open on the finished board. Show where to add a column, drag one card into it, then hold the result for two seconds. Keep the whole interface visible. Use only my recording. Preserve its speech and add one quiet tap.

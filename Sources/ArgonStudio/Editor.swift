@@ -37,10 +37,18 @@ struct Art: View {
   let a: Asset
   @State var frame: NSImage?
   var time = 0.0
+  var fitToGrid = false
+  var turns = 0
+  var flip = false
   var cacheID: String { a.path + (a.kind == "video" ? "@" + number(time) : "") }
-  init(_ asset: Asset, time: Double = 0) {
+  init(
+    _ asset: Asset, time: Double = 0, fitToGrid: Bool = false, turns: Int = 0, flip: Bool = false
+  ) {
     a = asset
     self.time = time
+    self.fitToGrid = fitToGrid
+    self.turns = turns
+    self.flip = flip
   }
   init(_ n: Int) { a = Asset(path: "sample:\(n)", kind: "image", length: 5) }
   var body: some View {
@@ -48,8 +56,21 @@ struct Art: View {
       ZStack {
         Color.black
         if let f = frame {
-          Image(nsImage: f).resizable().scaledToFill().frame(
-            width: g.size.width, height: g.size.height)
+          if a.drawing?.transparent == true && !fitToGrid {
+            Image(nsImage: f).resizable().scaledToFit().frame(
+              width: g.size.width, height: g.size.height
+            ).background(Color.tile)
+          } else if fitToGrid {
+            let rotated = turns % 2 != 0
+            Image(nsImage: f).resizable().frame(
+              width: rotated ? g.size.height : g.size.width,
+              height: rotated ? g.size.width : g.size.height
+            )
+            .rotationEffect(.degrees(Double(turns) * 90)).scaleEffect(x: flip ? -1 : 1, y: 1)
+          } else {
+            Image(nsImage: f).resizable().scaledToFill().frame(
+              width: g.size.width, height: g.size.height)
+          }
         } else {
           Image(systemName: a.kind == "audio" ? "waveform" : "photo").foregroundStyle(.secondary)
         }
@@ -61,7 +82,17 @@ struct Art: View {
         return
       }
       let path = a.url
-      if a.kind == "video" {
+      if let drawing = a.drawing, drawing.valid,
+        let n = drawing.cels.lastIndex(where: { !$0.strokes.isEmpty })
+      {
+        let size = dimensions(drawing.ratio, 300)
+        if let picture = drawing.image(
+          time > 0 ? drawing.index(at: Int(min(time, drawing.seconds) * Double(drawing.fps))) : n,
+          width: size.0, height: size.1)
+        {
+          frame = NSImage(cgImage: picture, size: .zero)
+        }
+      } else if a.kind == "video" {
         let gen = AVAssetImageGenerator(asset: AVURLAsset(url: path))
         gen.appliesPreferredTrackTransform = true
         gen.maximumSize = CGSize(width: 1400, height: 900)
@@ -194,6 +225,7 @@ struct Root: View {
         Button("Project details") { s.present("Project") }
         Button("Earlier projects…") { s.open(versions: true) }
         Button("Load sample") { s.new(.demo()) }
+        TutorialMenu()
         Button("Load Persian caption sample") { s.new(.demo(persian: true)) }
         Divider()
         Button("Welcome and sign-in…") { s.page = 5 }
@@ -326,7 +358,9 @@ struct Media: View {
             VStack(alignment: .leading, spacing: 6) {
               Art(a).aspectRatio(1.68, contentMode: .fit)
                 .overlay(alignment: .bottomTrailing) {
-                  Text(clock(a.length)).font(.caption2.monospacedDigit()).padding(3).background(
+                  Text(a.length < 1 ? String(format: "%.2fs", a.length) : clock(a.length)).font(
+                    .caption2.monospacedDigit()
+                  ).padding(3).background(
                     .black.opacity(0.65), in: RoundedRectangle(cornerRadius: 4)
                   ).padding(5)
                 }
@@ -482,11 +516,7 @@ struct TimelineView: View {
           Image(systemName: "scissors")
         }.help("Split selected clip at playhead or midpoint")
         Button {
-          if var c = s.current {
-            c.id = UUID()
-            s.p.clips.insert(c, at: s.selection + 1)
-            s.choose(s.selection + 1)
-          }
+          s.duplicateClip()
         } label: {
           Image(systemName: "plus.square.on.square")
         }.help("Duplicate")

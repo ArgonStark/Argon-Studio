@@ -495,12 +495,27 @@ import UniformTypeIdentifiers
     guard var c = current else { return }
     block(&c)
     c.seconds = max(0.05, min(c.seconds, c.maxDuration))
-    p.clips[selection] = c
+    var next = p
+    next.clips[selection] = c
+    if current?.seconds != c.seconds { next.alignGeneratedSound() }
+    p = next
+  }
+  func duplicateClip() {
+    guard var c = current else { return }
+    c.id = UUID()
+    var next = p
+    next.clips.insert(c, at: selection + 1)
+    next.alignGeneratedSound()
+    p = next
+    choose(selection + 1)
   }
   func move(_ delta: Int) {
     let i = selection + delta
     guard current != nil, p.clips.indices.contains(i) else { return }
-    p.clips.swapAt(selection, i)
+    var next = p
+    next.clips.swapAt(selection, i)
+    next.alignGeneratedSound()
+    p = next
     choose(i)
   }
   func splitHere() {
@@ -524,7 +539,10 @@ import UniformTypeIdentifiers
   }
   func removeClip() {
     if current != nil {
-      p.clips.remove(at: selection)
+      var next = p
+      next.clips.remove(at: selection)
+      next.reconcileCut(replacing: p.clips)
+      p = next
       choose(selection)
     }
   }

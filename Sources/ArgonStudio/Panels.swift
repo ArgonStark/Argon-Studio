@@ -15,7 +15,17 @@ struct Inspector: View {
     ScrollView {
       if let c = s.current {
         VStack(alignment: .leading, spacing: 13) {
-          Text(c.asset.name).font(.headline)
+          HStack {
+            Text(c.asset.name).font(.headline).lineLimit(1)
+            Spacer()
+            Menu("Replace") {
+              Button("Choose file…") { s.chooseReplacement() }
+              ForEach(s.p.media.filter { $0.kind != "audio" && $0.id != c.asset.id }) { asset in
+                Button(asset.name) { s.replaceShotMedia(asset) }
+              }
+            }.fixedSize()
+          }
+          ScreenDetailControls()
           if c.asset.drawing != nil { Button("Edit drawing") { s.openDrawing(shot: c) } }
           if let recipe = c.asset.animation {
             Button("Reopen motion recipe") { s.openMotion(text: c.caption, recipe: recipe) }
@@ -55,7 +65,7 @@ struct Inspector: View {
             }
           }
           choices("Grade", \.grade, grades)
-          choices("Camera", \.motion, motions)
+          choices("Camera", \.motion, motions).disabled(c.detail != nil)
           choices("Transition", \.transition, cuts)
           LookControls()
           Button("Use this look on all shots") {
@@ -191,6 +201,24 @@ struct Mixer: View {
     }
   }
 }
+extension Studio {
+  func reviewOnDevice() {
+    guard !busy, task == "Plan edit" else { return }
+    do {
+      let proposal = try Plan.local(draft, project: p, selection: selection)
+      let outcome = try proposal.apply(p)
+      plan = proposal
+      result = proposal.summary
+      status =
+        "On device · \(outcome.clips.count) shots · \(number(outcome.duration))s · Review before applying"
+      history.add(p.name + " · Local edit · " + Date.now.formatted(), draft, result)
+    } catch {
+      plan = nil
+      result = ""
+      self.error = error.localizedDescription
+    }
+  }
+}
 struct AssistantPanel: View {
   @EnvironmentObject var s: Studio
   var body: some View {
@@ -242,8 +270,30 @@ struct AssistantPanel: View {
         if !s.proposals.isEmpty { ProposalQueue() }
         if s.result.isEmpty {
           Text("Direct the next edit").font(.title3.bold())
-          Text("Choose a provider and describe the change. Review an edit plan before applying it.")
-            .foregroundStyle(Color.muted).fixedSize(horizontal: false, vertical: true)
+          Text(
+            s.task == "Plan edit"
+              ? "Review with a model, or use Local edit for timing, framing and captions. One change per line."
+              : "Choose a provider and describe what you need."
+          )
+          .foregroundStyle(Color.muted).fixedSize(horizontal: false, vertical: true)
+          if s.task == "Plan edit" {
+            Menu("Try a local edit") {
+              ForEach(
+                [
+                  "All shots, 3 seconds, 9:16, 30 fps",
+                  "Selected shot, screen detail, focus 65% 30%, zoom 3x",
+                  "First shot, warm, slow push, fade",
+                  "Last shot, caption \"Try it on your next project\"",
+                  "All shots, mute source, show captions",
+                ], id: \.self
+              ) { line in
+                Button(line) {
+                  s.draft = line
+                  s.reviewOnDevice()
+                }
+              }
+            }
+          }
           ForEach(
             [
               "Give the first shot a stronger Persian hook. Keep the rest intact.",
@@ -265,25 +315,57 @@ struct AssistantPanel: View {
         } else {
           Text(s.result).textSelection(.enabled).fixedSize(horizontal: false, vertical: true)
           if let plan = s.plan {
+            if let preview = try? plan.apply(s.p) {
+              Text(
+                "\(preview.ratio) · \(preview.fps) fps · \(number(preview.duration))s · Captions \(preview.burn ? "on" : "off")"
+              ).font(.callout.bold())
+              if s.p.clips.count > preview.clips.count || s.p.sounds.count > preview.sounds.count
+                || s.p.layers.count > preview.layers.count
+              {
+                Text(
+                  "This edit removes shots or attached cues from the timeline. The source files remain available."
+                ).foregroundStyle(.orange).font(.caption)
+              }
+              ForEach(Array(preview.soundWarnings.prefix(3).enumerated()), id: \.offset) {
+                _, warning in
+                Text(warning).foregroundStyle(.orange).font(.caption)
+              }
+            }
             ForEach(Array(plan.shots.enumerated()), id: \.offset) { i, shot in
               VStack(alignment: .leading) {
                 Text("\(i+1) · Source \(shot.source+1) · \(number(shot.seconds))s").kicker()
                 Text(shot.caption)
+                if let d = shot.detail {
+                  Text(
+                    "\(d.heading) · \(Int((d.x*100).rounded()))%, \(Int((d.y*100).rounded()))% · \(String(format:"%.1f",d.magnification))×"
+                  ).font(.caption).foregroundStyle(Color.minty)
+                }
+                if shot.clearDetail == true { Text("Remove screen detail").font(.caption) }
+                if let gain = shot.sourceGain {
+                  Text("Source sound · \(Int((gain*100).rounded()))%").font(.caption)
+                }
+                if let speed = shot.speed { Text("Speed · \(number(speed))×").font(.caption) }
                 Text("\(shot.grade) · \(shot.motion) · \(shot.transition)").font(.caption)
                   .foregroundStyle(Color.muted)
               }
             }
             Button("Apply to timeline") {
               do {
+                let keep = s.current?.id
                 s.p = try plan.apply(s.p)
-                s.choose(0)
+                s.plan = nil
+                s.choose(s.p.clips.firstIndex(where: { $0.id == keep }) ?? 0)
                 s.result = plan.narration
                 s.status = "Plan applied · Undo available"
               } catch { s.error = error.localizedDescription }
             }.buttonStyle(ActionStyle(primary: true))
-            Button("Prepare voiceover") { s.route(.eleven, "Narrate", plan.narration) }
-            Button("Prepare visual") { s.route(.fal, "Generate image", plan.visualPrompt) }
-            Button("Prepare video") { s.route(.fal, "Kling video", plan.visualPrompt) }
+            if !plan.narration.isEmpty {
+              Button("Prepare voiceover") { s.route(.eleven, "Narrate", plan.narration) }
+            }
+            if !plan.visualPrompt.isEmpty {
+              Button("Prepare visual") { s.route(.fal, "Generate image", plan.visualPrompt) }
+              Button("Prepare video") { s.route(.fal, "Kling video", plan.visualPrompt) }
+            }
           } else {
             Button("Set selected caption") { s.edit { $0.caption = s.result } }
             Button("Prepare animatic") {
@@ -334,7 +416,12 @@ struct AssistantPanel: View {
         } label: {
           Image(systemName: "plus")
         }.help("Add a library direction")
-        Text(s.provider.id).foregroundStyle(Color.muted)
+        if s.task == "Plan edit" {
+          Button("Local edit") { s.reviewOnDevice() }.disabled(s.busy || s.p.clips.isEmpty)
+            .help("Review common changes on your Mac. Only recognized instructions appear.")
+        } else {
+          Text(s.provider.id).foregroundStyle(Color.muted)
+        }
         Spacer()
         Button {
           s.submit()

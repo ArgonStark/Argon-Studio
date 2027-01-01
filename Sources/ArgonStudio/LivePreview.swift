@@ -1,6 +1,32 @@
 import AVKit
 import SwiftUI
 
+/// Use AppKit's native player so the AVKit class is linked explicitly even in
+/// a directly compiled, dead-stripped command-line build of the Mac app.
+struct StudioPlayer: NSViewRepresentable {
+  let player: AVPlayer
+  func makeNSView(context: Context) -> AVPlayerView {
+    let view = AVPlayerView()
+    view.controlsStyle = .floating
+    view.videoGravity = .resizeAspect
+    view.showsFullScreenToggleButton = true
+    view.player = player
+    return view
+  }
+  func updateNSView(_ view: AVPlayerView, context: Context) {
+    if view.player !== player { view.player = player }
+  }
+  static func dismantleNSView(_ view: AVPlayerView, coordinator: ()) {
+    view.player = nil
+  }
+  func sizeThatFits(_ proposal: ProposedViewSize, nsView: AVPlayerView, context: Context) -> CGSize?
+  {
+    guard let width = proposal.width, let height = proposal.height, width.isFinite, height.isFinite
+    else { return nil }
+    return CGSize(width: width, height: height)
+  }
+}
+
 struct PlatformGuide: Identifiable {
   var name: String
   var ratio: String
@@ -153,7 +179,7 @@ struct LiveShot: View {
   var body: some View {
     ZStack {
       if let preview = local.view {
-        VideoPlayer(player: preview)
+        StudioPlayer(player: preview)
       } else if let c = s.current {
         Art(c.asset)
         if local.updating {
@@ -192,7 +218,7 @@ struct ViewerImage: View {
     Color.clear.overlay {
       ZStack {
         if let player = s.player {
-          VideoPlayer(player: player)
+          StudioPlayer(player: player)
         } else if s.live {
           LiveShot()
         } else if let c = s.current {

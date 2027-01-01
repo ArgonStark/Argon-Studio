@@ -27,6 +27,37 @@ Start with an outcome for the viewer. Save the product name, audience, visual id
 6. Preview the full mix and check the exported movie. Save a version before trying other openings. Export the chosen formats, captions, credits, cover images and post copy.
 7. Record views, shares and watch time for each version. Use the results to choose what to test in the next episode.
 
+## First cut with the built-in tutorial
+
+Choose **Create → Open tutorial** to open an independent, editable six-shot project. You can start with an English or Persian script and quiet clicks. The narration choices use the Mac speech engine for English or your selected local Piper model for Persian. No key is required. The same choices are in the project menu. The images are from this app's demo session and show no customer data.
+
+1. Select the first shot. In **Inspector → Replace**, choose a screenshot or a screen recording you own. Use the source range controls to choose the moment. Replacing one shot leaves other uses of the file intact.
+2. Under **Screen detail**, click a control in the picture, set zoom, then write a short heading. The full screen and magnified area use the same frame. Drag the target to adjust it. This layout takes over framing and camera moves while active. Disable it for a normal shot.
+3. Choose **Pointer** to add a short click or arrow. The pointer follows the focus and the shot as you change framing or order. Editing the pointer by hand in Drawing makes it independent. Use **Apply layout to all** for a sequence of screens. Recheck headings and the target on each screen.
+4. Replace the caption and voice line for each shot. In **Sound studio**, select the lines you want to replace. A local voice works offline after installation. Review online estimates before generation. Replay the full mix after changing the timing.
+5. Switch **Live** to the entire cut with audio, preview the destination controls and check the resulting export. Use **Save as** or make a portable copy to keep a reusable tutorial.
+
+The sample lasts 24 seconds. To render a new example from source, run `zsh Tools/tutorial.sh` on the Mac. Add `--speak` for English or `--fa` with local Piper configured. Review the draft, then repeat with the same language and `--reuse --full` to export the approved project at 1080 × 1920 without generating new voices. Results remain in `work/tutorial`.
+
+## Quick edits on your Mac
+
+In **Editor → Codex**, select **Plan edit**, describe a change and choose **Local edit**. Each line can address the selected shot, a numbered shot, the first or last shot or all shots. The numbers refer to the original timeline in this request. Use a new line for each target. Actions that change order need their own line.
+
+```text
+All shots, 3 seconds, 9:16, 30 fps, mute source
+Shot 2, screen detail, focus 75% 30%, zoom 3x, heading "Open the menu"
+First shot, warm, slow push, fade
+Last shot, caption "Try it on your next project"
+Move shot 2 to 1
+```
+
+```text
+شات ۲، ۳٫۵ ثانیه، رنگ گرم، تمرکز ۶۰٪ ۲۰٪، زوم ۴
+شات ۱، زیرنویس «با سه تصویر شروع کن»
+```
+
+Use **Apply to timeline** after inspecting the recognized changes. This local parser covers common edits and can miss parts of an open-ended direction. **Review** sends a request to the selected model after confirmation. Source gain changes only the original clip audio. Independent narration and music keep their own levels. Reordering moves attached cues and deleting a shot removes those cues from the timeline. Their media stays available. A duplicate copies just the picture settings and shot caption. Timed subtitles keep their positions. Use Undo if the result needs another pass.
+
 ## Preparation matters
 
 Screen recordings should use a demonstration account and test data. Hide notifications, keys, file paths and customer information before recording. Match the product state to the release being discussed. When showing a real person's words, use an authorized recording and preserve its meaning. Check voice, footage and song rights for each destination before publishing.

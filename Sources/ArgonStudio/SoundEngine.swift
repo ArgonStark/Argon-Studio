@@ -178,14 +178,5 @@ extension Project {
     }
     return alerts
   }
-  mutating func realignSound() {
-    let entries = soundDraft ?? []
-    for i in sounds.indices {
-      if let cue = entries.first(where: { $0.id == sounds[i].generatedCue }),
-        let offset = cue.start(self)
-      {
-        sounds[i].offset = offset
-      }
-    }
-  }
+  mutating func realignSound() { alignGeneratedSound() }
 }

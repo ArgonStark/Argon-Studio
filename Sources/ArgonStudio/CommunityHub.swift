@@ -412,7 +412,8 @@ struct PromptDetail: View {
       Text(item.title).font(.title2.bold()).textSelection(.enabled)
       Text(item.author).font(.callout).foregroundStyle(Color.muted)
       if let player {
-        VideoPlayer(player: player).frame(height: 208).clipShape(RoundedRectangle(cornerRadius: 10))
+        StudioPlayer(player: player).frame(height: 208).clipShape(
+          RoundedRectangle(cornerRadius: 10))
         Button("Close preview") { stop() }.font(.callout)
       } else {
         Button {

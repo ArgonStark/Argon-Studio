@@ -33,7 +33,7 @@ struct GalleryPlayer: View {
   var body: some View {
     VStack(spacing: 9) {
       if let player {
-        VideoPlayer(player: player).aspectRatio(16 / 9, contentMode: .fit).clipShape(
+        StudioPlayer(player: player).aspectRatio(16 / 9, contentMode: .fit).clipShape(
           RoundedRectangle(cornerRadius: 11))
         Button("Close preview") { stop() }.buttonStyle(.plain).font(.callout).foregroundStyle(
           Color.minty)

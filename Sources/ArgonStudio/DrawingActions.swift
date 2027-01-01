@@ -177,6 +177,7 @@ extension Studio {
         let span = min(asset.length, q.duration - begin)
         if let id = layerID, let n = q.layers.firstIndex(where: { $0.id == id }) {
           q.layers[n].asset = asset
+          q.layers[n].marker = nil
           q.layers[n].duration = span
           q.layers[n].start = begin
           q.layers[n].timeOrigin = nil

@@ -1,3 +1,4 @@
+import AVKit
 import AppKit
 import SwiftUI
 
@@ -60,14 +61,15 @@ import SwiftUI
     studio.invalidate()
   }
   func applicationDidFinishLaunching(_ note: Notification) {
-    let check = CommandLine.arguments.contains("--studio-check")
+    let tutorialDemo = CommandLine.arguments.contains("--studio-tutorial-check")
+    let check = tutorialDemo || CommandLine.arguments.contains("--studio-check")
     studio = Studio(test: check)
     let host = NSHostingView(rootView: Root().environmentObject(studio))
     window = NSWindow(
       contentRect: NSRect(x: 0, y: 0, width: 1430, height: 885),
       styleMask: [.titled, .resizable, .closable, .miniaturizable], backing: .buffered, defer: false
     )
-    window.title = "Argon Studio"
+    window.title = tutorialDemo ? "Argon Studio · Isolated test session" : "Argon Studio"
     window.titlebarAppearsTransparent = true
     window.isReleasedWhenClosed = false
     window.appearance = NSAppearance(named: .darkAqua)
@@ -81,7 +83,9 @@ import SwiftUI
     window.setFrameAutosaveName(check ? "Test Window" : "Studio Window")
     menu()
     window.makeKeyAndOrderFront(nil)
-    if check {
+    if tutorialDemo {
+      studio.openTutorial(CommandLine.arguments.contains("--fa"))
+    } else if check {
       Task { await self.check(host) }
     } else {
       NSApp.activate(ignoringOtherApps: true)
@@ -388,6 +392,68 @@ import SwiftUI
       print("A/B frame render, animatic and portable archive OK")
       studio.history.add("Test", "سلام", "Demo")
       precondition(studio.history.read("سلام").count == 1)
+      studio.openTutorial(true)
+      while studio.busy { try await Task.sleep(nanoseconds: 100_000_000) }
+      guard studio.p.clips.count == 6, studio.p.layers.count == 6, studio.p.sounds.count == 6,
+        studio.p.soundDraft?.count == 12,
+        studio.p.layers.allSatisfy({ $0.marker != nil }), studio.live
+      else {
+        throw Failure(studio.error ?? "Local tutorial did not open.")
+      }
+      let before = studio.p
+      studio.move(1)
+      precondition(studio.p.layers[0].start == 5.0)
+      studio.undo()
+      precondition(studio.p == before)
+      studio.choose(0)
+      for _ in 0..<80 {
+        if studio.livePlayer != nil { break }
+        try await Task.sleep(nanoseconds: 100_000_000)
+      }
+      try await Task.sleep(nanoseconds: 400_000_000)
+      v.layoutSubtreeIfNeeded()
+      guard let snapshot = v.bitmapImageRepForCachingDisplay(in: v.bounds) else {
+        throw Failure("Tutorial snapshot failed.")
+      }
+      v.cacheDisplay(in: v.bounds, to: snapshot)
+      try snapshot.representation(using: .png, properties: [:])!.write(
+        to: dir.appendingPathComponent("Native-25.png"))
+      guard let player = studio.livePlayer else {
+        throw Failure(studio.error ?? "No tutorial proxy.")
+      }
+      for _ in 0..<60 {
+        if player.currentItem?.status == .readyToPlay && player.currentTime().seconds > 0.08 {
+          break
+        }
+        try await Task.sleep(nanoseconds: 50_000_000)
+      }
+      guard let item = player.currentItem, item.status == .readyToPlay,
+        player.currentTime().seconds > 0.08
+      else {
+        throw Failure("Tutorial playback did not advance.")
+      }
+      let generator = AVAssetImageGenerator(asset: item.asset)
+      let frame = try await generator.image(at: player.currentTime()).image
+      guard frame.width >= 240 && frame.height > frame.width else {
+        throw Failure("Tutorial frame missing.")
+      }
+      try NSBitmapImageRep(cgImage: frame).representation(using: .png, properties: [:])!.write(
+        to: dir.appendingPathComponent("Native-25-frame.png"))
+      studio.task = "Plan edit"
+      studio.draft = "Shot 3, screen detail, focus 80% 50%, zoom 4x"
+      studio.reviewOnDevice()
+      guard studio.plan?.shots[2].detail?.magnification == 4, studio.p == before else {
+        throw Failure(studio.error ?? "Local edit did not stage correctly.")
+      }
+      studio.addPointer(.guide)
+      while studio.busy { try await Task.sleep(nanoseconds: 100_000_000) }
+      guard studio.p.layers.count == 6,
+        studio.p.layers.last?.asset?.drawing?.name == InkPreset.guide.id
+      else {
+        throw Failure(studio.error ?? "Pointer replacement failed.")
+      }
+      print(
+        "Tutorial, live detail preview, shot-bound pointers, moved cues and drawing replacement OK")
       print(
         "NATIVE CHECK PASS \(studio.library.count) entries, native screens, undo/redo and journal")
       exit(0)

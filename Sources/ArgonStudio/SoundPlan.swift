@@ -236,3 +236,47 @@ extension SoundCue {
     return result
   }
 }
+
+extension Project {
+  /// Remove shot-bound cues from the active cut when the shot is deleted.
+  /// The media remains in the project bin and the entire edit is undoable.
+  mutating func reconcileCut(replacing previous: [Clip]) {
+    let removed = Set(previous.map(\.id)).subtracting(clips.map(\.id))
+    if !removed.isEmpty {
+      layers.removeAll { $0.marker.map { removed.contains($0.shot) } ?? false }
+      let dropped = Set(
+        (soundDraft ?? []).filter { removed.contains($0.shot) && $0.kind != .music }.map(\.id))
+      soundDraft?.removeAll { dropped.contains($0.id) }
+      sounds.removeAll { $0.generatedCue.map(dropped.contains) ?? false }
+    }
+    alignGeneratedSound()
+  }
+
+  /// Preserve absolute placement for recordings and manual tracks. Only cues
+  /// attached to a surviving shot follow that shot across a re-order.
+  mutating func alignGeneratedSound() {
+    let draft = soundDraft ?? []
+    guard !draft.isEmpty || layers.contains(where: { $0.marker != nil }) else { return }
+    let times = MediaCore.offsets(clips.map(\.seconds))
+    let starts = Dictionary(
+      zip(clips.indices, clips).map { ($1.id, (times[$0], $1.seconds)) },
+      uniquingKeysWith: { a, _ in a })
+    for i in layers.indices {
+      guard let pin = layers[i].marker, let (time, length) = starts[pin.shot] else { continue }
+      let delay = min(pin.delay, max(0, length - 0.08))
+      layers[i].start = time + delay
+      layers[i].duration = min(layers[i].asset?.length ?? layers[i].duration, length - delay)
+    }
+    var offsets = [UUID: Double]()
+    for cue in draft {
+      if let (time, length) = starts[cue.shot], cue.delay < length {
+        offsets[cue.id] = time + cue.delay
+      }
+    }
+    for i in sounds.indices {
+      if let key = sounds[i].generatedCue, let start = offsets[key] {
+        sounds[i].offset = start
+      }
+    }
+  }
+}

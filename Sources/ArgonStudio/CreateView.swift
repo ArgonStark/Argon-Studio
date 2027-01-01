@@ -333,7 +333,11 @@ struct StartInspiration: View {
           }.padding(32)
         }.frame(height: 287).clipShape(RoundedRectangle(cornerRadius: 18))
         VStack(alignment: .leading, spacing: 12) {
-          Text("Start with your project").font(.title2.bold())
+          HStack {
+            Text("Start with your project").font(.title2.bold())
+            Spacer()
+            TutorialMenu().fixedSize()
+          }
           LazyVGrid(columns: [GridItem(.adaptive(minimum: 180), spacing: 11)], spacing: 11) {
             ForEach([ContentKind.launch, .demo, .lesson, .journal, .release, .documentary]) {
               item in

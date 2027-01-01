@@ -127,6 +127,7 @@ struct Asset: Identifiable, Codable, Equatable {
   var credit: MediaCredit?
   var animation: MotionRecipe?
   var drawing: DrawingRecipe?
+  var displayAspect: Double?
   var bundled: Bool {
     path.range(
       of: #"^(sample:[0-6]|plate:[a-z0-9-]{1,90}|preview:[a-zA-Z0-9_-]{1,128})$"#,
@@ -173,6 +174,18 @@ struct Adjustment: Codable, Equatable {
       && (0...3).contains(saturation) && (0...3).contains(quarterTurns) && effects.contains(effect)
   }
 }
+struct ScreenDetail: Equatable, Codable {
+  var heading = ""
+  var brand = ""
+  var accent = "83F0C6"
+  var x = 0.5, y = 0.5
+  var magnification = 2.8
+  var outline = true
+  var valid: Bool {
+    heading.count <= 160 && brand.count <= 90 && DrawingRecipe.colorValid(accent)
+      && (0...1).contains(x) && (0...1).contains(y) && (1...8).contains(magnification)
+  }
+}
 struct Clip: Identifiable, Codable, Equatable {
   var id = UUID()
   var asset: Asset
@@ -185,6 +198,11 @@ struct Clip: Identifiable, Codable, Equatable {
   var speed = 1.0
   var gain = 1.0
   var adjustment: Adjustment?
+  var detail: ScreenDetail?
+  var pictureAspect: Double {
+    let value = asset.displayAspect ?? 16.0 / 9
+    return tone.quarterTurns % 2 == 0 ? value : 1 / value
+  }
   var endSpeed: Double?
   var tone: Adjustment {
     get { adjustment ?? Adjustment() }
@@ -318,6 +336,12 @@ struct LayerKey: Identifiable, Codable, Equatable {
     set { transform = newValue == LayerTransform() ? nil : newValue }
   }
 }
+struct DetailMarker: Equatable, Codable {
+  var shot: UUID
+  var point: InkPoint
+  var delay: Double
+  var valid: Bool { point.valid && (0...86400).contains(delay) }
+}
 struct Layer: Identifiable, Codable, Equatable {
   var id = UUID()
   var asset: Asset?
@@ -325,6 +349,7 @@ struct Layer: Identifiable, Codable, Equatable {
   var start = 0.0, duration = 2.0, x = 0.5, y = 0.5, endX = 0.5, endY = 0.5, size = 0.35,
     opacity = 1.0
   var visible = true, fade = true
+  var marker: DetailMarker?
   var keys: [LayerKey]?
   var smooth: Bool?
   var chroma: Bool?
@@ -545,7 +570,7 @@ struct Project: Codable, Equatable {
       Set(cues.map(\.id)).count == cues.count,
       Set(layers.map(\.id)).count == layers.count,
       layers.allSatisfy({
-        $0.validKeys && (0...86400).contains($0.timeOrigin ?? 0)
+        $0.marker?.valid != false && $0.validKeys && (0...86400).contains($0.timeOrigin ?? 0)
           && (0.001...86400).contains($0.originalDuration ?? $0.duration) && $0.duration > 0
           && $0.duration < 86400 && $0.start >= 0
           && $0.start < 86400
@@ -557,13 +582,15 @@ struct Project: Codable, Equatable {
       clips.allSatisfy({
         $0.seconds > 0 && $0.start >= 0 && (0.5...3).contains($0.speed) && (0...3).contains($0.gain)
           && (0.5...3).contains($0.endSpeed ?? $0.speed) && $0.tone.valid
+          && $0.detail?.valid != false
           && $0.seconds <= $0.maxDuration + 0.05
       }),
       sounds.allSatisfy({
         $0.offset >= 0 && $0.offset < 86400 && (0...3).contains($0.gain) && $0.trim >= 0
       }),
       (media + clips.map(\.asset) + sounds.map(\.asset) + layers.compactMap(\.asset)).allSatisfy({
-        $0.length > 0 && $0.animation?.valid != false && $0.drawing?.valid != false
+        $0.length > 0 && (0.001...1000).contains($0.displayAspect ?? 1)
+          && $0.animation?.valid != false && $0.drawing?.valid != false
           && ($0.path.hasPrefix("/") || $0.bundled)
       })
     else { throw Failure("This project contains invalid media, timing or settings.") }

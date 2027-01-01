@@ -13,7 +13,7 @@ dir="$app/Contents"
 mkdir -p "$dir/MacOS" "$dir/Resources"
 export MACOSX_DEPLOYMENT_TARGET=14.0
 cargo build --locked --release --offline
-compile_flags=(-I Engine/include target/release/libargon_core.a -Xlinker -dead_strip)
+compile_flags=(-I Engine/include target/release/libargon_core.a -framework AVKit -Xlinker -dead_strip)
 if [[ "${ARGON_RELEASE:-0}" == 1 ]]; then compile_flags+=(-O); fi
 swiftc "${compile_flags[@]}" -swift-version 5 -module-cache-path work/build/modules -target "$(uname -m)-apple-macosx14.0" -j 5 Sources/ArgonStudio/*.swift -o work/build/ArgonStudio
 cp work/build/ArgonStudio "$dir/MacOS/"
@@ -27,6 +27,8 @@ done
 mkdir -p "$dir/Resources/Engines/"{Blender,Remotion}
 cp Examples/Blender/{studio.py,scene.json} "$dir/Resources/Engines/Blender/"
 cp Examples/Remotion/{index.jsx,story.json,package.json,package-lock.json} "$dir/Resources/Engines/Remotion/"
+mkdir -p "$dir/Resources/Tutorial"
+cp Documentation/Images/{editor,create,frames,drawing,sound}.jpg "$dir/Resources/Tutorial/"
 mkdir -p "$dir/Resources/Prompts"
 cp Prompts/catalog.json "$dir/Resources/Prompts/"
 mkdir -p "$dir/Resources/Prompts/media"

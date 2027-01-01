@@ -48,6 +48,7 @@ extension Project {
     a.id = old.id
     a.credit = old.credit
     a.animation = old.animation
+    a.drawing = old.drawing
     q.remap { $0.id == old.id ? a : $0 }
     for i in q.sounds.indices where q.sounds[i].asset.id == a.id {
       q.sounds[i].peaks = []

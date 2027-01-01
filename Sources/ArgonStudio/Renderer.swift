@@ -75,14 +75,31 @@ final class Runner: @unchecked Sendable {
       ffprobe,
       [
         "-v", "error", "-protocol_whitelist", "file,pipe", "-show_entries",
-        "stream=codec_type:stream_disposition=attached_pic:format=duration", "-of", "json",
+        "stream=codec_type,width,height,display_aspect_ratio:stream_disposition=attached_pic:stream_side_data=rotation:format=duration",
+        "-of", "json",
         url.path,
       ], limit: 30)
     let json = try JSONSerialization.jsonObject(with: data) as? [String: Any]
     let streams = json?["streams"] as? [[String: Any]] ?? []
-    let video = streams.contains {
+    let picture = streams.first {
       ($0["codec_type"] as? String) == "video"
         && ($0["disposition"] as? [String: Int])?["attached_pic"] != 1
+    }
+    let video = picture != nil
+    var aspect: Double?
+    if let track = picture, let w = track["width"] as? Int, let h = track["height"] as? Int, w > 0,
+      h > 0
+    {
+      var a = Double(w) / Double(h)
+      if let dar = track["display_aspect_ratio"] as? String {
+        let parts = dar.split(separator: ":").compactMap { Double($0) }
+        if parts.count == 2, parts[0] > 0, parts[1] > 0 { a = parts[0] / parts[1] }
+      }
+      let side = track["side_data_list"] as? [[String: Any]] ?? []
+      if let rotation = side.compactMap({ $0["rotation"] as? Int }).first, rotation % 180 != 0 {
+        a = 1 / a
+      }
+      if (0.001...1000).contains(a) { aspect = a }
     }
     let audio = streams.contains { ($0["codec_type"] as? String) == "audio" }
     let image = video && imageTypes.contains(url.pathExtension.lowercased())
@@ -91,7 +108,7 @@ final class Runner: @unchecked Sendable {
     else { throw Failure("Unsupported media or unknown duration for \(url.lastPathComponent)") }
     return Asset(
       path: url.path, kind: image ? "image" : video ? "video" : "audio",
-      length: image ? 5 : duration, audio: audio)
+      length: image ? 5 : duration, audio: audio, displayAspect: aspect)
   }
   func extractAudio(_ clip: Clip, to out: URL) throws {
     try exec(
@@ -155,16 +172,28 @@ extension Runner {
       inputs += ["-threads", "2", "-protocol_whitelist", "file,pipe", "-i", c.asset.url.path]
       var chain = "[\(v):v:0]settb=AVTB,setpts='\(c.playbackPTS)',"
       if !isPhoto { chain += "fps=\(fps),tpad=stop_mode=clone:stop_duration=1," }
-      chain += pipeline.frame(c.tone, fit: p.fit) + ",setsar=1,format=yuv444p,"
-      // A preview ending partway through a move must keep the speed of the full shot.
-      var motionFrames: Int?
-      if let original = originalClips[c.id], original.seconds > c.seconds {
-        motionFrames = Int((original.seconds * rate).rounded())
+      if let style = c.detail {
+        let layout = ProductStage(w, h)
+        let sheet = dir.appendingPathComponent("Product-\(i).png")
+        let place = previewSource?.clips.firstIndex(where: { $0.id == c.id }) ?? i
+        try layout.plate(
+          style, index: place, count: previewSource?.clips.count ?? p.clips.count, to: sheet)
+        inputs += ["-loop", "1", "-framerate", String(fps), "-t", exact(d), "-i", sheet.path]
+        chain += layout.filters(
+          style, shot: i, plate: index, transform: c.tone, photo: isPhoto, frames: n, fps: fps)
+        index += 1
+      } else {
+        chain += pipeline.frame(c.tone, fit: p.fit) + ",setsar=1,format=yuv444p,"
+        // A preview ending partway through a move must keep the speed of the full shot.
+        var motionFrames: Int?
+        if let original = originalClips[c.id], original.seconds > c.seconds {
+          motionFrames = Int((original.seconds * rate).rounded())
+        }
+        chain +=
+          pipeline.camera(
+            c, frames: n, motionFrames: motionFrames,
+            motionOffset: i == 0 ? Int((previewSkip * rate).rounded()) : 0) + ","
       }
-      chain +=
-        pipeline.camera(
-          c, frames: n, motionFrames: motionFrames,
-          motionOffset: i == 0 ? Int((previewSkip * rate).rounded()) : 0) + ","
       chain += try pipeline.color(c, shot: i)
       chain += ",trim=end_frame=\(n),settb=1/\(fps),setpts=N"
       if c.transition == "Fade" || c.transition == "White flash" {
@@ -234,6 +263,13 @@ extension Runner {
     }
     for (i, layer) in p.layers.enumerated()
     where layer.visible && layer.start < p.duration && (layer.asset != nil || !layer.text.isEmpty) {
+      var target: InkPoint?
+      if let pin = layer.marker {
+        guard let clip = p.clips.first(where: { $0.id == pin.shot }), clip.detail != nil else {
+          continue
+        }
+        target = ProductStage(w, h).point(for: clip)
+      }
       let length = exact(max(0.001, layer.duration))
       let skip = layer.timeOrigin ?? 0
       let span = layer.originalDuration ?? layer.duration
@@ -254,7 +290,8 @@ extension Runner {
         try overlay(layer.text, style, w, h, to: u)
         inputs += ["-loop", "1", "-framerate", String(fps), "-t", length, "-i", u.path]
       }
-      let width = fullText ? w : max(2, Int(Double(w) * layer.size) / 2 * 2)
+      let baseWidth = layer.marker == nil ? w : min(w, h)
+      let width = fullText ? w : max(2, Int(Double(baseWidth) * layer.size) / 2 * 2)
       var effect =
         "[\(index):v:0]fps=\(fps),"
         + (try layer.transformFilters(width: width, layer: i, fps: fps, directory: dir))
@@ -266,8 +303,12 @@ extension Runner {
       effect += layer.scaleFilter
       let start = number(layer.start)
       let end = number(layer.start + layer.duration)
-      let x = layer.positionExpression(horizontal: true)
-      let y = layer.positionExpression(horizontal: false)
+      var x = layer.positionExpression(horizontal: true)
+      var y = layer.positionExpression(horizontal: false)
+      if let pin = layer.marker, let goal = target {
+        x += "+W*(\(exact(goal.x - 0.5)))-w*(\(exact(pin.point.x - 0.5)))"
+        y += "+H*(\(exact(goal.y - 0.5)))-h*(\(exact(pin.point.y - 0.5)))"
+      }
       filters.append(
         effect
           + ",setpts=PTS-STARTPTS+\(start)/TB[fg\(i)];\(last)[fg\(i)]overlay=x='\(x)':y='\(y)':enable='between(t,\(start),\(end))':eof_action=pass:repeatlast=0[over\(i)]"

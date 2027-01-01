@@ -242,6 +242,48 @@ do {
   print(
     "Vector drawing presets, cel timing, vertical coordinates, clean transparency and portable re-edit OK"
   )
+  var product = Project()
+  product.clips = [
+    Clip(
+      asset: try r.probe(
+        dir.deletingLastPathComponent().appendingPathComponent("Documentation/Images/editor.jpg")),
+      seconds: 0.65), Clip(asset: source, start: 2, seconds: 0.75),
+  ]
+  product.clips[0].detail = ScreenDetail(
+    heading: "Pick a frame", brand: "Argon Studio", x: 0.5, y: 0.5)
+  product.clips[1].detail = ScreenDetail(
+    heading: "مراحل ادیت ویدیو", brand: "نسخهٔ نمونه", x: 0.76, y: 0.2, magnification: 1.35)
+  product.layers = [
+    Layer(
+      asset: staticBox, start: 0.0, duration: 0.25, size: 1, fade: false,
+      marker: DetailMarker(shot: product.clips[0].id, point: InkPoint(0.15, 0.15), delay: 0))
+  ]
+  for ratio in ratios {
+    product.ratio = ratio
+    let output = home.appendingPathComponent(
+      "Product-\(ratio.replacingOccurrences(of:":",with:"x")).mp4")
+    try r.render(product, to: output, edge: 270)
+    let movie = try r.probe(output)
+    precondition(abs(movie.length - product.duration) < 0.07)
+    let (w, h) = dimensions(ratio, 270)
+    let view = ProductStage(w, h)
+    let spot = view.point(for: product.clips[0])
+    let frame = try r.exec(
+      ff,
+      [
+        "-v", "error", "-i", output.path, "-frames:v", "1", "-pix_fmt", "gray", "-f", "rawvideo",
+        "-",
+      ])
+    precondition(frame[Int(spot.y * Double(h)) * w + Int(spot.x * Double(w))] > 210)
+    var phone = product.clips[0]
+    phone.asset.displayAspect = 0.5
+    phone.detail?.x = 1
+    let edge = view.point(for: phone)
+    precondition(edge.x > spot.x && edge.x < view.screen.bounds.maxX / Double(w))
+  }
+  product.clips[1].detail?.accent = "broken="
+  precondition((try? product.checked()) == nil)
+  print("Product windows, detail insets, image and video in four formats OK")
   let high = LayerTransform(zoom: 1.5, angle: 90, alpha: 1)
   let low = LayerTransform(zoom: 0.3, angle: 0, alpha: 0)
   var badge = Layer(
@@ -458,6 +500,72 @@ do {
       && reconnected.clips[2].asset.url == tagged.media[1].url)
   precondition((try? tagged.relinking(tagged.media[0], to: testAudio)) == nil)
   print("Reusable assets, annotations and safe timeline relink OK")
+  var targeted = Project.demo()
+  let tiedID = targeted.clips[1].id
+  let bound = SoundCue(kind: .speech, shot: tiedID, delay: 0.2, duration: 1.5, text: "Hello")
+  targeted.soundDraft = [bound]
+  targeted.sounds = [
+    Sound(asset: testAudio, offset: 5.2, generatedCue: bound.id),
+    Sound(asset: testAudio, offset: 0.8),
+  ]
+  targeted.layers = [
+    Layer(
+      asset: staticBox, start: 5.1, duration: 0.25, size: 1,
+      marker: DetailMarker(shot: tiedID, point: InkPoint(0.15, 0.15), delay: 0.1))
+  ]
+  let edits = try Plan.local(
+    """
+    All shots, 3 seconds, 9:16, 30 fps, show captions
+    Shot 2, screen detail, focus 75% 30%, zoom 3x, heading "Press 42"
+    Shot 1, warm, fade, slow push, speed 1.25x
+    شات ۲، زیرنویس «هر روز ۱۵ ثانیه، از ۱۲:۳۰ تا ۱۲:۳۱»
+    شات ۲، بی‌صدا
+    Move shot 2 to 1
+    """, project: targeted, selection: 4)
+  let changed = try edits.apply(targeted)
+  precondition(
+    changed.clips[0].id == tiedID && changed.clips[0].gain == 0 && changed.clips[0].seconds == 3)
+  precondition(
+    changed.clips[0].detail?.heading == "Press 42" && changed.clips[0].detail?.x == 0.75
+      && changed.clips[0].detail?.magnification == 3)
+  precondition(
+    changed.clips[0].caption.contains("هر روز ۱۵") && changed.sounds[0].offset == 0.2
+      && changed.sounds[1].offset == 0.8 && changed.layers[0].start == 0.1)
+  precondition(
+    changed.clips[1].grade == "Amber glass" && changed.clips[1].speed == 1.25
+      && changed.clips[1].motion == "Slow push")
+  precondition(changed.ratio == "9:16" && changed.fps == 30 && changed.burn)
+  let localPersian = try Plan.local(
+    "شات ۲، ۳٫۵ ثانیه، رنگ گرم، تمرکز ۶۰٪ ۲۰٪، زوم ۴", project: targeted, selection: 0
+  ).apply(targeted)
+  precondition(
+    localPersian.clips[1].seconds == 3.5 && localPersian.clips[1].detail?.x == 0.60
+      && localPersian.clips[1].detail?.y == 0.2 && localPersian.clips[1].detail?.magnification == 4)
+  for invalid in [
+    "", "shot 0, mute", "Shot 7, 2 seconds", "Shot 2, 30 seconds, 40 seconds", "Focus 101% 30%",
+    "Speed 4x", "4 fps", "zoom 15x", "remove everything", "shot 2, 2 seconds, shot 3, fade",
+  ] {
+    precondition((try? Plan.local(invalid, project: targeted, selection: 0)) == nil, invalid)
+  }
+  let reorderedPlan = try Plan.parse(
+    #"{"summary":"Test","ratio":"4:5","frameRate":25,"showCaptions":false,"shots":[{"source":1,"seconds":2,"caption":"Check","grade":"Original","motion":"Still","transition":"Cut","detail":{"heading":"Zoom","brand":"Demo","x":0.25,"y":0.75,"magnification":4,"outline":true,"accent":"00FF66"}},{"source":1,"seconds":2,"caption":"Again","grade":"Original","motion":"Still","transition":"Cut"}],"narration":"","visualPrompt":""}"#
+  )
+  let doubled = try reorderedPlan.apply(targeted)
+  precondition(
+    doubled.clips.count == 2 && doubled.clips[0].id != doubled.clips[1].id
+      && doubled.clips[0].id == tiedID)
+  precondition(
+    doubled.clips[0].detail?.magnification == 4 && doubled.layers[0].start == 0.1
+      && doubled.sounds[0].offset == 0.2 && !doubled.burn)
+  let removed = try Plan.local("Remove shot 2", project: targeted, selection: 1).apply(targeted)
+  precondition(
+    removed.sounds.count == 1 && removed.sounds[0].offset == 0.8 && removed.layers.isEmpty
+      && removed.soundDraft?.isEmpty == true)
+  let lost = try testDrawing.relinking(animBox, to: animBox)
+  precondition(lost.layers.first?.asset?.drawing != nil)
+  print(
+    "English and Persian local edits, source indexes, duplicate, deletion, linked pointers, sound and relink OK"
+  )
   let plan = try Plan.parse(
     #"{"summary":"Launch","shots":[{"source":0,"seconds":3,"caption":"سلام","grade":"Solar dusk","motion":"Still","transition":"Fade"}],"narration":"Voice","visualPrompt":"Earth"}"#
   )
