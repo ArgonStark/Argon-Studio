@@ -213,7 +213,7 @@ struct ContentRoom: View {
             CaptureButton()
             Text(
               brief.sources.isEmpty
-                ? "Using all imported visuals in order. Select specific files to limit the board."
+                ? "Using footage in bin order. Select specific files to include individual graphics or change the order."
                 : "Using \(brief.sources.count) chosen files. Numbers show the order of use."
             ).font(.caption).foregroundStyle(Color.muted)
             Toggle(
@@ -225,7 +225,9 @@ struct ContentRoom: View {
             ).toggleStyle(.checkbox)
             Text("Off shares numbered sources, media types and durations.").font(.caption)
               .foregroundStyle(Color.muted)
-            if !brief.sources.isEmpty { Button("Use all sources") { s.episodeForm.sources = [] } }
+            if !brief.sources.isEmpty {
+              Button("Use default sources") { s.episodeForm.sources = [] }
+            }
             ForEach(sources) { a in
               Button {
                 if brief.sources.contains(a.id) {
@@ -246,7 +248,7 @@ struct ContentRoom: View {
                 }
               }.buttonStyle(.plain)
             }
-            if sources.isEmpty {
+            if brief.available(s.p).isEmpty {
               Label("Draft images only", systemImage: "rectangle.dashed").foregroundStyle(.orange)
               Text("Attach real footage before publishing. A draft image is a placeholder.").font(
                 .callout

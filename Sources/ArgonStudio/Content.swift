@@ -152,7 +152,7 @@ struct ContentBrief: Codable, Equatable {
   }
   func available(_ p: Project) -> [Asset] {
     let pool = p.media.filter { $0.kind != "audio" && $0.id != p.logo && !$0.bundled }
-    if sources.isEmpty { return pool }
+    if sources.isEmpty { return p.storySources.filter { !$0.bundled } }
     let index = Dictionary(uniqueKeysWithValues: pool.map { ($0.id, $0) })
     return sources.compactMap { index[$0] }
   }
@@ -321,5 +321,20 @@ struct BriefDocument: Identifiable {
 
   func excerpt(_ selected: Set<Int>) -> String {
     rows.filter { selected.contains($0.id) }.map(\.text).joined(separator: "\n")
+  }
+}
+
+extension Project {
+  /// Brand artwork belongs in the kit. Never treat it or an annotation
+  /// as footage for a new draft unless deliberately used as a shot.
+  var storySources: [Asset] {
+    let explicit = Set(clips.map(\.asset.id))
+    var extras = Set(cast.flatMap(\.references))
+    if let logo { extras.insert(logo) }
+    extras.formUnion(layers.compactMap { $0.asset?.id })
+    return media.filter { a in
+      a.kind != "audio"
+        && (explicit.contains(a.id) || (!extras.contains(a.id) && a.drawing?.transparent != true))
+    }
   }
 }

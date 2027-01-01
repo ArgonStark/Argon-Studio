@@ -19,7 +19,38 @@ import Foundation
     frames[0].review = true
     frames[2].review = true
     frames[4].review = true
+    let testWord = ControlLabel(
+      text: "Create three poses", rect: CGRect(x: 0.18, y: 0.30, width: 0.13, height: 0.03),
+      confidence: 1)
+    let plate = ProductStage(1080, 1920)
+    let focus = testWord.focus(ScreenDetail(), stage: plate, aspect: 16 / 9)
+    precondition(abs(focus.x - 0.245) < 0.0001 && abs(focus.y - 0.315) < 0.0001 && focus.valid)
+    precondition(ControlLabel.quoted("روی «Save kit» بزن.") == "Save kit")
+    precondition(ControlLabel.quoted("Choose “One” or “Two”") == nil)
+    precondition(
+      ControlLabel.matches([testWord], for: "  Create THREE poses…", whole: true) == [testWord])
+    precondition(
+      ControlLabel.matches([testWord, testWord], for: "create three poses", whole: true).count == 2)
+    precondition(ControlLabel.matches([testWord], for: "poses", whole: true).isEmpty)
+    precondition(ControlLabel.matches([testWord], for: "poses", whole: false) == [testWord])
+    let screen = try runner.probe(root.appendingPathComponent("Documentation/Images/guide.jpg"))
+    let c = Clip(asset: screen)
+    let guide = try runner.screenRead(c, at: 0, recognize: ocr)
+    var rotated = c
+    rotated.tone.quarterTurns = 1
+    let swapped = try runner.screenRead(rotated, at: 0, recognize: false)
+    precondition(abs(swapped.aspect * guide.aspect - 1) < 0.01)
     if ocr {
+      let found = ControlLabel.matches(guide.labels, for: "Create three poses", whole: true)
+      guard let hit = found.first, found.count == 1, abs(hit.point.x - 0.249) < 0.03,
+        abs(hit.point.y - 0.371) < 0.03
+      else {
+        throw Failure(
+          "Could not locate Create three poses in the sample at the expected position. Matches = \(found.count)."
+        )
+      }
+      print("Located an on-screen control locally at", hit.point)
+
       guard frames[4].selectionText.localizedCaseInsensitiveContains("Editor") else {
         throw Failure("Could not read the demo controls.")
       }

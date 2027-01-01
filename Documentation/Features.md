@@ -104,7 +104,7 @@ The main application is the native Mac editor. Read each row for the actual scop
 | 67 | AI-Powered Editing | Connected | Review a structured edit plan before applying it. A local command parser handles common changes without an account. |
 | 68 | Manual Editing Controls | Local | Change duration, source range, order, crop, rotation, scale and framing. Split or duplicate clips. |
 | 69 | Live Preview | Local | Loop the shot, preview a 15-second run with joins or review the full cut. Opt in to hear the mix. Edits rebuild a reduced-resolution preview. |
-| 70 | Scene Editor | Local | Replace a picture, set a screen inset, place a linked click or arrow, and edit each shot independently. |
+| 70 | Scene Editor | Local | Replace a picture, find a control by name and review a close-up. Build a separate tutorial with linked arrows, captions and voice lines. |
 | 71 | Layer Management | Local | Control layer order, visibility, opacity, timing, content and position. |
 | 72 | Keyframe Editor | Local | Move path points and interpolate position, size, rotation and opacity with linear, smooth, ease-in, ease-out or hold curves. |
 | 73 | Speed Control | Local | Set start and end speeds. The renderer adjusts video timing and source audio together. |

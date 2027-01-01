@@ -92,6 +92,11 @@ struct ScreenDetailControls: View {
             s.edit { $0.detail = next }
           }))
       if s.current?.detail != nil {
+        Button {
+          s.openScreenCut(single: style)
+        } label: {
+          Label("Find a control by name…", systemImage: "text.magnifyingglass")
+        }
         TextField("Heading", text: input(\.heading), axis: .vertical).lineLimit(1...3)
         TextField("Brand", text: input(\.brand))
         if let current = s.current {

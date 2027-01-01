@@ -148,6 +148,10 @@ do {
     demo.cast = [guide]
     demo.media += images
     let titles = Set(demo.clips.map(\.id))
+    var followUp = demo.nextEpisode("New use")
+    precondition(followUp.storySources.isEmpty && ContentBrief().available(followUp).isEmpty)
+    followUp.episode = ContentBrief(kind: .demo, sources: [images[1].id])
+    precondition(followUp.episode?.available(followUp) == [images[1]])
     let variant = try demo.settingArtwork(
       guide, asset: images[0].id, shots: titles, position: .left, size: 0.3)
     let q = try variant.settingArtwork(

@@ -39,6 +39,8 @@ Choose **Create → Open tutorial** to open an independent, editable six-shot pr
 
 The sample lasts 24 seconds. To render a new example from source, run `zsh Tools/tutorial.sh` on the Mac. Add `--speak` for English or `--fa` with local Piper configured. Review the draft, then repeat with the same language and `--reuse --full` to export the approved project at 1080 × 1920 without generating new voices. Results remain in `work/tutorial`.
 
+For your own material, use [Screen cut](ScreenCut.md) to turn a linked storyboard into a new tutorial, match control names in the original pictures and produce a first cut with local sound.
+
 ## Quick edits on your Mac
 
 In **Editor → Codex**, select **Plan edit**, describe a change and choose **Local edit**. Each line can address the selected shot, a numbered shot, the first or last shot or all shots. The numbers refer to the original timeline in this request. Use a new line for each target. Actions that change order need their own line.

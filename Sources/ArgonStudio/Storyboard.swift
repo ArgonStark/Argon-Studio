@@ -14,6 +14,8 @@ struct ShotIdea: Identifiable, Codable, Equatable {
   var inPoint: Double?
   var voiceover: String?
   var effect: String?
+  var focusLabel: String?
+  var screen: ScreenDetail?
 }
 struct Storyboard: Codable, Equatable {
   var brief: String
@@ -28,7 +30,8 @@ struct Storyboard: Codable, Equatable {
         (0.25...600).contains($0.seconds) && grades.contains($0.grade)
           && motions.contains($0.camera) && cuts.contains($0.transition)
           && (0...86400).contains($0.inPoint ?? 0) && ($0.voiceover?.count ?? 0) <= 4000
-          && ($0.effect?.count ?? 0) <= 450 && $0.keywords.count <= 350 && $0.caption.count < 8192
+          && ($0.effect?.count ?? 0) <= 450 && ($0.focusLabel?.count ?? 0) <= 100
+          && $0.screen?.valid != false && $0.keywords.count <= 350 && $0.caption.count < 8192
       }
   }
   var text: String {
@@ -38,6 +41,7 @@ struct Storyboard: Codable, Equatable {
         "\(i+1). \(s.title)  ·  \(number(s.seconds))s\n\(s.caption)\n\(s.keywords)\n\(s.grade) / \(s.camera) / \(s.transition)"
           + (s.voiceover.map { "\nVoice · " + $0 } ?? "")
           + (s.effect.map { "\nEffect · " + $0 } ?? "")
+          + (s.focusLabel.map { "\nControl · " + $0 } ?? "")
       )
     }
     return rows.joined(separator: "\n\n")
@@ -47,7 +51,7 @@ struct Storyboard: Codable, Equatable {
     references: [Resource] = []
   ) -> String {
     let includeNames = p.episode == nil || p.episode?.includeFilenames == true
-    let sources = (p.episode?.available(p) ?? p.media.filter { $0.kind != "audio" }).enumerated()
+    let sources = (p.episode?.available(p) ?? p.storySources).enumerated()
       .map { n, v in
         "\(n+1). \(v.kind), \(number(v.length))s"
           + (includeNames ? ", " + String(v.name.prefix(180)) : "")
@@ -64,7 +68,8 @@ struct Storyboard: Codable, Equatable {
       Allowed camera strings: \(motions.joined(separator:" | "))
       Allowed transition strings: \(cuts.joined(separator:" | "))
       Allowed ratios: \(ratios.joined(separator:" | "))
-      Schema {"title":"Film title","ratio":"\(p.ratio)","shots":[{"title":"visual action","caption":"short caption or empty","keywords":"two visual keywords","seconds":3.0,"grade":"Original","camera":"Push in","transition":"Cut","source":0,"inPoint":0,"voiceover":"","effect":""}]}
+      For a software walkthrough, give each shot a concise heading. Set focusLabel only to a specific public control label supplied by the user or clearly visible in the attached screenshot. Never use personal data or a guessed label. Otherwise leave it empty.
+      Schema {"title":"Film title","ratio":"\(p.ratio)","shots":[{"title":"visual action","caption":"short caption or empty","keywords":"two visual keywords","seconds":3.0,"grade":"Original","camera":"Push in","transition":"Cut","source":0,"inPoint":0,"voiceover":"","effect":"","focusLabel":""}]}
       Source = 1-based position in available media, or 0 for an asset to find. For footage sourcing use 0 unless an existing clip actually fits. Return at least one shot, first transition Cut.
       Project direction: \(String(p.direction.prefix(6000)))
       Available media: \(String(sources.prefix(14000)))
@@ -82,7 +87,7 @@ struct Storyboard: Codable, Equatable {
         var seconds: Double
         var source: Int?
         var inPoint: Double?
-        var voiceover, effect: String?
+        var voiceover, effect, focusLabel: String?
       }
       var shots: [Item]
     }
@@ -94,7 +99,7 @@ struct Storyboard: Codable, Equatable {
       throw Failure(
         "No usable shot list in the response. Review it in History or refine your prompt.")
     }
-    let sources = project.episode?.available(project) ?? project.media.filter { $0.kind != "audio" }
+    let sources = project.episode?.available(project) ?? project.storySources
     var ends = [UUID: Double]()
     let shots = try record.shots.enumerated().map { i, s -> ShotIdea in
       guard (0.25...600).contains(s.seconds), s.title.count < 550, s.keywords.count <= 100,
@@ -119,7 +124,7 @@ struct Storyboard: Codable, Equatable {
         grade: pick(grades, s.grade), camera: pick(motions, s.camera),
         transition: i == 0 ? "Cut" : pick(cuts, s.transition), assetID: assetID,
         plate: project.episode?.kind.slate ?? reference(s.keywords + " " + s.title, index: i),
-        inPoint: from, voiceover: s.voiceover, effect: s.effect)
+        inPoint: from, voiceover: s.voiceover, effect: s.effect, focusLabel: s.focusLabel)
     }
     let result = Self(brief: brief, title: record.title, ratio: record.ratio, shots: shots)
     guard result.valid else { throw Failure("Check shot timing or the requested audio.") }
@@ -255,7 +260,7 @@ struct Storyboard: Codable, Equatable {
       : topic.map { persian ? $0.fa : $0.en } ?? [String(brief.prefix(140))]
     let media =
       project.episode?.available(project)
-      ?? project.media.filter { $0.kind != "audio" && !$0.bundled }
+      ?? project.storySources.filter { !$0.bundled }
     let wanted = duration ?? (Double(scenes.count) * (fast ? 1.8 : 3.2))
     let count = max(1, min(Int(wanted * 4), max(scenes.count, Int(ceil(wanted / 15)))))
     var shots = [ShotIdea]()

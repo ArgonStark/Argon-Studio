@@ -5,6 +5,7 @@ import UniformTypeIdentifiers
 @MainActor final class Studio: ObservableObject {
   lazy var community = CommunityHub(test: test)
   @Published var page = 0
+  @Published var screenSession: ScreenSession?
   @Published var extensionID = "feature-proof"
   @Published var extensionValues = [String: [String: String]]()
   @Published var episodeForm = ContentBrief()
@@ -443,6 +444,7 @@ import UniformTypeIdentifiers
     clearFrames()
     drawing = InkSession()
     castEdit = CastSession()
+    screenSession = nil
     artworkInput = nil
     languageSelection = nil
     stagedID = nil

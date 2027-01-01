@@ -211,7 +211,7 @@ struct CreateView: View {
       Button("Build timeline") { s.boardTimeline(append: false) }
     } message: {
       Text(
-        "The new storyboard replaces shots, subtitles and graphic layers. Music and other audio tracks stay in place. You can undo this edit."
+        "The new storyboard replaces shots, subtitles, graphics and generated sound. Imported music and manual tracks stay in place. You can undo this edit."
       )
     }
   }
@@ -272,6 +272,13 @@ struct CreateView: View {
       Spacer()
       if b.shots.contains(where: { !($0.voiceover ?? "").isEmpty || !($0.effect ?? "").isEmpty }) {
         Label("Sound planned", systemImage: "waveform").font(.caption).foregroundStyle(Color.minty)
+      }
+      if drafts == 0 {
+        Button {
+          s.openScreenCut()
+        } label: {
+          Label("Screen cut…", systemImage: "cursorarrow.rays")
+        }.buttonStyle(ActionStyle()).help("Find controls and assemble a tutorial as a new project")
       }
       if !s.p.clips.isEmpty {
         Button("Append") { s.boardTimeline(append: true) }.buttonStyle(ActionStyle())

@@ -30,6 +30,12 @@ Open **Create → Review frames**. Sample a recording and search for on-screen l
 
 ![Review frames sampled from a product tour](Documentation/Images/frames.jpg)
 
+### Find the right control
+
+Put one control in quotes per line or let the director suggest labels. With the screens linked, choose **[Screen cut](Documentation/ScreenCut.md) → Find quoted labels**. Check each detail, choose a pointer and prepare the voice. Build the result as a separate project.
+
+![Local label search with a magnified detail](Documentation/Images/screen-cut.jpg)
+
 ### Show where to click
 
 Choose **Editor → Layers → Add → Drawing** for a [vector animation](Documentation/Drawing.md). Park on the right frame, place a click pulse, draw an arrow or build a frame-by-frame animation. Keep the graphic editable and check it in every delivery format.

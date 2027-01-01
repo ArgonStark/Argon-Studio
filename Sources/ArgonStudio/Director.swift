@@ -351,7 +351,7 @@ extension Studio {
         Clip(
           asset: a, start: from, seconds: seconds, caption: s.caption, grade: s.grade,
           motion: s.camera,
-          transition: q.clips.isEmpty ? "Cut" : s.transition))
+          transition: q.clips.isEmpty ? "Cut" : s.transition, detail: s.screen))
     }
     let cues = SoundCue.storyboard(board, clips: Array(q.clips.dropFirst(index)))
     if !cues.isEmpty { q.soundDraft = (q.soundDraft ?? []) + cues }

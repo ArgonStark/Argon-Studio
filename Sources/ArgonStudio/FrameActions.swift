@@ -2,7 +2,7 @@ import SwiftUI
 
 extension Studio {
   var sampleSources: [Asset] {
-    p.episode?.available(p) ?? p.media.filter { $0.kind != "audio" }
+    p.episode?.available(p) ?? p.storySources
   }
   var reviewedFrames: FrameSelection { FrameSelection(sourceSamples, allowed: sampleSources) }
   var requestFrames: FrameSelection {

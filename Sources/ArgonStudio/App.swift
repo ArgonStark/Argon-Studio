@@ -625,6 +625,63 @@ import SwiftUI
       precondition(studio.artworkInput == nil)
       print(
         "Guide creation, pose assignment, local review, invalidation, animation input and undo OK")
+      let firstScreen = try Runner().probe(resources.appendingPathComponent("Tutorial/guide.jpg"))
+      let secondScreen = try Runner().probe(
+        resources.appendingPathComponent("Tutorial/continuity.jpg"))
+      var steps = Project()
+      steps.name = "Screen workshop"
+      steps.brandName = "Argon Studio"
+      steps.media = [firstScreen, secondScreen]
+      steps.storyboard = Storyboard(
+        brief: "Teach the character workflow.", title: "A familiar guide", ratio: "9:16",
+        shots: [
+          ShotIdea(
+            title: "Choose a palette", caption: "Create your first guide.", keywords: "",
+            seconds: 3, assetID: firstScreen.id, voiceover: "Give your guide three expressions.",
+            focusLabel: "Create three poses"),
+          ShotIdea(
+            title: "Link your drawing", caption: "Pick the right pose.", keywords: "", seconds: 3,
+            assetID: secondScreen.id, voiceover: "Choose the right pose for each step.",
+            focusLabel: "Link to 3 shots"),
+          ShotIdea(
+            title: "Review the cut", caption: "Check your colors.", keywords: "", seconds: 3,
+            assetID: secondScreen.id, voiceover: "Compare every shot with the original.",
+            focusLabel: "Render frames"),
+        ])
+      studio.new(steps)
+      let sourceProject = studio.activeID
+      studio.openScreenCut()
+      guard let assembly = studio.screenSession else { throw Failure("No screen workshop.") }
+      assembly.cut.addClicks = true
+      studio.scanScreens(assembly, all: true)
+      while studio.busy { try await Task.sleep(nanoseconds: 50_000_000) }
+      guard assembly.cut.focusedCount == 3, assembly.cut.unresolved == 0,
+        assembly.matches.count > 0
+      else { throw Failure(studio.error ?? "Control search failed.") }
+      try await screen(35)
+      studio.applyScreenCut(assembly)
+      while studio.busy { try await Task.sleep(nanoseconds: 50_000_000) }
+      guard studio.activeID != sourceProject, studio.p.clips.count == 3, studio.p.layers.count == 3,
+        studio.p.soundDraft?.count == 6, studio.p.sounds.count == 3, studio.p.allowed.isEmpty,
+        let previous = studio.current?.detail
+      else { throw Failure(studio.error ?? "First cut failed.") }
+      studio.live = false
+      studio.openScreenCut(single: previous)
+      while studio.busy { try await Task.sleep(nanoseconds: 50_000_000) }
+      guard let search = studio.screenSession, let image = search.result else {
+        throw Failure(studio.error ?? "Frame read failed.")
+      }
+      search.query = "Characters"
+      guard let characters = search.matches.first else { throw Failure("Missing label.") }
+      search.selectLabel(characters)
+      try await screen(36)
+      studio.applyScreenCut(search)
+      precondition(
+        studio.page == 0 && studio.current?.detail != previous && studio.screenSession == nil
+          && image.labels.count > 3)
+      studio.undo()
+      precondition(studio.current?.detail == previous)
+      print("Local Vision, three automatic close-ups, per-shot selection, new project and undo OK")
       print(
         "NATIVE CHECK PASS \(studio.library.count) entries, native screens, undo/redo and journal")
       exit(0)

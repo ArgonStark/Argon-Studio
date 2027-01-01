@@ -149,6 +149,12 @@ struct Root: View {
         case 13: DrawingRoom(session: s.drawing)
         case 14: ExtensionRoom()
         case 15: ContinuityRoom(state: s.castEdit)
+        case 16:
+          if let session = s.screenSession {
+            ScreenWorkshop(session: session)
+          } else {
+            CreateView()
+          }
         default: Editor()
         }
       }.disabled(s.busy)
@@ -194,6 +200,7 @@ struct Root: View {
       }
       .onChange(of: s.page) { _, _ in
         s.player?.pause()
+        if s.page != 16 { s.screenSession = nil }
         s.apiKey = ""
       }
   }

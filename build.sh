@@ -19,7 +19,7 @@ swiftc "${compile_flags[@]}" -swift-version 5 -module-cache-path work/build/modu
 cp work/build/ArgonStudio "$dir/MacOS/"
 cp Info.plist "$dir/"
 res="Sources/ArgonStudio/Resources"
-cp "$res"/*.{png,json,icns} Documentation/{LibrarySources,Attribution,Connections,Audio,UseCases,UsingFootage,Drawing,Continuity}.md Documentation/Feature-Status.html LICENSE "$dir/Resources/"
+cp "$res"/*.{png,json,icns} Documentation/{LibrarySources,Attribution,Connections,Audio,UseCases,UsingFootage,Drawing,Continuity,ScreenCut}.md Documentation/Feature-Status.html LICENSE "$dir/Resources/"
 for name in Posters Previews Providers Stills; do
   mkdir -p "$dir/Resources/$name"
   cp "$res/$name/"* "$dir/Resources/$name/"
@@ -31,7 +31,7 @@ cp Examples/Remotion/{index.jsx,story.json,package.json,package-lock.json} "$dir
 mkdir -p "$dir/Resources/Extensions"
 cp Extensions/Bundled/*.json "$dir/Resources/Extensions/"
 mkdir -p "$dir/Resources/Tutorial"
-cp Documentation/Images/{editor,create,frames,drawing,sound}.jpg "$dir/Resources/Tutorial/"
+cp Documentation/Images/{editor,create,frames,drawing,sound,guide,continuity}.jpg "$dir/Resources/Tutorial/"
 mkdir -p "$dir/Resources/Prompts"
 cp Prompts/catalog.json "$dir/Resources/Prompts/"
 mkdir -p "$dir/Resources/Prompts/media"
