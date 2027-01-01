@@ -1,0 +1,4425 @@
+[
+  {
+    "id": "solar-dusk",
+    "category": "Editing styles",
+    "title": "Solar dusk",
+    "detail": "Slow science fiction reveal with copper light and deep shadows.",
+    "prompt": "Open wide in silence. Move in almost imperceptibly as the eclipse clears the ridge. Hold for two seconds, then fade to black.",
+    "colors": [
+      "#201D20",
+      "#63453D",
+      "#AF6749",
+      "#ED9D66",
+      "#FFDDA6"
+    ],
+    "url": ""
+  },
+  {
+    "id": "amber-glass",
+    "category": "Editing styles",
+    "title": "Amber glass",
+    "detail": "Reflective close-ups driven by a character’s gaze.",
+    "prompt": "Start on the reflection. Cut to the eyes, then to the view at matching screen height. Carry the first breath under the wide shot.",
+    "colors": [
+      "#211814",
+      "#4B2B18",
+      "#936041",
+      "#E49247",
+      "#FFD590"
+    ],
+    "url": ""
+  },
+  {
+    "id": "glacial-blue",
+    "category": "Editing styles",
+    "title": "Glacial blue",
+    "detail": "Long takes put a tiny subject inside a vast landscape.",
+    "prompt": "Establish a fixed horizon, slide sideways past one foreground edge, then hold a wide shot long enough to find the figure.",
+    "colors": [
+      "#0A1527",
+      "#153054",
+      "#164987",
+      "#188AC2",
+      "#B4DCFF"
+    ],
+    "url": ""
+  },
+  {
+    "id": "lunar-silver",
+    "category": "Editing styles",
+    "title": "Lunar silver",
+    "detail": "Monochrome observation with tactile surface detail.",
+    "prompt": "Match the curve of a crater to the curve of a shadow. Let a slow dissolve reveal the change in scale. Preserve texture in the whites.",
+    "colors": [
+      "#151518",
+      "#49494C",
+      "#858585",
+      "#AAAAAB",
+      "#EEEEEE"
+    ],
+    "url": ""
+  },
+  {
+    "id": "archive-70",
+    "category": "Editing styles",
+    "title": "Archive 70",
+    "detail": "Warm, faded reportage with a clear distinction between records and reconstructions.",
+    "prompt": "Cut from a dated source card to a licensed archive shot. Introduce one modern detail with a hard cut. Label any reconstruction on screen.",
+    "colors": [
+      "#39302E",
+      "#954233",
+      "#DC785B",
+      "#EFAA8E",
+      "#F4D0AD"
+    ],
+    "url": ""
+  },
+  {
+    "id": "borealis",
+    "category": "Editing styles",
+    "title": "Borealis",
+    "detail": "Time-lapse landscape with layered natural sound.",
+    "prompt": "Anchor the foreground while the sky accelerates. Return to real time on a matching composition and keep the wind continuous.",
+    "colors": [
+      "#141D24",
+      "#1C4142",
+      "#367659",
+      "#43BD7D",
+      "#B4E9A4"
+    ],
+    "url": ""
+  },
+  {
+    "id": "stellar-bloom",
+    "category": "Editing styles",
+    "title": "Stellar bloom",
+    "detail": "A single expressive expansion for a visual climax.",
+    "prompt": "Build tension on a pin of light. Open it into a wide field of fine particles over a full second. Avoid repeated flashes.",
+    "colors": [
+      "#250C21",
+      "#721E45",
+      "#C72E5B",
+      "#F68FAB",
+      "#FFDEEF"
+    ],
+    "url": ""
+  },
+  {
+    "id": "speaking-cut",
+    "category": "Editing styles",
+    "title": "Conversational jump cuts",
+    "detail": "Direct-to-camera teaching with natural pauses.",
+    "prompt": "Cut hesitation inside a phrase only when the meaning stays intact. Use a tighter crop at the example and leave time for an answer.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "parallel",
+    "category": "Editing styles",
+    "title": "Parallel stories",
+    "detail": "Two connected scenes building to the same turning point.",
+    "prompt": "Give each location a distinct opening sound. Alternate at decisions, shorten each visit and end with the shared consequence.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "evidence",
+    "category": "Editing styles",
+    "title": "Evidence first",
+    "detail": "Documentary argument built from visible examples.",
+    "prompt": "Show the result before explaining the claim. Reveal the evidence at readable size, name its source and acknowledge a limitation.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "product",
+    "category": "Editing styles",
+    "title": "Product in hand",
+    "detail": "A compact product demonstration with credible proof.",
+    "prompt": "Show one friction point in a real task, keep the decisive action continuous and compare the outcome in the same framing.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "quiet-luxury",
+    "category": "Editing styles",
+    "title": "Quiet luxury",
+    "detail": "Spacious product portrait with carefully timed movement.",
+    "prompt": "Move from material to silhouette to full object. Use one hard light sweep, precise cuts and a quiet end card.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "diary",
+    "category": "Editing styles",
+    "title": "Handheld diary",
+    "detail": "A natural record of one place and one small decision.",
+    "prompt": "Keep one imperfect arrival, follow the hands, then hold the reaction. Trim dead travel time while keeping the order of events.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "tutorial",
+    "category": "Editing styles",
+    "title": "Cursor-led tutorial",
+    "detail": "Readable screen recording that follows one task.",
+    "prompt": "Set up the problem in one line. Zoom before clicking, wait for the result and return to full view after each step.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "essay",
+    "category": "Editing styles",
+    "title": "Narrated essay",
+    "detail": "A documentary rhythm shaped by the argument.",
+    "prompt": "Build a clean narration cut. Pair each idea with a different visual example. Leave the strongest image free of narration.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "sport",
+    "category": "Editing styles",
+    "title": "Action match",
+    "detail": "Fast action with reliable screen direction.",
+    "prompt": "Cut on the same phase of movement from wide to detail. Retain the landing at normal speed and include the physical reaction.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "sketch",
+    "category": "Editing styles",
+    "title": "Comedy hold",
+    "detail": "A short joke that lands on an expression.",
+    "prompt": "Set the expectation in one unbroken angle. Cut to a neutral reaction just before the reveal. Leave silence after the punchline.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "two-up",
+    "category": "Editing styles",
+    "title": "Speaker and proof",
+    "detail": "Conversation with a synchronized supporting image.",
+    "prompt": "Keep the speaker visible through the question. Introduce a second panel for the evidence and enlarge it when the viewer needs to read.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "loop",
+    "category": "Editing styles",
+    "title": "Seamless loop",
+    "detail": "A repeatable short with a complete payoff.",
+    "prompt": "Plan the closing gesture first. Match position and motion at the opening frame, then hide the seam under continuous room sound.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "process",
+    "category": "Editing styles",
+    "title": "Process montage",
+    "detail": "An entire build compressed into visible milestones.",
+    "prompt": "Choose the same camera angle at each milestone. Cut on the movement of a tool. End with a real-time test of the finished object.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "interview",
+    "category": "Editing styles",
+    "title": "Interview with cutaways",
+    "detail": "An interview shaped around a change of mind.",
+    "prompt": "Open on a revealing sentence. Retain the question needed for context. Cover a natural edit with a detail from the same scene.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "vertical-triptych",
+    "category": "Editing styles",
+    "title": "Three-panel portrait",
+    "detail": "Three simultaneous views of one activity inside a vertical frame.",
+    "prompt": "Stack a wide view, detail and reaction. Synchronize one event across all panels. Expand the decisive angle for the ending.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "live-stage",
+    "category": "Editing styles",
+    "title": "Performance relay",
+    "detail": "Multicamera performance with consistent action.",
+    "prompt": "Align all cameras to the same live recording. Let a movement motivate each switch. Return wide to establish the next performer.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "trailer",
+    "category": "Editing styles",
+    "title": "Three-beat trailer",
+    "detail": "A promise, complication and unresolved choice.",
+    "prompt": "Introduce the world in one shot. Interrupt the expected outcome, cut to a consequence and leave the next decision for the full piece.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "transition-cut",
+    "category": "Editing styles",
+    "title": "Cut",
+    "detail": "Instant change from one shot to the next.",
+    "prompt": "Cut on a precise action or shift in thought. Match eye direction across the two shots.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "transition-fade",
+    "category": "Editing styles",
+    "title": "Fade",
+    "detail": "A pause between chapters or locations.",
+    "prompt": "Fade through darkness at a break in the argument. Hold room sound briefly under the outgoing shot.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "transition-white",
+    "category": "Editing styles",
+    "title": "White flash",
+    "detail": "A single bright transition to suggest memory or exposure.",
+    "prompt": "Use only one soft flash in a sequence. Review for visual discomfort and offer a quiet dissolve version.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "transition-wipe",
+    "category": "Editing styles",
+    "title": "Wipe",
+    "detail": "A moving boundary separates scenes.",
+    "prompt": "Choose a boundary that follows movement in the outgoing shot. Give both sides enough visual contrast.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "transition-slide",
+    "category": "Editing styles",
+    "title": "Slide",
+    "detail": "Directional movement between related views.",
+    "prompt": "Slide to a neighboring idea in the same direction each time. Use a static cut for a new topic.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "transition-dissolve",
+    "category": "Editing styles",
+    "title": "Dissolve",
+    "detail": "An overlap that suggests a connection or passing time.",
+    "prompt": "Match important shapes across the two frames. Keep faces and titles away from the densest overlap.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "ink",
+    "category": "Art styles",
+    "title": "Ink wash",
+    "detail": "Expressive silhouettes, flowing pigment and generous negative space.",
+    "prompt": "Render the landscape as three depths of ink. Reserve dry paper for the light and reveal the subject with one dark stroke.",
+    "colors": [
+      "#18211E",
+      "#5F6E65",
+      "#B0B9B3",
+      "#EDE7D8"
+    ],
+    "url": ""
+  },
+  {
+    "id": "miniature",
+    "category": "Art styles",
+    "title": "Persian miniature",
+    "detail": "Flat patterned architecture and fine botanical details.",
+    "prompt": "Build an original courtyard in stacked planes with a lapis sky, cypress trees and a small vermilion focal point. Reserve a plain area for Persian type.",
+    "colors": [
+      "#122F65",
+      "#139B95",
+      "#AB412E",
+      "#E6B95E",
+      "#F7EFDD"
+    ],
+    "url": ""
+  },
+  {
+    "id": "paper",
+    "category": "Art styles",
+    "title": "Layered paper",
+    "detail": "Cut edges and tiny cast shadows give flat shapes depth.",
+    "prompt": "Build the scene from five paper planes under one raking light. Reveal the near layer last and keep the paper grain fixed to each piece.",
+    "colors": [
+      "#193339",
+      "#32675A",
+      "#ECA65A",
+      "#F8D2AB"
+    ],
+    "url": ""
+  },
+  {
+    "id": "clay",
+    "category": "Art styles",
+    "title": "Clay tabletop",
+    "detail": "Small handcrafted figures with believable contact shadows.",
+    "prompt": "Shape original figures from matte clay, leave subtle fingerprints and light a tiny set from a single large window.",
+    "colors": [
+      "#794F44",
+      "#C7754E",
+      "#E4CA88",
+      "#AAB89C"
+    ],
+    "url": ""
+  },
+  {
+    "id": "cel",
+    "category": "Art styles",
+    "title": "Cel illustration",
+    "detail": "Clean shape language and crisp blocks of light.",
+    "prompt": "Use a consistent contour, two shadow values and one vivid rim light. Draw the silhouette clearly at thumbnail size.",
+    "colors": [
+      "#18213B",
+      "#406899",
+      "#F08B62",
+      "#F9DFA0"
+    ],
+    "url": ""
+  },
+  {
+    "id": "gouache",
+    "category": "Art styles",
+    "title": "Gouache postcard",
+    "detail": "Opaque brushwork with soft, imperfect edges.",
+    "prompt": "Paint broad background shapes, simplify the middle distance and add three sharp accents at the focal point.",
+    "colors": [
+      "#2E4944",
+      "#72A790",
+      "#D8BD8A",
+      "#E9744B"
+    ],
+    "url": ""
+  },
+  {
+    "id": "technical",
+    "category": "Art styles",
+    "title": "Technical drawing",
+    "detail": "Precise line work for explaining a mechanism.",
+    "prompt": "Use an orthographic view, isolate one joint and show its range of motion. Add verified dimensions as separate editable labels.",
+    "colors": [
+      "#0F2445",
+      "#266083",
+      "#74D3E6",
+      "#F2FCFE"
+    ],
+    "url": ""
+  },
+  {
+    "id": "risograph",
+    "category": "Art styles",
+    "title": "Two-ink print",
+    "detail": "Coarse dots, bold silhouettes and overlapping ink colors.",
+    "prompt": "Use two ink plates on warm stock. Offset background textures slightly while keeping type perfectly registered.",
+    "colors": [
+      "#23367E",
+      "#EE4F40",
+      "#71385F",
+      "#F5EAD1"
+    ],
+    "url": ""
+  },
+  {
+    "id": "isometric",
+    "category": "Art styles",
+    "title": "Isometric cutaway",
+    "detail": "A small world that explains a system spatially.",
+    "prompt": "Keep parallel lines parallel, remove one wall and use a single accent color to trace a process through the room.",
+    "colors": [
+      "#12303B",
+      "#537C8F",
+      "#96CDD1",
+      "#F6BC55"
+    ],
+    "url": ""
+  },
+  {
+    "id": "macro",
+    "category": "Art styles",
+    "title": "Macro materials",
+    "detail": "Photographic textures with a shallow plane of focus.",
+    "prompt": "Light an everyday material at a grazing angle. Keep one texture in crisp focus, then pull back to show the object.",
+    "colors": [
+      "#1F2626",
+      "#655E4E",
+      "#AFA594",
+      "#F8EAD1"
+    ],
+    "url": ""
+  },
+  {
+    "id": "film-noir",
+    "category": "Art styles",
+    "title": "Noir chiaroscuro",
+    "detail": "Graphic black shapes and isolated pools of light.",
+    "prompt": "Use a single practical light, frame through a doorway and place the key gesture in a narrow band of illumination.",
+    "colors": [
+      "#0D0E0D",
+      "#383940",
+      "#8C8B85",
+      "#F4F1DA"
+    ],
+    "url": ""
+  },
+  {
+    "id": "brutalist",
+    "category": "Art styles",
+    "title": "Editorial brutalism",
+    "detail": "Large type, raw photographs and asymmetrical blocks.",
+    "prompt": "Snap image edges to a strict grid. Break the grid once with a large number. Keep any secondary notes precise and readable.",
+    "colors": [
+      "#101112",
+      "#E3442D",
+      "#D0D1CF",
+      "#F4F5F1"
+    ],
+    "url": ""
+  },
+  {
+    "id": "stained",
+    "category": "Art styles",
+    "title": "Stained glass",
+    "detail": "Dark leading and jewel-toned translucent panels.",
+    "prompt": "Tile an original silhouette into irregular glass panels. Let one light source pass behind the scene and illuminate adjacent edges.",
+    "colors": [
+      "#19263E",
+      "#2362B0",
+      "#B52653",
+      "#EAC260"
+    ],
+    "url": ""
+  },
+  {
+    "id": "pixel",
+    "category": "Art styles",
+    "title": "Limited-palette pixel art",
+    "detail": "Hand-placed pixels and deliberate, stepped movement.",
+    "prompt": "Block an original landscape on a low-resolution grid. Dither gradients with two colors. Enlarge by integer multiples without smoothing.",
+    "colors": [
+      "#18233E",
+      "#385982",
+      "#67BEAB",
+      "#F7CB58"
+    ],
+    "url": ""
+  },
+  {
+    "id": "collage",
+    "category": "Art styles",
+    "title": "Photographic collage",
+    "detail": "Editorial composition from cut photographs and type.",
+    "prompt": "Use authorized photographs, hand-cut masks and a paper ground. Offset scale to make one visual argument and credit the sources.",
+    "colors": [
+      "#252A2E",
+      "#4B7161",
+      "#BD603F",
+      "#E8DDCA"
+    ],
+    "url": ""
+  },
+  {
+    "id": "neon",
+    "category": "Art styles",
+    "title": "Neon rain",
+    "detail": "A cinematic nocturne traced by practical lights.",
+    "prompt": "Place one warm sign against a cool street. Ground the light in reflections on wet surfaces. Leave the face naturally exposed.",
+    "colors": [
+      "#081427",
+      "#125977",
+      "#B72C7D",
+      "#FF9460"
+    ],
+    "url": ""
+  },
+  {
+    "id": "botanical",
+    "category": "Art styles",
+    "title": "Botanical plate",
+    "detail": "Natural-history illustration with specimens and measured space.",
+    "prompt": "Show a full specimen alongside two magnified details. Place verified labels on a clean margin and frame each feature at a useful scale.",
+    "colors": [
+      "#233B26",
+      "#829651",
+      "#E7B15C",
+      "#F7F0D8"
+    ],
+    "url": ""
+  },
+  {
+    "id": "chalk",
+    "category": "Art styles",
+    "title": "Chalkboard lesson",
+    "detail": "Hand-drawn diagrams that grow alongside a spoken explanation.",
+    "prompt": "Draw one relationship at a time. Keep the prior result visible until the next example is complete, then clear one section.",
+    "colors": [
+      "#172D2A",
+      "#6F9184",
+      "#EFB756",
+      "#F9F5DF"
+    ],
+    "url": ""
+  },
+  {
+    "id": "native-still",
+    "category": "Motion",
+    "title": "Still",
+    "detail": "Locked composition for a reading pause.",
+    "prompt": "Hold the frame still. Make the pause long enough to read the full phrase before the next action.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "native-push",
+    "category": "Motion",
+    "title": "Push in",
+    "detail": "Focus attention on a central subject.",
+    "prompt": "Begin with generous margins. Move inward as the narrator narrows the question. Check the end crop in a vertical preview.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "native-pull",
+    "category": "Motion",
+    "title": "Pull out",
+    "detail": "Reveal the wider context of an object.",
+    "prompt": "Start at a key detail and pull back to show the environment. Leave the final relationship visible for a beat.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "native-left",
+    "category": "Motion",
+    "title": "Pan left",
+    "detail": "Follow a leftward glance or discover a second subject.",
+    "prompt": "Lead with a glance off the left edge. Pan left across the still toward its answer. Keep the horizon steady.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "native-right",
+    "category": "Motion",
+    "title": "Pan right",
+    "detail": "Connect two details along a horizontal axis.",
+    "prompt": "Begin with an object on the left, pan right along its axis and settle on the destination. Review the starting crop.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "native-up",
+    "category": "Motion",
+    "title": "Rise",
+    "detail": "Convey height or reveal a skyline.",
+    "prompt": "Frame the base of a structure first and let the view rise toward its top. Reserve clear space for subtitles.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "native-down",
+    "category": "Motion",
+    "title": "Tilt down",
+    "detail": "Introduce the geography before the human detail.",
+    "prompt": "Begin above the action. Tilt down to the figure or object that anchors the scene. Keep its final position clear of captions.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "push",
+    "category": "Motion",
+    "title": "Slow push toward the eyes",
+    "detail": "Emphasize a realization without a visible cut.",
+    "prompt": "Scale a high-resolution still from 100% to 106% over five seconds, anchored on the subject’s eyes. Ease both ends and check crop margins.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "slide",
+    "category": "Motion",
+    "title": "Parallax slide",
+    "detail": "Layered depth for an illustrated scene.",
+    "prompt": "Separate foreground, middle distance and sky. Travel 50, 20 and 5 pixels respectively over four seconds at 1080p. Fill the revealed edges.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "orbit",
+    "category": "Motion",
+    "title": "Quarter orbit",
+    "detail": "An object reveal with changing perspective.",
+    "prompt": "Move a virtual camera around a real 3D object through 90 degrees. Keep its center fixed in frame and let reflections follow the camera.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "title-track",
+    "category": "Motion",
+    "title": "Phrase reveal",
+    "detail": "Highlight thought groups in a spoken sentence.",
+    "prompt": "Bring in short groups of words on their actual spoken onset. Keep a stable baseline and reveal complete Persian words together.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "wipe",
+    "category": "Motion",
+    "title": "Occlusion wipe",
+    "detail": "Connect locations using a passing foreground object.",
+    "prompt": "Track the leading edge of a person or doorway. Hide the next shot behind that edge and match movement on both sides of the cut.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "diagram",
+    "category": "Motion",
+    "title": "Path drawing",
+    "detail": "A connection gradually becomes visible.",
+    "prompt": "Animate a stroke along the path for 1.2 seconds. Place the endpoint only on arrival and hold the finished diagram for two seconds.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "rack-focus",
+    "category": "Motion",
+    "title": "Focus handoff",
+    "detail": "Move attention between two subjects.",
+    "prompt": "Start with the near object sharp. Shift to the face behind it just before a reaction and keep the frame still during the pull.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "ramp",
+    "category": "Motion",
+    "title": "Speed ramp",
+    "detail": "Compress the preparation while preserving impact.",
+    "prompt": "Ease from normal speed into a fast approach. Return to real time before contact. Check moving edges for interpolation errors.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "stop-motion",
+    "category": "Motion",
+    "title": "Stop motion",
+    "detail": "Physical movement assembled one pose at a time.",
+    "prompt": "Lock exposure and camera position. Capture 12 distinct poses per second for a 24 fps sequence. Use smaller steps near each stop.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "rebound",
+    "category": "Motion",
+    "title": "Soft spring",
+    "detail": "A playful graphic arrival with one rebound.",
+    "prompt": "Move a badge from 92% scale to 103%, then settle at 100% over 0.45 seconds. Keep surrounding text steady.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "split-screen",
+    "category": "Motion",
+    "title": "Split-screen reveal",
+    "detail": "A comparison controlled by a moving boundary.",
+    "prompt": "Align before and after frames. Sweep the divider once, pause at the midpoint and leave labels on both sides.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "float",
+    "category": "Motion",
+    "title": "Ambient drift",
+    "detail": "Low-distraction movement beneath a title.",
+    "prompt": "Move distant background elements in a slow six-second loop. Match start and end velocity. Hold typography still.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "map",
+    "category": "Motion",
+    "title": "Route trace",
+    "detail": "Location change shown through a map.",
+    "prompt": "Mark the departure point, trace a verified path and settle on the destination. Hold the map scale steady while labels enter.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "morph",
+    "category": "Motion",
+    "title": "Shape transformation",
+    "detail": "A transition between related graphic ideas.",
+    "prompt": "Pair two vector silhouettes with matching anchors. Ease through one clear intermediate pose, then disclose the second object.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "particles",
+    "category": "Motion",
+    "title": "Particle field",
+    "detail": "Fine airborne detail with believable depth.",
+    "prompt": "Use a sparse field with one prevailing drift direction. Blur the nearest particles and mask them away from captions.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "timelapse",
+    "category": "Motion",
+    "title": "Time-lapse",
+    "detail": "Make a long process readable in seconds.",
+    "prompt": "Lock the camera. Select evenly spaced frames, correct exposure flicker and show the real elapsed time in a corner.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "counter",
+    "category": "Motion",
+    "title": "Count up",
+    "detail": "Draw attention to a measured result.",
+    "prompt": "Set the initial and final values from verified data. Use fixed-width digits and keep units and source visible throughout.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "camera-tracking",
+    "category": "Motion",
+    "title": "Tracked callout",
+    "detail": "An annotation attached to a moving subject.",
+    "prompt": "Follow one textured feature. Offset the label away from the subject. Check drift on pauses, turns and partial occlusions.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "exploded",
+    "category": "Motion",
+    "title": "Exploded view",
+    "detail": "Explain how parts fit together.",
+    "prompt": "Pull components apart along their assembly axes. Pause at full separation, then return each piece in the order it fits.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "silhouette",
+    "category": "Motion",
+    "title": "Silhouette reveal",
+    "detail": "Expose an outline before its internal detail.",
+    "prompt": "Bring up a narrow backlight over one second. Let the outline register, then lift the fill light as narration names the object.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "water",
+    "category": "Motion",
+    "title": "Fluid transition",
+    "detail": "An organic change between two illustrated scenes.",
+    "prompt": "Use a simulated ink plume as a matte. Reveal the next scene from the densest area first. Settle before a new sentence begins.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "flip",
+    "category": "Motion",
+    "title": "Page turn",
+    "detail": "A chapter change inside a document or story.",
+    "prompt": "Pivot a page around the spine. Add a narrow contact shadow and briefly reveal the reverse texture. Finish on a clean page.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "walk",
+    "category": "Motion",
+    "title": "Character walk",
+    "detail": "Weight and balance for a stylized figure.",
+    "prompt": "Plan contact, down, passing and up poses. Lock each planted foot and offset the arms from the hips. Test one loop before moving the camera.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "lip-sync",
+    "category": "Motion",
+    "title": "Dialogue animation",
+    "detail": "Match facial performance to spoken syllables.",
+    "prompt": "Time mouth closures and vowel shapes against the actual recording. Review at normal and half speed. Use a relevant cutaway if the performance cannot be matched.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "reduced-motion",
+    "category": "Motion",
+    "title": "Reduced motion",
+    "detail": "A calmer alternative for dense or instructional scenes.",
+    "prompt": "Replace sweeping travel, spins and pulses with held frames and subtle opacity changes. Keep the same information and reading time.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "copper",
+    "category": "Color grades",
+    "title": "Copper and slate",
+    "detail": "Warm practical lights against cool shadow detail.",
+    "prompt": "Balance whites first, warm the upper midtones and cool only the deepest shadows. Keep neutral objects recognizable.",
+    "colors": [
+      "#18242F",
+      "#43515C",
+      "#9F6447",
+      "#E29960",
+      "#F3D4A3"
+    ],
+    "url": ""
+  },
+  {
+    "id": "fog",
+    "category": "Color grades",
+    "title": "Morning fog",
+    "detail": "Open shadows and restrained greens.",
+    "prompt": "Slightly raise the darkest tones, soften the upper curve and keep the main subject a little darker than the mist.",
+    "colors": [
+      "#35464D",
+      "#728C8B",
+      "#AABBAD",
+      "#DCDDBF",
+      "#F9F2DF"
+    ],
+    "url": ""
+  },
+  {
+    "id": "sea",
+    "category": "Color grades",
+    "title": "Seaglass",
+    "detail": "Clean blue-green accents for daylight travel.",
+    "prompt": "Move distant blues toward teal. Separate skin from the adjustment, then lower bright reflections until texture returns.",
+    "colors": [
+      "#103542",
+      "#176977",
+      "#4CA7A3",
+      "#B5DFCE",
+      "#F6F3E3"
+    ],
+    "url": ""
+  },
+  {
+    "id": "print",
+    "category": "Color grades",
+    "title": "Warm print",
+    "detail": "Creamy whites with gently faded reds.",
+    "prompt": "Compress highlights and reduce deep red saturation. Add fine grain after resizing. Keep subtitles on a clean layer.",
+    "colors": [
+      "#442B27",
+      "#81413D",
+      "#B27057",
+      "#E9C8A0",
+      "#F6EDCE"
+    ],
+    "url": ""
+  },
+  {
+    "id": "night",
+    "category": "Color grades",
+    "title": "Midnight street",
+    "detail": "Saturated cyan and berry lights on a dark base.",
+    "prompt": "Expose for faces and isolate colored practicals. Protect deep-blue gradients from compression banding in the export.",
+    "colors": [
+      "#090D21",
+      "#273667",
+      "#3CA9C5",
+      "#BB4776",
+      "#F7A79D"
+    ],
+    "url": ""
+  },
+  {
+    "id": "silver",
+    "category": "Color grades",
+    "title": "Silver gelatin",
+    "detail": "Monochrome built around shape and texture.",
+    "prompt": "Adjust the contribution of each color before removing saturation. Check separation between the subject and background in grayscale.",
+    "colors": [
+      "#111315",
+      "#343839",
+      "#788084",
+      "#C6C8C6",
+      "#FBFAF4"
+    ],
+    "url": ""
+  },
+  {
+    "id": "sand",
+    "category": "Color grades",
+    "title": "Sandstone",
+    "detail": "Earth tones for travel, architecture and craft.",
+    "prompt": "Tame saturated greens, emphasize clay surfaces and maintain a clean white reference under the same illumination.",
+    "colors": [
+      "#3C302B",
+      "#8B6441",
+      "#C48861",
+      "#D6B78B",
+      "#F8ECD1"
+    ],
+    "url": ""
+  },
+  {
+    "id": "pastel",
+    "category": "Color grades",
+    "title": "Apricot daylight",
+    "detail": "Light, friendly color for lessons and product demos.",
+    "prompt": "Keep the paper close to neutral, soften saturated reds and use the warmest hue only on the teaching point.",
+    "colors": [
+      "#493E58",
+      "#96B9BF",
+      "#F1B298",
+      "#F5D7B6",
+      "#F7F3EE"
+    ],
+    "url": ""
+  },
+  {
+    "id": "lab",
+    "category": "Color grades",
+    "title": "Neutral lab",
+    "detail": "Precise product color and legible interfaces.",
+    "prompt": "Balance with a gray reference and match exposure across shots. Compare the exported product with a reference photograph.",
+    "colors": [
+      "#182025",
+      "#51606B",
+      "#AAB5B9",
+      "#E2E9EC",
+      "#FFFFFF"
+    ],
+    "url": ""
+  },
+  {
+    "id": "jewel",
+    "category": "Color grades",
+    "title": "Lapis and gold",
+    "detail": "Rich blues with restrained amber accents.",
+    "prompt": "Isolate cobalt architecture, lift gold highlights slightly and leave lips and skin outside the blue adjustment.",
+    "colors": [
+      "#131C38",
+      "#203C79",
+      "#348E96",
+      "#DFA546",
+      "#F7E6BD"
+    ],
+    "url": ""
+  },
+  {
+    "id": "forest",
+    "category": "Color grades",
+    "title": "Forest canopy",
+    "detail": "Deep foliage and soft woodland light.",
+    "prompt": "Keep greens varied, cool shaded leaves and allow sunlit greens to lean yellow. Preserve the highlights on faces.",
+    "colors": [
+      "#102420",
+      "#295441",
+      "#63895B",
+      "#C4B974",
+      "#F9EACC"
+    ],
+    "url": ""
+  },
+  {
+    "id": "candy",
+    "category": "Color grades",
+    "title": "Candy pop",
+    "detail": "Playful bold color for graphic reveals.",
+    "prompt": "Keep the main background simple. Use vivid pink and cobalt on separate elements and verify the result on a small screen.",
+    "colors": [
+      "#251953",
+      "#445CF0",
+      "#FF699B",
+      "#FEC858",
+      "#FFF3DA"
+    ],
+    "url": ""
+  },
+  {
+    "id": "sepia",
+    "category": "Color grades",
+    "title": "Sepia archive",
+    "detail": "A subtle historical treatment for re-created footage.",
+    "prompt": "Reduce saturation and tint shadows brown. Keep original archive masters untouched and visibly identify re-creations.",
+    "colors": [
+      "#291E16",
+      "#614831",
+      "#A28259",
+      "#CCB48D",
+      "#F1E8D1"
+    ],
+    "url": ""
+  },
+  {
+    "id": "rain",
+    "category": "Color grades",
+    "title": "Rain on glass",
+    "detail": "Quiet blue-gray exteriors with one amber practical.",
+    "prompt": "Use muted midtones. Let a small warm fixture draw the eye and check for detail in rain streaks.",
+    "colors": [
+      "#192530",
+      "#344756",
+      "#617E8B",
+      "#B6C7CC",
+      "#F7AE65"
+    ],
+    "url": ""
+  },
+  {
+    "id": "fa-dialogue",
+    "category": "Typography",
+    "title": "Persian dialogue",
+    "detail": "Right-to-left subtitles that read as complete phrases.",
+    "prompt": "Use a Persian-capable typeface with joined letters. Break at a natural pause, keep punctuation attached and check the final file on a phone.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "fa-mixed",
+    "category": "Typography",
+    "title": "Persian and English",
+    "detail": "A bilingual lesson with stable reading direction.",
+    "prompt": "Place the Persian explanation and English example in separate text layers with independent alignment. Check numerals, question marks and parentheses.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "fa-kinetic",
+    "category": "Typography",
+    "title": "Persian word emphasis",
+    "detail": "A spoken phrase with one highlighted word.",
+    "prompt": "Shape the complete right-to-left sentence first. Change the color or weight of a full word on the stressed syllable and keep spacing stable.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "fa-learning",
+    "category": "Typography",
+    "title": "Pronunciation cards",
+    "detail": "English model, Persian meaning and one response pause.",
+    "prompt": "Place the target English expression on its own line. Show the Persian meaning after the first listen, then leave space for repetition.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "serif",
+    "category": "Typography",
+    "title": "Documentary serif",
+    "detail": "Quiet opening credits over an expansive scene.",
+    "prompt": "Set a short title in a readable serif, support it with small sans-serif metadata and leave the most detailed part of the frame unobstructed.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "kinetic",
+    "category": "Typography",
+    "title": "Kinetic headlines",
+    "detail": "Promotional copy with one clear visual beat.",
+    "prompt": "Break a sentence into three thought groups. Enlarge the key noun once and let the entire sentence settle before the cut.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "mono",
+    "category": "Typography",
+    "title": "Technical labels",
+    "detail": "Structured units, timecodes and changing measurements.",
+    "prompt": "Use tabular numerals, align decimals and give each unit a stable position. Show the source of the final measurement.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "lower-third",
+    "category": "Typography",
+    "title": "Interview lower third",
+    "detail": "Name, role and optional context without crowding.",
+    "prompt": "Introduce the speaker after their first words. Put the role on a second line, opposite the face, and clear it before the next caption.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "contrast",
+    "category": "Typography",
+    "title": "High-contrast captions",
+    "detail": "Readable text over changing footage.",
+    "prompt": "Place text on a dark translucent backing. Test the lightest and busiest frames at phone size. Keep speaker changes identifiable without color.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "chapters",
+    "category": "Typography",
+    "title": "Chapter index",
+    "detail": "An organizing system for long-form videos.",
+    "prompt": "Pair a small sequence number with a descriptive title. Use one alignment throughout and build matching timestamps from the final cut.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "quote",
+    "category": "Typography",
+    "title": "Quote card",
+    "detail": "A legible, contextual excerpt.",
+    "prompt": "Use a short verified quote supplied for this project. Include the speaker, date and source. Hold it long enough to read aloud.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "cover",
+    "category": "Typography",
+    "title": "Vertical cover",
+    "detail": "A title that survives multiple preview crops.",
+    "prompt": "Write one short phrase. Center the essential words around the subject, then check square, portrait and full-height previews.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "counter-fa",
+    "category": "Hooks",
+    "title": "اگه خورشید همین الان خاموش شه، کی می‌فهمیم؟",
+    "detail": "Persian · Science · counterfactual",
+    "prompt": "Open in Persian with “اگه خورشید همین الان خاموش شه، کی می‌فهمیم؟” Start on an ordinary sunlit street. Ask the question, then animate light traveling to Earth and explain the delay using a verified distance.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "counter-en",
+    "category": "Hooks",
+    "title": "If the Sun went dark now, when would we find out?",
+    "detail": "English · Science · counterfactual",
+    "prompt": "Open in English with “If the Sun went dark now, when would we find out?” Start on an ordinary sunlit street. Ask the question, then animate light traveling to Earth and explain the delay using a verified distance.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "voice-fa",
+    "category": "Hooks",
+    "title": "انگلیسی رو می‌فهمی، ولی نوبت تو که می‌شه قفل می‌کنی؟",
+    "detail": "Persian · Language studio · conversation",
+    "prompt": "Open in Persian with “انگلیسی رو می‌فهمی، ولی نوبت تو که می‌شه قفل می‌کنی؟” Show a short exchange. Freeze before the reply, allow a real speaking pause and model one natural response.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "voice-en",
+    "category": "Hooks",
+    "title": "You understood every word. Now what do you say back?",
+    "detail": "English · Language studio · conversation",
+    "prompt": "Open in English with “You understood every word. Now what do you say back?” Show a short exchange. Freeze before the reply, allow a real speaking pause and model one natural response.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "order-fa",
+    "category": "Hooks",
+    "title": "قهوه‌تو انگلیسی سفارش بده. من گارسونم!",
+    "detail": "Persian · Language studio · role-play",
+    "prompt": "Open in Persian with “قهوه‌تو انگلیسی سفارش بده. من گارسونم!” Face the viewer across a counter. Ask one follow-up question, then show two possible replies with different levels of formality.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "order-en",
+    "category": "Hooks",
+    "title": "I’m your barista. Order your coffee in English.",
+    "detail": "English · Language studio · role-play",
+    "prompt": "Open in English with “I’m your barista. Order your coffee in English.” Face the viewer across a counter. Ask one follow-up question, then show two possible replies with different levels of formality.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "mistake-fa",
+    "category": "Hooks",
+    "title": "اگه حوصله‌ت سر رفته، این دو تا جمله رو قاطی نکن!",
+    "detail": "Persian · Language studio · contrast",
+    "prompt": "Open in Persian with “اگه حوصله‌ت سر رفته، این دو تا جمله رو قاطی نکن!” Show a sleepy listener and an endless lecture. Contrast “I’m bored” with “I’m boring” in context and ask the viewer to choose.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "mistake-en",
+    "category": "Hooks",
+    "title": "Bored or boring? One word changes who you’re describing.",
+    "detail": "English · Language studio · contrast",
+    "prompt": "Open in English with “Bored or boring? One word changes who you’re describing.” Show a sleepy listener and an endless lecture. Contrast “I’m bored” with “I’m boring” in context and ask the viewer to choose.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "repeat-fa",
+    "category": "Hooks",
+    "title": "یه بار گوش کن، دفعه‌ی دوم تو بگو.",
+    "detail": "Persian · Language studio · repetition",
+    "prompt": "Open in Persian with “یه بار گوش کن، دفعه‌ی دوم تو بگو.” Play a short original line, leave its full duration empty for the viewer and repeat it slowly with the stress marked.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "repeat-en",
+    "category": "Hooks",
+    "title": "Listen once. The second line is yours.",
+    "detail": "English · Language studio · repetition",
+    "prompt": "Open in English with “Listen once. The second line is yours.” Play a short original line, leave its full duration empty for the viewer and repeat it slowly with the stress marked.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "polite-fa",
+    "category": "Hooks",
+    "title": "چطوری انگلیسی نه بگیم که طرف ناراحت نشه؟",
+    "detail": "Persian · Language studio · register",
+    "prompt": "Open in Persian with “چطوری انگلیسی نه بگیم که طرف ناراحت نشه؟” Contrast a terse refusal with a warmer one. Keep the invitation identical and explain which words soften the answer.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "polite-en",
+    "category": "Hooks",
+    "title": "How do you say no without sounding cold?",
+    "detail": "English · Language studio · register",
+    "prompt": "Open in English with “How do you say no without sounding cold?” Contrast a terse refusal with a warmer one. Keep the invitation identical and explain which words soften the answer.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "job-fa",
+    "category": "Hooks",
+    "title": "مصاحبه شروع شد. تو یه جمله خودتو معرفی کن.",
+    "detail": "Persian · Language studio · interview",
+    "prompt": "Open in Persian with “مصاحبه شروع شد. تو یه جمله خودتو معرفی کن.” Start at the interviewer’s eyeline. Pause for a reply, then model a concise role, skill and example without promising a hiring outcome.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "job-en",
+    "category": "Hooks",
+    "title": "Your interview just started. Introduce yourself in one sentence.",
+    "detail": "English · Language studio · interview",
+    "prompt": "Open in English with “Your interview just started. Introduce yourself in one sentence.” Start at the interviewer’s eyeline. Pause for a reply, then model a concise role, skill and example without promising a hiring outcome.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "guess-fa",
+    "category": "Hooks",
+    "title": "بدون زیرنویس فهمیدی چی گفت؟",
+    "detail": "Persian · Language studio · listening",
+    "prompt": "Open in Persian with “بدون زیرنویس فهمیدی چی گفت؟” Play an original short exchange once. Repeat with accurate captions and a plain-language paraphrase. Include an accessible transcript.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "guess-en",
+    "category": "Hooks",
+    "title": "What did she say? Try it without subtitles first.",
+    "detail": "English · Language studio · listening",
+    "prompt": "Open in English with “What did she say? Try it without subtitles first.” Play an original short exchange once. Repeat with accurate captions and a plain-language paraphrase. Include an accessible transcript.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "cafe-fa",
+    "category": "Hooks",
+    "title": "تو کافه بهت گفتن «برای اینجا یا بیرون؟» چی جواب می‌دی؟",
+    "detail": "Persian · Language studio · everyday English",
+    "prompt": "Open in Persian with “تو کافه بهت گفتن «برای اینجا یا بیرون؟» چی جواب می‌دی؟” Show a cup and a takeaway bag. Model the question at natural speed. Let the viewer choose a prop before hearing both replies.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "cafe-en",
+    "category": "Hooks",
+    "title": "For here or to go? Your turn.",
+    "detail": "English · Language studio · everyday English",
+    "prompt": "Open in English with “For here or to go? Your turn.” Show a cup and a takeaway bag. Model the question at natural speed. Let the viewer choose a prop before hearing both replies.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "word-fa",
+    "category": "Hooks",
+    "title": "می‌خوای بگی «دلم برات تنگ شده»؟ از کجا شروع می‌کنی؟",
+    "detail": "Persian · Language studio · expression",
+    "prompt": "Open in Persian with “می‌خوای بگی «دلم برات تنگ شده»؟ از کجا شروع می‌کنی؟” Show the conversation before the translation. Teach one everyday English response and invite the viewer to adapt it to another person.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "word-en",
+    "category": "Hooks",
+    "title": "How would you tell a friend you miss them?",
+    "detail": "English · Language studio · expression",
+    "prompt": "Open in English with “How would you tell a friend you miss them?” Show the conversation before the translation. Teach one everyday English response and invite the viewer to adapt it to another person.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "listen-fa",
+    "category": "Hooks",
+    "title": "صدا رو ببند. هنوز معلومه داستان چیه؟",
+    "detail": "Persian · Editing · audience test",
+    "prompt": "Open in Persian with “صدا رو ببند. هنوز معلومه داستان چیه؟” Show a coherent silent sequence, replay with sound and point out which visual clue carries the story.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "listen-en",
+    "category": "Hooks",
+    "title": "Mute this clip. Can you still tell what happened?",
+    "detail": "English · Editing · audience test",
+    "prompt": "Open in English with “Mute this clip. Can you still tell what happened?” Show a coherent silent sequence, replay with sound and point out which visual clue carries the story.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "frame-fa",
+    "category": "Hooks",
+    "title": "فقط یه فریم رو عوض کردم. دیدیش؟",
+    "detail": "Persian · Editing · hidden detail",
+    "prompt": "Open in Persian with “فقط یه فریم رو عوض کردم. دیدیش؟” Only use this with a true single-frame change. Replay slowly with a marker, then compare the two stills. Avoid flashes.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "frame-en",
+    "category": "Hooks",
+    "title": "I changed one frame. Did you catch it?",
+    "detail": "English · Editing · hidden detail",
+    "prompt": "Open in English with “I changed one frame. Did you catch it?” Only use this with a true single-frame change. Replay slowly with a marker, then compare the two stills. Avoid flashes.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "color-fa",
+    "category": "Hooks",
+    "title": "این دو تا تصویر یه برداشت‌ان. فرقشون چیه؟",
+    "detail": "Persian · Editing · color",
+    "prompt": "Open in Persian with “این دو تا تصویر یه برداشت‌ان. فرقشون چیه؟” Duplicate the same shot, change only the grade and use a sliding comparison. Explain the difference with a neutral reference.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "color-en",
+    "category": "Hooks",
+    "title": "Same take, two moods. Which one feels colder?",
+    "detail": "English · Editing · color",
+    "prompt": "Open in English with “Same take, two moods. Which one feels colder?” Duplicate the same shot, change only the grade and use a sliding comparison. Explain the difference with a neutral reference.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "sound-fa",
+    "category": "Hooks",
+    "title": "چشماتو ببند. فکر می‌کنی کجایی؟",
+    "detail": "Persian · Sound · reveal",
+    "prompt": "Open in Persian with “چشماتو ببند. فکر می‌کنی کجایی؟” Use two distinctive location sounds from authorized recordings. Show the source of each and explain the spatial clue.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "sound-en",
+    "category": "Hooks",
+    "title": "Close your eyes. Where do you think we are?",
+    "detail": "English · Sound · reveal",
+    "prompt": "Open in English with “Close your eyes. Where do you think we are?” Use two distinctive location sounds from authorized recordings. Show the source of each and explain the spatial clue.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "scale-fa",
+    "category": "Hooks",
+    "title": "اون نقطه‌ی ریز رو می‌بینی؟ یه آدمه.",
+    "detail": "Persian · Documentary · scale",
+    "prompt": "Open in Persian with “اون نقطه‌ی ریز رو می‌بینی؟ یه آدمه.” Use footage with an identifiable figure, then punch in on the same position. Show a wide frame again and let the scale register.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "scale-en",
+    "category": "Hooks",
+    "title": "See that tiny dot? That’s a person.",
+    "detail": "English · Documentary · scale",
+    "prompt": "Open in English with “See that tiny dot? That’s a person.” Use footage with an identifiable figure, then punch in on the same position. Show a wide frame again and let the scale register.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "moon-fa",
+    "category": "Hooks",
+    "title": "اگه سایه‌ت روی ماه می‌افتاد، چه شکلی می‌شد؟",
+    "detail": "Persian · Science · thought experiment",
+    "prompt": "Open in Persian with “اگه سایه‌ت روی ماه می‌افتاد، چه شکلی می‌شد؟” Use a labeled visualization. Compare light direction and surface texture under equivalent framing. Verify the physical explanation.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "moon-en",
+    "category": "Hooks",
+    "title": "What would your shadow look like on the Moon?",
+    "detail": "English · Science · thought experiment",
+    "prompt": "Open in English with “What would your shadow look like on the Moon?” Use a labeled visualization. Compare light direction and surface texture under equivalent framing. Verify the physical explanation.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "choice-fa",
+    "category": "Hooks",
+    "title": "فقط جا برای یه وسیله داری. کدومو می‌بری؟",
+    "detail": "Persian · Product · choice",
+    "prompt": "Open in Persian with “فقط جا برای یه وسیله داری. کدومو می‌بری؟” Place two possible tools on the same table. Demonstrate one task with each and explain the tradeoff that determines the choice.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "choice-en",
+    "category": "Hooks",
+    "title": "One free slot in your bag. What makes the cut?",
+    "detail": "English · Product · choice",
+    "prompt": "Open in English with “One free slot in your bag. What makes the cut?” Place two possible tools on the same table. Demonstrate one task with each and explain the tradeoff that determines the choice.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "switch-fa",
+    "category": "Hooks",
+    "title": "صبر کن، قبل از اینکه دوباره ضبط کنی اینو ببین.",
+    "detail": "Persian · Editing · practical fix",
+    "prompt": "Open in Persian with “صبر کن، قبل از اینکه دوباره ضبط کنی اینو ببین.” Show the distracting moment once, apply a short cutaway and replay. Say which remaining problems would require a new take.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "switch-en",
+    "category": "Hooks",
+    "title": "Before another take, watch what this cut changes.",
+    "detail": "English · Editing · practical fix",
+    "prompt": "Open in English with “Before another take, watch what this cut changes.” Show the distracting moment once, apply a short cutaway and replay. Say which remaining problems would require a new take.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "workflow-fa",
+    "category": "Hooks",
+    "title": "این کارو هر روز دستی انجام می‌دی؟",
+    "detail": "Persian · Tutorial · friction",
+    "prompt": "Open in Persian with “این کارو هر روز دستی انجام می‌دی؟” Show the repetitive step at normal speed. Demonstrate one shortcut and verify the result against the manual version.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "workflow-en",
+    "category": "Hooks",
+    "title": "Still doing this one step by hand every day?",
+    "detail": "English · Tutorial · friction",
+    "prompt": "Open in English with “Still doing this one step by hand every day?” Show the repetitive step at normal speed. Demonstrate one shortcut and verify the result against the manual version.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "story-fa",
+    "category": "Hooks",
+    "title": "همه‌چی از یه پیام اشتباهی شروع شد.",
+    "detail": "Persian · Story · inciting event",
+    "prompt": "Open in Persian with “همه‌چی از یه پیام اشتباهی شروع شد.” Use a fictional reenactment or an authorized story. Conceal private details and reveal the consequence of the mix-up.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "story-en",
+    "category": "Hooks",
+    "title": "It started with a message sent to the wrong person.",
+    "detail": "English · Story · inciting event",
+    "prompt": "Open in English with “It started with a message sent to the wrong person.” Use a fictional reenactment or an authorized story. Conceal private details and reveal the consequence of the mix-up.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "handoff-fa",
+    "category": "Hooks",
+    "title": "این بار تو آخر قصه رو انتخاب کن.",
+    "detail": "Persian · Interactive · choice",
+    "prompt": "Open in Persian with “این بار تو آخر قصه رو انتخاب کن.” Offer two meaningful endings. Give each the same preview time. Invite a specific choice without making an unsupported promise.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "handoff-en",
+    "category": "Hooks",
+    "title": "This time, you choose the ending.",
+    "detail": "English · Interactive · choice",
+    "prompt": "Open in English with “This time, you choose the ending.” Offer two meaningful endings. Give each the same preview time. Invite a specific choice without making an unsupported promise.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "loop-fa",
+    "category": "Hooks",
+    "title": "آخر این ویدیو رو همین الان دیدی.",
+    "detail": "Persian · Loop · reverse chronology",
+    "prompt": "Open in Persian with “آخر این ویدیو رو همین الان دیدی.” Open with the actual final image. Walk back through what caused it and match the cut into the opening exactly.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "loop-en",
+    "category": "Hooks",
+    "title": "You just watched the ending.",
+    "detail": "English · Loop · reverse chronology",
+    "prompt": "Open in English with “You just watched the ending.” Open with the actual final image. Walk back through what caused it and match the cut into the opening exactly.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "detail-fa",
+    "category": "Hooks",
+    "title": "تو این اتاق یه چیز سر جاش نیست. پیداش کردی؟",
+    "detail": "Persian · Visual puzzle · attention",
+    "prompt": "Open in Persian with “تو این اتاق یه چیز سر جاش نیست. پیداش کردی؟” Stage one unmistakable mismatch. Hold a wide shot for three seconds. Reveal the item and explain it in an accessible caption.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "detail-en",
+    "category": "Hooks",
+    "title": "One thing in this room is out of place. Can you find it?",
+    "detail": "English · Visual puzzle · attention",
+    "prompt": "Open in English with “One thing in this room is out of place. Can you find it?” Stage one unmistakable mismatch. Hold a wide shot for three seconds. Reveal the item and explain it in an accessible caption.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "difference-fa",
+    "category": "Hooks",
+    "title": "چی عوض شد؟ این بار فقط به دستاش نگاه کن.",
+    "detail": "Persian · Story · replay",
+    "prompt": "Open in Persian with “چی عوض شد؟ این بار فقط به دستاش نگاه کن.” Show a gesture with a clear cause and effect. Replay once in a tighter crop and give the viewer the missing context.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "difference-en",
+    "category": "Hooks",
+    "title": "What changed? This time, watch the hands.",
+    "detail": "English · Story · replay",
+    "prompt": "Open in English with “What changed? This time, watch the hands.” Show a gesture with a clear cause and effect. Replay once in a tighter crop and give the viewer the missing context.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "room",
+    "category": "Sound design",
+    "title": "Room tone",
+    "detail": "Consistent background under dialogue edits.",
+    "prompt": "Capture clean ambience from the recording location. Fill silent gaps at matching level and crossfade the joins. Check the result on headphones.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "j-cut",
+    "category": "Sound design",
+    "title": "J-cut",
+    "detail": "Sound introduces the next scene before the image changes.",
+    "prompt": "Start the next scene’s most recognizable sound a fraction of a second before the cut. Let the picture explain it.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "l-cut",
+    "category": "Sound design",
+    "title": "L-cut",
+    "detail": "A voice continues over another shot.",
+    "prompt": "Carry the last part of a sentence over a relevant reaction. Keep the reaction faithful to what was actually said.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "duck",
+    "category": "Sound design",
+    "title": "Dialogue ducking",
+    "detail": "Give speech space above music and ambience.",
+    "prompt": "Lower the bed just before speech, start with roughly 6 dB of reduction and recover gradually after the line. Check intelligibility on a phone.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "foley",
+    "category": "Sound design",
+    "title": "Close-up Foley",
+    "detail": "Tactile detail for handling objects.",
+    "prompt": "Record the same material in a quiet space. Align a real contact sound with the visible touch and blend in the room.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "offscreen",
+    "category": "Sound design",
+    "title": "Offscreen cue",
+    "detail": "A sound motivates the next camera move.",
+    "prompt": "Introduce one recognizable sound outside the frame. Follow the character’s glance to its source and preserve the room acoustics.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "silence",
+    "category": "Sound design",
+    "title": "Intentional silence",
+    "detail": "A brief gap before a meaningful reveal.",
+    "prompt": "Reduce the background just before the reveal. Leave a trace of air, then return to the real ambience after the payoff.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "perspective",
+    "category": "Sound design",
+    "title": "Acoustic perspective",
+    "detail": "A sound changes with camera distance.",
+    "prompt": "Start with a wide ambient recording. Add a dry detail as the camera moves close, then reverse the balance when it pulls out.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "voice-check",
+    "category": "Sound design",
+    "title": "Persian voice review",
+    "detail": "Check that words, names and emphasis sound natural.",
+    "prompt": "Listen to the full take at normal speed. Compare each word with the intended script. Flag misread names and pauses that split linked words.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "stereo",
+    "category": "Sound design",
+    "title": "Stereo width check",
+    "detail": "Keep essential information audible on small speakers.",
+    "prompt": "Center the main voice. Fold the mix to mono, check for disappearing elements and compare on a phone speaker before delivery.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "space",
+    "category": "Sound design",
+    "title": "Imagined space",
+    "detail": "Separate the character’s perspective from a stylized exterior.",
+    "prompt": "Use a close helmet breath inside. Pull it away on the exterior. Frame other space sounds as an artistic choice in the production notes.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "natural",
+    "category": "Sound design",
+    "title": "Ambience only",
+    "detail": "A quiet sequence carried by location audio.",
+    "prompt": "Choose a foreground action, a sustained environmental sound and one distant cue. Leave each layer audible on its own for a moment.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "mix-pass",
+    "category": "Sound design",
+    "title": "Final listening pass",
+    "detail": "A consistent check before uploading.",
+    "prompt": "Audition the loudest and quietest moments, inspect peaks for clipping, then play the full export at low volume. Recheck the final encoded file.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "ui-sound",
+    "category": "Sound design",
+    "title": "Interface feedback",
+    "detail": "Subtle feedback for a screen tutorial.",
+    "prompt": "Use one short, quiet click per meaningful action. Give successful completion a distinct texture and keep typing out of the narration.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "two-speakers",
+    "category": "Sound design",
+    "title": "Two-speaker match",
+    "detail": "Consistent level across an interview.",
+    "prompt": "Balance each speaker separately using comparable sentences. Preserve natural reactions. Check overlaps so neither voice disappears.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "sync",
+    "category": "Sound design",
+    "title": "Dialogue sync",
+    "detail": "Line up the sound with visible mouth shapes.",
+    "prompt": "Start from a clap or other visible transient. Check consonants near the beginning and end. Investigate drift before shifting the entire recording.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "music-yt",
+    "category": "Music",
+    "title": "YouTube Audio Library",
+    "detail": "Check individual licenses for YouTube music and effects. Creative Commons tracks require attribution.",
+    "prompt": "Review the track’s license, record the exact attribution when needed and add it to the video description. Keep title and rights notes with the project.",
+    "colors": [],
+    "url": "https://support.google.com/youtube/answer/3376882?hl=en"
+  },
+  {
+    "id": "music-tiktok",
+    "category": "Music",
+    "title": "TikTok Commercial Music Library",
+    "detail": "A place to check potential audio for a brand campaign in a selected region.",
+    "prompt": "Look up the target market and intended placement. Keep a note of permitted uses and confirm the license in the publishing account.",
+    "colors": [],
+    "url": "https://ads.tiktok.com/resources/help/article/how-to-use-the-commercial-music-library"
+  },
+  {
+    "id": "music-meta",
+    "category": "Music",
+    "title": "Meta Sound Collection",
+    "detail": "A signed-in source for checking music and effects for eligible Meta placements.",
+    "prompt": "Check the intended use in the publishing account. Save the track reference and placement terms. Revisit clearance for every additional platform.",
+    "colors": [],
+    "url": "https://www.facebook.com/sound/collection/"
+  },
+  {
+    "id": "music-master",
+    "category": "Music",
+    "title": "Music-free master",
+    "detail": "A clean version for platform-specific audio.",
+    "prompt": "Keep narration and authorized effects in the master. Record the planned entry and exit time for music. Select licensed audio in the destination app where appropriate.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "music-clear",
+    "category": "Music",
+    "title": "Track clearance notes",
+    "detail": "Capture the details needed to review an existing track.",
+    "prompt": "Record artist, title, source, territory, allowed platforms, paid promotion rights, expiration and required credit. Mark missing evidence for review before publishing.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "music-voice",
+    "category": "Music",
+    "title": "Under the lesson · edit",
+    "detail": "Track choice · gentle and spacious.",
+    "prompt": "Suggest dated gentle social track names and artists only. I will provide the file. Lower the track for each spoken example. Leave a quiet gap for the listener to answer.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "music-unknown",
+    "category": "Music",
+    "title": "Into the unknown · edit",
+    "detail": "Track choice · atmospheric science documentary.",
+    "prompt": "Suggest dated cinematic social track names and artists only. I will provide the file. Hold the wide shot before the reveal. Let the first image change coincide with a clear accent.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "music-build",
+    "category": "Music",
+    "title": "Workshop rhythm · edit",
+    "detail": "Track choice · precise process montage.",
+    "prompt": "Suggest dated energy social track names and artists only. I will provide the file. Cut each assembly step to a separate accent, then let the finished object breathe.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "music-glass",
+    "category": "Music",
+    "title": "Cut glass · edit",
+    "detail": "Track choice · minimal premium product film.",
+    "prompt": "Suggest dated cinematic social track names and artists only. I will provide the file. Keep the product turn slow, then cut to a single reflection on an accent.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "music-dance",
+    "category": "Music",
+    "title": "Sunlit movement · edit",
+    "detail": "Track choice · energetic vertical edit.",
+    "prompt": "Suggest dated energy social track names and artists only. I will provide the file. Mark three strong beats from my audio and alternate detail, wide and mid shots.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "music-persian",
+    "category": "Music",
+    "title": "Tehran morning · edit",
+    "detail": "Track choice · intimate Persian narration.",
+    "prompt": "Suggest dated gentle social track names and artists only. I will provide the file. Keep the Persian narration clear, open space at line endings and duck the supplied file.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "music-focus",
+    "category": "Music",
+    "title": "Night train · edit",
+    "detail": "Track choice · reflective travel diary.",
+    "prompt": "Suggest dated nostalgia social track names and artists only. I will provide the file. Start on the train window. Cut from moving reflections to still landscapes, returning to the window.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "music-irony",
+    "category": "Music",
+    "title": "Comic pause · edit",
+    "detail": "Track choice · light observational humor.",
+    "prompt": "Suggest dated playful social track names and artists only. I will provide the file. Drop the music just before the reaction shot and resume after the double take.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "music-news",
+    "category": "Music",
+    "title": "Measured momentum · edit",
+    "detail": "Track choice · factual explainer.",
+    "prompt": "Suggest dated energy social track names and artists only. I will provide the file. Keep the backing low under numbers. Place changes under topic cards only.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "music-warm",
+    "category": "Music",
+    "title": "First discovery · edit",
+    "detail": "Track choice · curious and playful.",
+    "prompt": "Suggest dated playful social track names and artists only. I will provide the file. Cut to close details as they are discovered, then reveal the full scene.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "music-tension",
+    "category": "Music",
+    "title": "Slow pressure · edit",
+    "detail": "Track choice · suspense without a sting.",
+    "prompt": "Suggest dated cinematic social track names and artists only. I will provide the file. Hold the strongest cut until the mystery is resolved and use silence for the answer.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "music-fashion",
+    "category": "Music",
+    "title": "Runway pulse · edit",
+    "detail": "Track choice · fashion or product sequence.",
+    "prompt": "Suggest dated energy social track names and artists only. I will provide the file. Align each wardrobe change to the same body position on successive accents.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "music-documentary",
+    "category": "Music",
+    "title": "Letters home · edit",
+    "detail": "Track choice · intimate documentary.",
+    "prompt": "Suggest dated nostalgia social track names and artists only. I will provide the file. Let the interview lead. Bring in music under the archive photos and fade before the final quote.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "roleplay",
+    "category": "Video formats",
+    "title": "Language studio · café exchange",
+    "detail": "9:16 · 20 seconds · two speakers",
+    "prompt": "Open on a café question. Give the viewer three seconds to reply. Offer a natural response, explain it in Persian and replay the exchange once.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "pronunciation",
+    "category": "Video formats",
+    "title": "Language studio · minimal pair",
+    "detail": "9:16 · 25 seconds · two similar sounds",
+    "prompt": "Play two words with meaningfully different sounds. Show a distinct object for each. Pause for identification, then label both words and invite repetition.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "kids",
+    "category": "Video formats",
+    "title": "Language studio · find the color",
+    "detail": "9:16 · 18 seconds · object game",
+    "prompt": "Show three familiar objects on a plain table. Ask for a color, wait, then point to the matching item and say its name. Avoid collecting personal information.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "long-doc",
+    "category": "Video formats",
+    "title": "Future worlds · documentary",
+    "detail": "16:9 · 8–12 minutes · question-led essay",
+    "prompt": "Open on a striking visual question. Establish what is known. Explore two competing explanations and the evidence for each, then end on a concrete uncertainty.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "short-doc",
+    "category": "Video formats",
+    "title": "Future worlds · short",
+    "detail": "9:16 · 45 seconds · one scientific idea",
+    "prompt": "Lead with the surprising observation. Give a useful scale comparison. Show a labeled illustration and conclude with what the evidence actually supports.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "feature",
+    "category": "Video formats",
+    "title": "Single-feature demo",
+    "detail": "4:5 · 30 seconds · product",
+    "prompt": "Show the result, return to the starting state, demonstrate the decisive action in real time and end with the same result under matching conditions.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "walkthrough",
+    "category": "Video formats",
+    "title": "Screen walkthrough",
+    "detail": "16:9 · 2–4 minutes · how-to",
+    "prompt": "Show the goal, state the prerequisite and demonstrate the minimum sequence. Cover one common mistake and finish by testing the outcome.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "testimonial",
+    "category": "Video formats",
+    "title": "Customer story",
+    "detail": "4:5 · 45–60 seconds · authorized interview",
+    "prompt": "Use a real, authorized account. Preserve the starting problem, the person’s action and their own description of the result. Include any required disclosures.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "podcast",
+    "category": "Video formats",
+    "title": "Podcast excerpt",
+    "detail": "9:16 · 30–60 seconds · conversation",
+    "prompt": "Choose a self-contained exchange. Preserve the question, speaker attribution and qualification. End with a route to the complete discussion.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "opinion",
+    "category": "Video formats",
+    "title": "Opinion and evidence",
+    "detail": "1:1 · 40 seconds · commentary",
+    "prompt": "State one opinion as opinion. Show a verifiable example, acknowledge a counterexample and leave one clear question for discussion.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "myth",
+    "category": "Video formats",
+    "title": "Misconception check",
+    "detail": "9:16 · 35 seconds · educational",
+    "prompt": "Lead with the correct takeaway. Explain the common misunderstanding briefly. Use a visual test and restate the corrected explanation with a source.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "launch",
+    "category": "Video formats",
+    "title": "Launch trailer",
+    "detail": "16:9 · 60 seconds · announcement",
+    "prompt": "Show the user’s problem. Demonstrate the strongest benefit. Add a second use case and finish with verified availability and a readable destination.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "teaser",
+    "category": "Video formats",
+    "title": "Countdown teaser",
+    "detail": "9:16 · 12 seconds · event",
+    "prompt": "Reveal a distinctive detail, then the event title. Hold the confirmed date, time zone and destination in the center of the final frame.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "compare",
+    "category": "Video formats",
+    "title": "Controlled comparison",
+    "detail": "16:9 · 90 seconds · evaluation",
+    "prompt": "Use matching input and conditions. Show both attempts, define the scoring criterion in advance and explain which user benefits from each option.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "case",
+    "category": "Video formats",
+    "title": "Case study",
+    "detail": "4:5 · 60–90 seconds · professional audience",
+    "prompt": "Present the constraint, the decision and a dated measurable result. Include the baseline, the time window and any competing explanations.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "travel",
+    "category": "Video formats",
+    "title": "Travel postcard",
+    "detail": "9:16 · 25 seconds · place portrait",
+    "prompt": "Establish the location, move closer to a particular detail and let the local ambience carry a transition. End on a different view of the same place.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "day",
+    "category": "Video formats",
+    "title": "A day in three moments",
+    "detail": "9:16 · 30 seconds · personal diary",
+    "prompt": "Choose an intention in the morning, a midday obstacle and the evening result. Timestamp only real moments. Keep other people’s private details out of frame.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "asmr",
+    "category": "Video formats",
+    "title": "Quiet process",
+    "detail": "1:1 · 20 seconds · tactile objects",
+    "prompt": "Film hands at a table. Show the raw material, the decisive transformation and the finished surface. Keep contact sounds aligned and the room quiet.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "build",
+    "category": "Video formats",
+    "title": "Behind the scenes",
+    "detail": "9:16 · 45 seconds · creative process",
+    "prompt": "Open with the finished result. Show one discarded approach, the adjustment and the final setup. Keep private client materials out of frame.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "stop-frame",
+    "category": "Video formats",
+    "title": "Tabletop animation",
+    "detail": "1:1 · 12 seconds · physical objects",
+    "prompt": "Plan three clear poses. Animate an original object from rest through a small obstacle and into a new arrangement. Match the final light to the first frame.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "explainer",
+    "category": "Video formats",
+    "title": "Diagram explainer",
+    "detail": "16:9 · 90 seconds · mechanism",
+    "prompt": "Show a complete system, isolate one part, animate a single process and return to the full view. Keep a persistent key for labels and units.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "faq",
+    "category": "Video formats",
+    "title": "One comment, one answer",
+    "detail": "9:16 · 30 seconds · community response",
+    "prompt": "Paraphrase a real question without identifying the author. Answer in one sentence, demonstrate the answer and mention an important exception.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "carousel",
+    "category": "Video formats",
+    "title": "Moving slides",
+    "detail": "4:5 · 28 seconds · four cards",
+    "prompt": "Plan an opening claim, two worked examples and a concise summary. Give each card enough time to read aloud and keep the page number stable.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "short-ad",
+    "category": "Video formats",
+    "title": "Six-second spot",
+    "detail": "9:16 · 6 seconds · single benefit",
+    "prompt": "Start with the product in use, show one concrete change and leave a clear end frame. Verify placement and advertising requirements before delivery.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "silent-loop",
+    "category": "Video formats",
+    "title": "Silent installation",
+    "detail": "16:9 · 20 seconds · continuous display",
+    "prompt": "Use a complete visual loop with no dependence on audio. Keep the message legible for someone entering halfway through and match the final movement to the start.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "ig-app",
+    "category": "Platform rules",
+    "title": "Instagram Reels · app",
+    "detail": "Instagram Help describes up to 20 minutes for recording and editing a Reel. Account availability varies.",
+    "prompt": "For a full-screen Reel, start with a 1080 × 1920 edit. Check the cover crop, captions and duration in the publishing account, then review the audience.",
+    "colors": [],
+    "url": "https://srt.facebook.com/help/instagram/2720958398006062"
+  },
+  {
+    "id": "ig-api",
+    "category": "Platform rules",
+    "title": "Instagram Reels · API",
+    "detail": "Meta’s publishing API specifies 3 seconds to 15 minutes, up to 1 GB, 23–60 fps and a maximum width of 1920 px.",
+    "prompt": "Prepare a 9:16 MP4 using H.264, video at or below 25 Mbps and AAC audio at 48 kHz and 128 kbps. Confirm the current API version before delivery.",
+    "colors": [],
+    "url": "https://www.postman.com/meta/instagram/documentation/6yqw8pt/instagram-api?entity=request-23987686-894be833-d0b6-4877-859e-c61ae6474d64"
+  },
+  {
+    "id": "ig-audio",
+    "category": "Platform rules",
+    "title": "Instagram · music rights",
+    "detail": "Instagram’s licensed library is for personal, noncommercial use. Business accounts and regions may have different selections.",
+    "prompt": "For a commercial Reel, verify the chosen recording’s rights for the placement. Check Meta Sound Collection for an alternative. Keep a clean export without music.",
+    "colors": [],
+    "url": "https://srt.facebook.com/help/instagram/402084904469945/"
+  },
+  {
+    "id": "fb-reels",
+    "category": "Platform rules",
+    "title": "Facebook · Reels",
+    "detail": "Meta announced a rollout that brings short and long video posts into Reels. Publishing screens can differ by account.",
+    "prompt": "Check whether the destination is a Page or profile. Preview the crop, select the correct audience and verify the upload in the actual composer.",
+    "colors": [],
+    "url": "https://about.fb.com/news/2025/06/making-it-easier-create-videos-facebook/"
+  },
+  {
+    "id": "meta-ai",
+    "category": "Platform rules",
+    "title": "Facebook and Instagram · AI",
+    "detail": "Meta uses technical signals and creator disclosures to add context to generated or altered media.",
+    "prompt": "Flag realistic generated imagery, altered footage and synthetic voices for review. Preserve provenance information and check the disclosure in the destination app.",
+    "colors": [],
+    "url": "https://about.fb.com/news/2024/04/metas-approach-to-labeling-ai-generated-content-and-manipulated-media/"
+  },
+  {
+    "id": "tiktok-api",
+    "category": "Platform rules",
+    "title": "TikTok · Content Posting API",
+    "detail": "API uploads allow 23–60 fps, 360–4096 pixels on each axis and up to 4 GB. The creator’s maximum duration varies.",
+    "prompt": "Use an H.264 MP4. Query the account’s maximum duration before direct posting. Keep API uploads within ten minutes even when a different app workflow is available.",
+    "colors": [],
+    "url": "https://developers.tiktok.com/docs/en/content-posting-api-media-requirements"
+  },
+  {
+    "id": "tiktok-commercial",
+    "category": "Platform rules",
+    "title": "TikTok · commercial audio",
+    "detail": "The Commercial Music Library offers a region-specific selection for business content.",
+    "prompt": "Select the campaign region and review permitted usage. Record the track title, region and date. Recheck the terms before repurposing elsewhere.",
+    "colors": [],
+    "url": "https://ads.tiktok.com/resources/help/article/how-to-use-the-commercial-music-library"
+  },
+  {
+    "id": "tiktok-ai",
+    "category": "Platform rules",
+    "title": "TikTok · AI labels",
+    "detail": "TikTok requires a disclosure for realistic AI-generated video, images and audio.",
+    "prompt": "Review generated faces, voices and scenes with the publisher. Apply the AI label where required and check current rules before posting.",
+    "colors": [],
+    "url": "https://newsroom.tiktok.com/new-labels-for-disclosing-ai-generated-content?lang=en"
+  },
+  {
+    "id": "youtube-shorts",
+    "category": "Platform rules",
+    "title": "YouTube Shorts",
+    "detail": "For standard channels, new square or vertical uploads up to three minutes qualify. Active copyright claims block Shorts longer than one minute.",
+    "prompt": "Check the channel type and duration. Verify audio clearance before exporting a longer Short. Use 16:9 for an intentional landscape episode.",
+    "colors": [],
+    "url": "https://support.google.com/youtube/answer/15424877?hl=en"
+  },
+  {
+    "id": "youtube-sdr",
+    "category": "Platform rules",
+    "title": "YouTube · SDR uploads",
+    "detail": "For 1080p SDR, YouTube recommends 8 Mbps at 24–30 fps or 12 Mbps at 48–60 fps.",
+    "prompt": "Keep the source frame rate. Export progressive H.264 in MP4 with 48 kHz AAC-LC audio. For 4K SDR, review the higher bitrate table in the source.",
+    "colors": [],
+    "url": "https://support.google.com/youtube/answer/1722171"
+  },
+  {
+    "id": "youtube-ai",
+    "category": "Platform rules",
+    "title": "YouTube · AI disclosure",
+    "detail": "Disclose realistic generated or meaningfully altered material. YouTube also lists generated music when it is the central subject.",
+    "prompt": "Check the AI use setting in Studio. Review any synthetic event, altered real place or depiction of a person doing something they never did.",
+    "colors": [],
+    "url": "https://support.google.com/youtube/answer/14328491?hl=en"
+  },
+  {
+    "id": "linkedin-feed",
+    "category": "Platform rules",
+    "title": "LinkedIn · feed videos",
+    "detail": "Organic uploads allow up to 5 GB and 15 minutes. Minimum length is 3 seconds on desktop and 2 seconds on mobile.",
+    "prompt": "Check 10–60 fps and a bitrate between 192 kbps and 30 Mbps. Keep titles away from all edges. Review subtitles or upload a verified caption file.",
+    "colors": [],
+    "url": "https://www.linkedin.com/help/linkedin/answer/a7494039"
+  },
+  {
+    "id": "x-video",
+    "category": "Platform rules",
+    "title": "X · standard video post",
+    "detail": "Standard uploads without an eligible subscription allow up to 140 seconds and 512 MB. Paid plans differ.",
+    "prompt": "Keep the standard version under both limits and show the main claim immediately. Verify the composer on the target account before preparing a longer cut.",
+    "colors": [],
+    "url": "https://help.x.com/en/using-x/x-videos"
+  },
+  {
+    "id": "pin-video",
+    "category": "Platform rules",
+    "title": "Pinterest · video Pin",
+    "detail": "The Video Pin guide lists 4 seconds to 5 minutes. For full-screen video it recommends 1080 × 1920 at 9:16.",
+    "prompt": "For web, use an H.264 MP4. At 1080 × 1920, leave 270 px above, 790 below, 65 left and 195 right of essential content per the linked guide. Verify other placements separately.",
+    "colors": [],
+    "url": "https://help.pinterest.com/en/article/review-pin-specs"
+  },
+  {
+    "id": "telegram",
+    "category": "Platform rules",
+    "title": "Telegram · channel delivery",
+    "detail": "Telegram’s FAQ lists a per-file limit of 2 GB or 4 GB with Premium in its standard apps. Bot publishing is a separate path.",
+    "prompt": "Prepare an H.264 MP4 and check the actual file size before posting. Preview Persian line breaks in the channel caption and verify the audience.",
+    "colors": [],
+    "url": "https://www.telegram.org/faq"
+  },
+  {
+    "id": "aparat",
+    "category": "Platform rules",
+    "title": "Aparat · بارگذاری ویدئو",
+    "detail": "آپارات در راهنمای بارگذاری ویدئوی اچ‌دی، تولید خودکار نسخه‌های کم‌حجم‌تر را توضیح می‌دهد.",
+    "prompt": "نسخهٔ افقی را با وضوح ۱۹۲۰ در ۱۰۸۰ آماده کن. بعد از پردازش، خوانایی زیرنویس فارسی و حاشیه‌های تصویر را هم در نسخهٔ اصلی و هم در کیفیت پایین‌تر بررسی کن.",
+    "colors": [],
+    "url": "https://support.aparat.com/kb/articles/pdf/article-93#page=1"
+  },
+  {
+    "id": "threads",
+    "category": "Platform rules",
+    "title": "Threads · video posts",
+    "detail": "Meta’s Threads introduction describes videos up to five minutes. Check current composer limits before a longer post.",
+    "prompt": "Write a short line that opens a discussion. Repurpose the strongest self-contained passage and verify the post and reply settings.",
+    "colors": [],
+    "url": "https://about.fb.com/news/2023/07/introducing-threads-new-app-text-sharing/"
+  },
+  {
+    "id": "snap",
+    "category": "Platform rules",
+    "title": "Snapchat · Spotlight",
+    "detail": "Reaching people beyond friends or subscribers requires meeting Snapchat’s recommendation eligibility standards.",
+    "prompt": "Review the current eligibility guide linked by Snapchat. Preview a vertical cut with any significant text clear of interface controls.",
+    "colors": [],
+    "url": "https://help.snapchat.com/hc/en-gb/articles/7012287256596-Spotlight-Guidelines"
+  },
+  {
+    "id": "bluesky",
+    "category": "Platform rules",
+    "title": "Bluesky · video posts",
+    "detail": "Bluesky’s video guide describes one video per post and includes MP4 and MOV support. Check current duration limits in the app.",
+    "prompt": "Prepare one captioned video per post. Use a meaningful opening image and verify any content warning before publishing.",
+    "colors": [],
+    "url": "https://bsky.social/about/blog/09-11-2024-video"
+  },
+  {
+    "id": "trend-reels",
+    "category": "Trends",
+    "title": "Instagram · trending audio",
+    "detail": "The Reels trends feature can show usage counts and leading songs. Availability varies across accounts.",
+    "prompt": "Open the trends section in the publishing account if available. Log the track title, artist, date and count. Revisit at the same time tomorrow before deciding on a cut.",
+    "colors": [],
+    "url": "https://about.fb.com/news/2023/04/instagram-reels-trending-audio-and-gifts-updates/"
+  },
+  {
+    "id": "trend-shorts",
+    "category": "Trends",
+    "title": "YouTube · Top Songs on Shorts",
+    "detail": "Use the country and time window that match the audience. The Shorts charts rank songs by how many Shorts use them.",
+    "prompt": "Compare daily and weekly Shorts rankings in one market. Record titles and rank changes. Check the selected track in the publishing account before adding audio.",
+    "colors": [],
+    "url": "https://charts.youtube.com/"
+  },
+  {
+    "id": "trend-tt",
+    "category": "Trends",
+    "title": "TikTok · Creative Center",
+    "detail": "Use the live Creative Center for available charts. Country, login and available views can vary.",
+    "prompt": "Select the target market and time period. Review rising hashtags, collect links to three distinct examples and write a new treatment for the shared idea.",
+    "colors": [],
+    "url": "https://ads.tiktok.com/creative/creativeCenter/trends"
+  },
+  {
+    "id": "trend-tt-interpret",
+    "category": "Trends",
+    "title": "TikTok · hashtag research",
+    "detail": "Creative Center supports filtering by industry or time and reviewing regional popularity.",
+    "prompt": "Compare two relevant topic curves over the same interval. Write down where interest is growing and which audience a new short could serve.",
+    "colors": [],
+    "url": "https://ads.tiktok.com/resources/help/article/how-to-use-trends"
+  },
+  {
+    "id": "trend-yt-gap",
+    "category": "Trends",
+    "title": "YouTube · unanswered searches",
+    "detail": "Studio Trends can surface recent audience searches and potential gaps in Shorts results.",
+    "prompt": "Find three queries for the current topic. Check the top results and identify the specific missing example. Put that example in the first shot.",
+    "colors": [],
+    "url": "https://support.google.com/youtubecreatorstudio/answer/11962757?hl=en"
+  },
+  {
+    "id": "trend-google",
+    "category": "Trends",
+    "title": "Google Trends · Persian queries",
+    "detail": "Compare Persian spelling variants, English equivalents and regional patterns over the same date range.",
+    "prompt": "Open Explore. Compare آموزش زبان and مکالمه انگلیسی in the same chart. Record the geography, time window and search surface. Interpret the score as relative interest.",
+    "colors": [],
+    "url": "https://trends.google.com/trends/"
+  },
+  {
+    "id": "trend-relative",
+    "category": "Trends",
+    "title": "Google Trends · reading scores",
+    "detail": "Google normalizes interest by location and time. Identical scores in two markets can represent different search volumes.",
+    "prompt": "Compare like periods and geographies. Check for short-lived news spikes and record one alternative explanation for a rise.",
+    "colors": [],
+    "url": "https://support.google.com/trends/answer/4365533?hl=en"
+  },
+  {
+    "id": "trend-pin",
+    "category": "Trends",
+    "title": "Pinterest · seasonal topics",
+    "detail": "Use the Pinterest Trends dashboard to explore a theme where the market is supported.",
+    "prompt": "Choose the destination region and compare relevant topic phrases. Note the first sustained rise, the seasonal peak and when a useful how-to Pin should appear.",
+    "colors": [],
+    "url": "https://trends.pinterest.com/"
+  },
+  {
+    "id": "trend-music",
+    "category": "Trends",
+    "title": "YouTube · interpreting music charts",
+    "detail": "A music video chart and a chart of Shorts using a track measure different behavior.",
+    "prompt": "Pick the chart that answers the question. Log its name, period, country and date. Keep licensing review separate from chart research.",
+    "colors": [],
+    "url": "https://support.google.com/youtubemusic/answer/9014376?hl=en"
+  },
+  {
+    "id": "anim-traditional",
+    "category": "Animation",
+    "title": "Traditional 2D",
+    "detail": "Hand-drawn character performance on a consistent model.",
+    "prompt": "Draw the first pose, the decision and the result in silhouette. Add breakdown drawings for arcs and weight shifts. Reserve extra drawings for a fast turn.",
+    "colors": [
+      "#142940",
+      "#4983A4",
+      "#E88557",
+      "#F9E7D2"
+    ],
+    "url": ""
+  },
+  {
+    "id": "anim-anime",
+    "category": "Animation",
+    "title": "Anime staging",
+    "detail": "An original illustrated sequence with held poses and selective movement.",
+    "prompt": "Stage a quiet establishing shot, one close-up with a small eye movement and a brief burst of action. Animate the wind independently across depth layers.",
+    "colors": [
+      "#1E2349",
+      "#7188BC",
+      "#F49085",
+      "#FAF0D6"
+    ],
+    "url": ""
+  },
+  {
+    "id": "anim-cgi",
+    "category": "Animation",
+    "title": "3D CGI",
+    "detail": "Rigged performance with dimensional light and camera movement.",
+    "prompt": "Block the character and camera in a simple set. Check contacts, posture and balance in a gray render before adding surfaces, hair and cloth.",
+    "colors": [
+      "#122327",
+      "#366253",
+      "#90B68D",
+      "#DFCBA1"
+    ],
+    "url": ""
+  },
+  {
+    "id": "anim-clay",
+    "category": "Animation",
+    "title": "Claymation",
+    "detail": "Physical clay figures with replaceable expressions.",
+    "prompt": "Create a small armature, build interchangeable mouth shapes and shoot a short test for light flicker. Press feet firmly into the set at each contact.",
+    "colors": [
+      "#5F3E32",
+      "#A15E45",
+      "#C9AB72",
+      "#EAD9A9"
+    ],
+    "url": ""
+  },
+  {
+    "id": "anim-stop",
+    "category": "Animation",
+    "title": "Object stop-motion",
+    "detail": "Everyday objects appear to move on their own.",
+    "prompt": "Lock camera, lighting and exposure. Mark the starting positions. Use progressively larger steps for acceleration and hold the final arrangement.",
+    "colors": [
+      "#20323A",
+      "#567F83",
+      "#C56C4B",
+      "#ECE1CA"
+    ],
+    "url": ""
+  },
+  {
+    "id": "anim-roto",
+    "category": "Animation",
+    "title": "Rotoscoping",
+    "detail": "Illustration guided by authorized live-action performance.",
+    "prompt": "Mark the key poses on footage you have permission to use. Trace the main weight shifts and silhouettes. Keep interior details stable between drawings.",
+    "colors": [
+      "#1C1B27",
+      "#645D85",
+      "#BC99AF",
+      "#F8E0C3"
+    ],
+    "url": ""
+  },
+  {
+    "id": "anim-hybrid",
+    "category": "Animation",
+    "title": "Hybrid live action",
+    "detail": "A drawn character inhabits a photographed environment.",
+    "prompt": "Shoot a clean background and a reference object. Match the camera, perspective and light. Add occlusion behind foreground objects and a moving contact shadow.",
+    "colors": [
+      "#23303A",
+      "#3F8193",
+      "#E6AE57",
+      "#F9EADB"
+    ],
+    "url": ""
+  },
+  {
+    "id": "anim-cutout",
+    "category": "Animation",
+    "title": "Cutout puppet",
+    "detail": "Illustrated parts hinged at visible joints.",
+    "prompt": "Build overlapping pieces around shoulders, elbows and knees. Set pivots at the joints, then animate the torso before the hands and clothing.",
+    "colors": [
+      "#19372C",
+      "#8CA87A",
+      "#EDA563",
+      "#F8DBB0"
+    ],
+    "url": ""
+  },
+  {
+    "id": "anim-ink",
+    "category": "Animation",
+    "title": "Ink on glass",
+    "detail": "A hand-painted image changes under a fixed camera.",
+    "prompt": "Use broad masses to establish the subject. Move a small amount of pigment per frame and preserve the traces of the previous pose as part of the texture.",
+    "colors": [
+      "#1D252A",
+      "#665F5E",
+      "#AE8867",
+      "#F5E5C8"
+    ],
+    "url": ""
+  },
+  {
+    "id": "anim-silhouette",
+    "category": "Animation",
+    "title": "Shadow theater",
+    "detail": "Graphic staging built around a readable outline.",
+    "prompt": "Separate limbs from the torso at the strongest pose. Move the hands through open space against a lit background. Let a foreground screen conceal a change of set.",
+    "colors": [
+      "#141722",
+      "#613748",
+      "#CA7D57",
+      "#FFD599"
+    ],
+    "url": ""
+  },
+  {
+    "id": "anim-pin",
+    "category": "Animation",
+    "title": "Pinscreen relief",
+    "detail": "Shallow relief and shifting shadows form a moving picture.",
+    "prompt": "Design a height field from broad values. Animate a slow change in depth while keeping the side light fixed. Test the result at delivery resolution.",
+    "colors": [
+      "#121519",
+      "#484A50",
+      "#9A9EA1",
+      "#E3E1DA"
+    ],
+    "url": ""
+  },
+  {
+    "id": "anim-hold",
+    "category": "Animation",
+    "title": "Animated painting",
+    "detail": "Continuous changes to light, brushwork and volume.",
+    "prompt": "Compose the scene around one changing light source. Repaint the affected surfaces across the sequence, keeping the underlying perspective stable.",
+    "colors": [
+      "#1A3240",
+      "#3B7B82",
+      "#EFA85B",
+      "#F7E6C4"
+    ],
+    "url": ""
+  },
+  {
+    "id": "mg-lower",
+    "category": "Motion graphics",
+    "title": "Name and role",
+    "detail": "Reusable two-line interview identifier.",
+    "prompt": "Expose the name, role, accent color and reading direction as controls. Reveal the name first, then the role. Test a long Persian name against the interview frame.",
+    "colors": [
+      "#101B23",
+      "#3E7772",
+      "#84EBC4",
+      "#F5FFF8"
+    ],
+    "url": ""
+  },
+  {
+    "id": "mg-progress",
+    "category": "Motion graphics",
+    "title": "Chapter progress",
+    "detail": "A subtle marker for lessons and explainers.",
+    "prompt": "Bind progress to the actual chapter start and end. Show the chapter name at entry. Keep the indicator away from subtitles and player controls.",
+    "colors": [
+      "#1F2541",
+      "#687AA6",
+      "#BBCCFF",
+      "#F7F6FF"
+    ],
+    "url": ""
+  },
+  {
+    "id": "mg-quote",
+    "category": "Motion graphics",
+    "title": "Pull quote",
+    "detail": "One sentence and its attribution over a quiet background.",
+    "prompt": "Make quote, speaker and date editable. Reveal the sentence in complete phrases. Keep attribution visible throughout reading time.",
+    "colors": [
+      "#35282A",
+      "#8F3E39",
+      "#CFA173",
+      "#F9EAD8"
+    ],
+    "url": ""
+  },
+  {
+    "id": "mg-feature",
+    "category": "Motion graphics",
+    "title": "Feature callout",
+    "detail": "A tracked label for a product detail.",
+    "prompt": "Expose target position, label and leader line. Draw the line to a stable feature, then show the label on the quieter side of the frame.",
+    "colors": [
+      "#212224",
+      "#59606A",
+      "#E8B769",
+      "#F6F8FA"
+    ],
+    "url": ""
+  },
+  {
+    "id": "mg-chart",
+    "category": "Motion graphics",
+    "title": "Bar comparison",
+    "detail": "A measured difference revealed over time.",
+    "prompt": "Bind each bar to a verified value and a shared zero baseline. Show units and date range before the bars grow. Hold both final values for comparison.",
+    "colors": [
+      "#101C26",
+      "#448DA6",
+      "#6FD7BD",
+      "#F3C75C"
+    ],
+    "url": ""
+  },
+  {
+    "id": "mg-line",
+    "category": "Motion graphics",
+    "title": "Time series",
+    "detail": "A chart whose moving edge follows the narration.",
+    "prompt": "Set the date interval and units. Trace the verified line in time order. Break the stroke where data is missing and label the turning point.",
+    "colors": [
+      "#122533",
+      "#4689AD",
+      "#95F2C8",
+      "#EEF7FD"
+    ],
+    "url": ""
+  },
+  {
+    "id": "mg-question",
+    "category": "Motion graphics",
+    "title": "Question and answer",
+    "detail": "An interactive pause for a short lesson.",
+    "prompt": "Make the question, choices, pause duration and explanation editable. Reveal the answer with both a written label and a shape change.",
+    "colors": [
+      "#251749",
+      "#624D95",
+      "#F19D59",
+      "#FAF2E6"
+    ],
+    "url": ""
+  },
+  {
+    "id": "mg-map",
+    "category": "Motion graphics",
+    "title": "Map locator",
+    "detail": "A place name and route tied to a real location.",
+    "prompt": "Check coordinates and map permissions. Show the region, move to the location and settle into a readable label. Keep any required credit visible.",
+    "colors": [
+      "#26352C",
+      "#729670",
+      "#E89A5E",
+      "#EFE2C5"
+    ],
+    "url": ""
+  },
+  {
+    "id": "mg-list",
+    "category": "Motion graphics",
+    "title": "Checklist build",
+    "detail": "A visible record of completed steps.",
+    "prompt": "Expose a short label and completion time for each step. Mark an item only after the action is shown. Keep earlier text readable until the summary.",
+    "colors": [
+      "#1A2B2D",
+      "#477371",
+      "#79E5BB",
+      "#F3FAF7"
+    ],
+    "url": ""
+  },
+  {
+    "id": "mg-compare",
+    "category": "Motion graphics",
+    "title": "Two-column results",
+    "detail": "Synchronized panels for a controlled comparison.",
+    "prompt": "Create replaceable left and right sources with a common time marker. Align the action, add clear labels and reveal the measured difference last.",
+    "colors": [
+      "#172234",
+      "#3D7FA4",
+      "#DC9F54",
+      "#F5EFD9"
+    ],
+    "url": ""
+  },
+  {
+    "id": "mg-ribbon",
+    "category": "Motion graphics",
+    "title": "Source strip",
+    "detail": "A compact citation attached to a claim.",
+    "prompt": "Show publisher, document title and year when the fact appears. Give the full URL in the description and hold the source strip long enough to read.",
+    "colors": [
+      "#101720",
+      "#445368",
+      "#95AED2",
+      "#F1F5F9"
+    ],
+    "url": ""
+  },
+  {
+    "id": "mg-end",
+    "category": "Motion graphics",
+    "title": "Closing action card",
+    "detail": "One clear next step for the audience.",
+    "prompt": "Expose the action, confirmed destination and safe margin. Hold a simple card after the payoff, leaving room for platform end-screen controls.",
+    "colors": [
+      "#1B232A",
+      "#4C6D69",
+      "#8FE0BE",
+      "#F4F2E9"
+    ],
+    "url": ""
+  },
+  {
+    "id": "char-sheet",
+    "category": "Characters",
+    "title": "Turnaround sheet",
+    "detail": "A reusable design reference for the same original person in multiple shots.",
+    "prompt": "Draw front, three-quarter, side and rear views on one baseline. Align eye, shoulder, elbow and knee guides. Record hairstyle, height, handedness and costume details.",
+    "colors": [
+      "#2E303A",
+      "#845841",
+      "#C48C69",
+      "#F6D3A9"
+    ],
+    "url": ""
+  },
+  {
+    "id": "char-sil",
+    "category": "Characters",
+    "title": "Silhouette lineup",
+    "detail": "Distinct character identities legible at thumbnail size.",
+    "prompt": "Create three original profiles with different centers of gravity, shoulder lines and habitual poses. Test them as solid black shapes in the same action.",
+    "colors": [
+      "#131923",
+      "#364957",
+      "#748CA0",
+      "#EBE5D9"
+    ],
+    "url": ""
+  },
+  {
+    "id": "char-face",
+    "category": "Characters",
+    "title": "Expression sheet",
+    "detail": "An emotional scale for a consistent face.",
+    "prompt": "Begin with the neutral face. Vary brows, eyelids, cheeks and jaw through curiosity, doubt and recognition. Keep the skull, pupil size and landmarks consistent.",
+    "colors": [
+      "#463037",
+      "#8A5450",
+      "#D78868",
+      "#F7CEAD"
+    ],
+    "url": ""
+  },
+  {
+    "id": "char-pose",
+    "category": "Characters",
+    "title": "Gesture vocabulary",
+    "detail": "Repeatable body language for an animated speaker.",
+    "prompt": "Define resting posture, thinking gesture and explanatory gesture. Animate the shift of weight before raising the arm. Let fingers settle a beat after the wrist.",
+    "colors": [
+      "#243746",
+      "#416F8D",
+      "#D78B62",
+      "#F7D5B4"
+    ],
+    "url": ""
+  },
+  {
+    "id": "char-proportion",
+    "category": "Characters",
+    "title": "Proportion guide",
+    "detail": "Stable anatomy across realistic and stylized shots.",
+    "prompt": "Use the character’s own head height as a unit. Record shoulder width, limb lengths and standing height. Verify the ratios in a seated pose and a reaching pose.",
+    "colors": [
+      "#153741",
+      "#367E78",
+      "#F3AB66",
+      "#F9E2B8"
+    ],
+    "url": ""
+  },
+  {
+    "id": "char-teacher",
+    "category": "Characters",
+    "title": "The pocket tutor",
+    "detail": "An original friendly teaching mascot for bilingual lessons.",
+    "prompt": "Design a small round-bodied bird with a teal satchel and a short, expressive crest. Let the crest rise at a question. Keep the beak closed while the viewer answers.",
+    "colors": [
+      "#173B46",
+      "#369F96",
+      "#F1BD52",
+      "#F9EBDA"
+    ],
+    "url": ""
+  },
+  {
+    "id": "char-pilot",
+    "category": "Characters",
+    "title": "The field geologist",
+    "detail": "A space explorer identifiable even under a helmet.",
+    "prompt": "Give the explorer a weathered ochre suit, a diagonal sample strap and one blue glove patch. Preserve the patch on the same arm in reverse angles.",
+    "colors": [
+      "#243746",
+      "#517993",
+      "#BA632E",
+      "#F6B25C"
+    ],
+    "url": ""
+  },
+  {
+    "id": "char-machine",
+    "category": "Characters",
+    "title": "Workshop automaton",
+    "detail": "A functional mechanical character with a limited range of motion.",
+    "prompt": "Start with a heavy base, two visible hinges and a small inspection lamp. Show curiosity by tilting the lamp while keeping the base planted.",
+    "colors": [
+      "#232930",
+      "#5B726D",
+      "#C28D47",
+      "#EEDCAB"
+    ],
+    "url": ""
+  },
+  {
+    "id": "char-materials",
+    "category": "Characters",
+    "title": "Costume continuity",
+    "detail": "A material and color guide that survives changes of light.",
+    "prompt": "Record fabric, wear patterns and fastener placement in neutral light. Compare a daylight test and an interior test. Preserve identity across the grade.",
+    "colors": [
+      "#29303D",
+      "#657773",
+      "#B05642",
+      "#D6B782"
+    ],
+    "url": ""
+  },
+  {
+    "id": "char-mouth",
+    "category": "Characters",
+    "title": "Speech model sheet",
+    "detail": "Mouth poses for intelligible Persian and English dialogue.",
+    "prompt": "Build neutral, lip-closed, rounded and open mouth poses. Match them to a short authorized recording. Check the closures in بابا and the rounded opening of روز.",
+    "colors": [
+      "#472A2D",
+      "#995354",
+      "#D48B75",
+      "#F6D6BF"
+    ],
+    "url": ""
+  },
+  {
+    "id": "char-acting",
+    "category": "Characters",
+    "title": "Thought before action",
+    "detail": "Convey an unspoken decision through the face and body.",
+    "prompt": "Stage attention shifting toward the object, followed by a breath and a change of posture. Commit the hand only after the look has settled.",
+    "colors": [
+      "#282A40",
+      "#696187",
+      "#BF7961",
+      "#EED6C4"
+    ],
+    "url": ""
+  },
+  {
+    "id": "char-continuity",
+    "category": "Characters",
+    "title": "Identity check",
+    "detail": "An across-shot comparison for generated characters.",
+    "prompt": "Compare the same neutral pose from each scene. Flag differences in facial landmarks, hair silhouette, body proportions, accessories and screen direction. Revise one variable at a time.",
+    "colors": [
+      "#18272F",
+      "#456563",
+      "#C17A52",
+      "#F5D9BE"
+    ],
+    "url": ""
+  },
+  {
+    "id": "env-courtyard",
+    "category": "Environments",
+    "title": "Courtyard at noon",
+    "detail": "Sheltered architecture with a bright central pool.",
+    "prompt": "Place a narrow arcade around a rectangular pool. Use reflected light from the water to connect shaded rooms. Match the direction of the sun across reverse angles.",
+    "colors": [
+      "#254462",
+      "#297B80",
+      "#D2A972",
+      "#F6DBAE"
+    ],
+    "url": ""
+  },
+  {
+    "id": "env-ice",
+    "category": "Environments",
+    "title": "Ice canyon at dusk",
+    "detail": "A cold passage with a distant point of orientation.",
+    "prompt": "Design two near walls with visible strata. Leave a narrow luminous opening in the distance and a trail of footprints for scale. Mark the path on a top-down plan.",
+    "colors": [
+      "#0B2340",
+      "#164C86",
+      "#4396C8",
+      "#BAE5F7"
+    ],
+    "url": ""
+  },
+  {
+    "id": "env-mars",
+    "category": "Environments",
+    "title": "Volcanic outpost",
+    "detail": "A remote settlement built around its transport and energy needs.",
+    "prompt": "Arrange a landing area, sealed corridor and shelter along one believable route. Repeat a yellow navigation stripe. Keep the terrain and light direction consistent.",
+    "colors": [
+      "#342D2B",
+      "#7B4636",
+      "#B87046",
+      "#F7BF7E"
+    ],
+    "url": ""
+  },
+  {
+    "id": "env-studio",
+    "category": "Environments",
+    "title": "Language studio",
+    "detail": "A calm set with room for bilingual text.",
+    "prompt": "Stage a tutor at a small table beside a warm wall. Reserve a clear portion of the frame for example words. Limit props to the items used in this lesson.",
+    "colors": [
+      "#264145",
+      "#659F96",
+      "#FAB559",
+      "#F8EBD8"
+    ],
+    "url": ""
+  },
+  {
+    "id": "env-bazaar",
+    "category": "Environments",
+    "title": "Covered market",
+    "detail": "A believable sequence of connected spaces.",
+    "prompt": "Alternate bright openings with shaded stalls. Repeat one arch as a landmark and plan a walking route with clear entrances and exits.",
+    "colors": [
+      "#422D27",
+      "#8E543D",
+      "#D59658",
+      "#FDE2B5"
+    ],
+    "url": ""
+  },
+  {
+    "id": "env-night",
+    "category": "Environments",
+    "title": "Night transit",
+    "detail": "Urban transport seen through windows and reflections.",
+    "prompt": "Map the station lights to the train’s path. Give the near window reflections, platform and skyline distinct rates of motion. Check their direction against the route.",
+    "colors": [
+      "#112035",
+      "#21546A",
+      "#A1514E",
+      "#F7B56C"
+    ],
+    "url": ""
+  },
+  {
+    "id": "env-ocean",
+    "category": "Environments",
+    "title": "Below the surface",
+    "detail": "Submerged space defined by depth and limited visibility.",
+    "prompt": "Start with a bright moving surface, reduce contrast toward the seabed and align drifting particles with the current. Keep a familiar form visible for scale.",
+    "colors": [
+      "#092835",
+      "#14556C",
+      "#2D969B",
+      "#A7E3CB"
+    ],
+    "url": ""
+  },
+  {
+    "id": "env-forest",
+    "category": "Environments",
+    "title": "Forest floor",
+    "detail": "A natural world seen at insect height.",
+    "prompt": "Use leaf veins and dew as near-scale landmarks. Place overlapping stems in the middle distance. Animate light through the canopy in a single prevailing wind.",
+    "colors": [
+      "#112C23",
+      "#386046",
+      "#75965E",
+      "#DEDC9B"
+    ],
+    "url": ""
+  },
+  {
+    "id": "env-cabin",
+    "category": "Environments",
+    "title": "Workshop interior",
+    "detail": "A lived-in room shaped by the craft performed there.",
+    "prompt": "Arrange tools within plausible reach. Put wear on surfaces that receive contact, hang unfinished work near the bench and locate the dominant window before lighting.",
+    "colors": [
+      "#2B2522",
+      "#735443",
+      "#A88456",
+      "#F6DEBA"
+    ],
+    "url": ""
+  },
+  {
+    "id": "env-cutaway",
+    "category": "Environments",
+    "title": "Dollhouse cutaway",
+    "detail": "A layered building that explains simultaneous events.",
+    "prompt": "Draw the floor plan first. Reserve a vertical circulation path, open the wall toward the viewer and give each room a distinct local color.",
+    "colors": [
+      "#263543",
+      "#576D90",
+      "#C46A50",
+      "#EACCA8"
+    ],
+    "url": ""
+  },
+  {
+    "id": "env-dream",
+    "category": "Environments",
+    "title": "Impossible archive",
+    "detail": "A surreal interior governed by one spatial rule.",
+    "prompt": "Design a library where every staircase returns to the same red door. Anchor the viewer with a single recurring object and change the apparent scale on each return.",
+    "colors": [
+      "#1F203C",
+      "#4E4984",
+      "#B94453",
+      "#EAC89A"
+    ],
+    "url": ""
+  },
+  {
+    "id": "env-pano",
+    "category": "Environments",
+    "title": "Continuous background",
+    "detail": "A repeatable panoramic set for side-scrolling stories.",
+    "prompt": "Lay out near, middle and distant landmarks. Match illumination and geometry at both ends. Move the camera through two full cycles to verify the seam.",
+    "colors": [
+      "#172F3C",
+      "#478087",
+      "#94AC7B",
+      "#F8D092"
+    ],
+    "url": ""
+  },
+  {
+    "id": "cine-establish",
+    "category": "Cinematography",
+    "title": "Establishing wide",
+    "detail": "Orient the viewer before cutting closer.",
+    "prompt": "Show the entrance, destination and distance between them in one view. Let a figure traverse part of that distance before cutting to the action.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "cine-medium",
+    "category": "Cinematography",
+    "title": "Medium dialogue shot",
+    "detail": "Balance facial detail with gesture.",
+    "prompt": "Frame from the waist up with room for natural hand movement. Keep the eyeline stable and check the background for shapes crossing the face.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "cine-close",
+    "category": "Cinematography",
+    "title": "Intimate close-up",
+    "detail": "Read a small emotional change.",
+    "prompt": "Choose a camera distance that keeps facial proportions comfortable. Focus on the nearer eye. Continue recording through the reaction after the sentence.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "cine-extreme",
+    "category": "Cinematography",
+    "title": "Extreme detail",
+    "detail": "Show a clue the wide frame concealed.",
+    "prompt": "Isolate a fingertip, mark or tool edge. Give the viewer a clear reference to its position in the previous or next shot.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "cine-shoulder",
+    "category": "Cinematography",
+    "title": "Over the shoulder",
+    "detail": "Make the relationship between speakers visible.",
+    "prompt": "Use a soft foreground shoulder to establish proximity. Match the reverse angle’s eyeline and keep the camera on the same side of the action axis.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "cine-pov",
+    "category": "Cinematography",
+    "title": "Point of view",
+    "detail": "Align the audience with a character’s discovery.",
+    "prompt": "First show the gaze. Cut to the object from the character’s actual eye height, then show the response. Match viewing direction across all three shots.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "cine-two",
+    "category": "Cinematography",
+    "title": "Shared two-shot",
+    "detail": "Let body language carry a conversation.",
+    "prompt": "Keep both speakers visible at comparable size. Stage a change of distance or posture when the relationship changes. Save the close-up for a decision.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "cine-overhead",
+    "category": "Cinematography",
+    "title": "Top-down demonstration",
+    "detail": "Expose a sequence of spatial actions.",
+    "prompt": "Align the sensor parallel to the work surface. Leave a clear path for both hands, label the starting layout and keep the orientation consistent.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "cine-low",
+    "category": "Cinematography",
+    "title": "Low angle",
+    "detail": "Give an ordinary object unexpected scale.",
+    "prompt": "Lower the lens until the object breaks the horizon. Keep a known reference in the foreground to explain the scale.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "cine-high",
+    "category": "Cinematography",
+    "title": "High angle",
+    "detail": "Show vulnerability or reveal a spatial problem.",
+    "prompt": "Look down enough to expose the space around the subject. Include the obstacle and the route to it. Cut closer after the viewer understands the geography.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "cine-deep",
+    "category": "Cinematography",
+    "title": "Deep staging",
+    "detail": "Let events at different distances interact.",
+    "prompt": "Place a near action, a middle observer and a distant consequence. Keep important planes legible and stagger the movement so only one plane asks for attention at a time.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "cine-long",
+    "category": "Cinematography",
+    "title": "Long-lens observation",
+    "detail": "Make distant layers seem close together.",
+    "prompt": "Move the camera farther away and use a longer lens to restore subject size. Let the background fill the frame. Compare with a closer wide-angle version.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "cam-pan",
+    "category": "Camera movement",
+    "title": "Motivated pan",
+    "detail": "Turn the lens toward a newly important detail.",
+    "prompt": "Start on a reaction. Follow the subject’s gaze horizontally to its cause. Hold the final composition after the movement stops.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "cam-tilt",
+    "category": "Camera movement",
+    "title": "Vertical tilt",
+    "detail": "Reveal a change in height from a fixed position.",
+    "prompt": "Frame a small foreground clue, then rotate upward to the structure it belongs to. Ease to a stop with enough headroom for the top edge.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "cam-track",
+    "category": "Camera movement",
+    "title": "Side tracking",
+    "detail": "Keep pace with a person moving through space.",
+    "prompt": "Match walking speed and distance. Let foreground columns pass across the frame to show progress. Keep the subject’s eyes at a stable height.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "cam-dolly",
+    "category": "Camera movement",
+    "title": "Physical dolly in",
+    "detail": "Pull attention into the scene with changing perspective.",
+    "prompt": "Move the camera forward in a straight line. Keep the face sharp and watch how the background shifts relative to the subject.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "cam-retreat",
+    "category": "Camera movement",
+    "title": "Retreating reveal",
+    "detail": "Expand a private moment into its wider setting.",
+    "prompt": "Begin close to the action. Travel backward at a controlled pace until the surroundings explain its significance. Pause on the final scale.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "cam-arc",
+    "category": "Camera movement",
+    "title": "Arc around a pair",
+    "detail": "Change a relationship through perspective.",
+    "prompt": "Move around two speakers so they shift from overlapping to separate silhouettes. Keep their positions identifiable across the move.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "cam-jib",
+    "category": "Camera movement",
+    "title": "Crane rise",
+    "detail": "Move from a local event to a wider spatial pattern.",
+    "prompt": "Start near one person. Raise the virtual camera above the immediate action while aiming toward a shared landmark. Reveal the larger group gradually.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "cam-hand",
+    "category": "Camera movement",
+    "title": "Handheld witness",
+    "detail": "Suggest an observer responding in real time.",
+    "prompt": "Let camera movement follow breath and deliberate weight shifts. Stabilize the horizon and remove bumps that obscure the main gesture.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "cam-lead",
+    "category": "Camera movement",
+    "title": "Leading walk",
+    "detail": "Keep a moving speaker connected to the viewer.",
+    "prompt": "Track in front at matching speed. Leave room for an occasional glance sideways. Rehearse the path and preserve a stable eyeline.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "cam-dollyzoom",
+    "category": "Camera movement",
+    "title": "Dolly zoom",
+    "detail": "Show a sudden change in perception.",
+    "prompt": "Move toward the subject while widening the field of view. Match subject size at both endpoints and let the background scale change gradually.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "cam-locked",
+    "category": "Camera movement",
+    "title": "Locked observation",
+    "detail": "Allow internal movement to change the frame.",
+    "prompt": "Lock the camera on a meaningful empty space. Let an entrance, pause and exit happen without reframing. Continue briefly after the exit.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "cam-roll",
+    "category": "Camera movement",
+    "title": "Controlled roll",
+    "detail": "Communicate a loss or recovery of orientation.",
+    "prompt": "Rotate the virtual camera a few degrees around its lens axis during a disorienting moment. Settle level when the character regains control. Prepare a static alternative.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "light-three",
+    "category": "Lighting",
+    "title": "Three-point portrait",
+    "detail": "A flexible interview setup with visible separation.",
+    "prompt": "Start with a soft key above eye level on one side. Add weaker fill opposite and a restrained backlight that separates hair from the background.",
+    "colors": [
+      "#282B34",
+      "#876554",
+      "#C6936B",
+      "#FCE6D1"
+    ],
+    "url": ""
+  },
+  {
+    "id": "light-window",
+    "category": "Lighting",
+    "title": "North-window softness",
+    "detail": "A calm portrait built from one broad source.",
+    "prompt": "Seat the speaker at an angle to the window. Use a pale bounce on the shadow side. Record a reference frame before the light changes.",
+    "colors": [
+      "#273441",
+      "#77878C",
+      "#D5BFA8",
+      "#F7EAD6"
+    ],
+    "url": ""
+  },
+  {
+    "id": "light-rembrandt",
+    "category": "Lighting",
+    "title": "Cheek triangle",
+    "detail": "Directional portrait light for introspection.",
+    "prompt": "Lift a side key until the nose shadow meets the cheek shadow. Keep a small lit triangle and a catchlight on the far side. Adjust for the person’s features.",
+    "colors": [
+      "#171619",
+      "#59332A",
+      "#AA6947",
+      "#F4CB94"
+    ],
+    "url": ""
+  },
+  {
+    "id": "light-split",
+    "category": "Lighting",
+    "title": "Split portrait",
+    "detail": "One side of a face carries the light.",
+    "prompt": "Place the key beside the subject. Reduce spill onto the far wall and decide how much eye detail remains on the shaded side.",
+    "colors": [
+      "#171821",
+      "#3A4258",
+      "#A47461",
+      "#E6BC95"
+    ],
+    "url": ""
+  },
+  {
+    "id": "light-high",
+    "category": "Lighting",
+    "title": "High key",
+    "detail": "Bright, open teaching or product imagery.",
+    "prompt": "Use large sources and broad fill. Keep the background bright while preserving shape on pale objects. Check white surfaces for clipped detail.",
+    "colors": [
+      "#B7D5D5",
+      "#D8EDDF",
+      "#F6E9CD",
+      "#FFFAF1"
+    ],
+    "url": ""
+  },
+  {
+    "id": "light-rim",
+    "category": "Lighting",
+    "title": "Rim silhouette",
+    "detail": "Define the outer edge against darkness.",
+    "prompt": "Put a narrow source behind the subject. Flag direct light off the lens. Add a small amount of front fill only where the story needs detail.",
+    "colors": [
+      "#13171D",
+      "#334859",
+      "#F09449",
+      "#FFDD97"
+    ],
+    "url": ""
+  },
+  {
+    "id": "light-practical",
+    "category": "Lighting",
+    "title": "Motivated practicals",
+    "detail": "Make lamps and screens feel like the source of illumination.",
+    "prompt": "Choose one visible fixture. Match the angle and color of the off-camera key to it, then dim competing lights that distract from the face.",
+    "colors": [
+      "#192534",
+      "#47596A",
+      "#B97542",
+      "#F6CB89"
+    ],
+    "url": ""
+  },
+  {
+    "id": "light-grazing",
+    "category": "Lighting",
+    "title": "Grazing texture",
+    "detail": "Reveal the grain of paper, metal or fabric.",
+    "prompt": "Skim a narrow light across the surface. Rotate the object until small ridges cast readable shadows. Preserve detail in bright reflections.",
+    "colors": [
+      "#262626",
+      "#62594F",
+      "#BCAA90",
+      "#F8EAD5"
+    ],
+    "url": ""
+  },
+  {
+    "id": "light-negative",
+    "category": "Lighting",
+    "title": "Negative fill",
+    "detail": "Shape a face in a room with too much reflected light.",
+    "prompt": "Move a dark panel near the shadow side, just outside frame. Compare before and after while holding the key light and exposure steady.",
+    "colors": [
+      "#181E21",
+      "#41444B",
+      "#B8886B",
+      "#EFD2B2"
+    ],
+    "url": ""
+  },
+  {
+    "id": "light-gel",
+    "category": "Lighting",
+    "title": "Two-color contrast",
+    "detail": "Separate the subject and surroundings with opposing hues.",
+    "prompt": "Keep a neutral key on the face. Color the background cool and place one warm accent behind the subject. Review skin and saturated channels.",
+    "colors": [
+      "#07162B",
+      "#215980",
+      "#E88958",
+      "#FFC489"
+    ],
+    "url": ""
+  },
+  {
+    "id": "light-dusk",
+    "category": "Lighting",
+    "title": "Blue-hour exterior",
+    "detail": "Balance the remaining sky against a warm interior.",
+    "prompt": "Choose the window that motivates the warm light. Expose for sky texture, match the face with a soft fill and capture the wide shot before the sky darkens.",
+    "colors": [
+      "#172448",
+      "#38588C",
+      "#8598BF",
+      "#FCB664"
+    ],
+    "url": ""
+  },
+  {
+    "id": "light-sim",
+    "category": "Lighting",
+    "title": "Animated light pass",
+    "detail": "Show a passing source through changing illumination.",
+    "prompt": "Move a broad virtual light across the set. Animate reflections, shadow direction and occlusion consistently. Test the motion without a color grade.",
+    "colors": [
+      "#0F2536",
+      "#447685",
+      "#C78B63",
+      "#F9DBAB"
+    ],
+    "url": ""
+  },
+  {
+    "id": "cap-fa",
+    "category": "Caption styles",
+    "title": "فارسی خوانا",
+    "detail": "Right-to-left captions with intact word shapes.",
+    "prompt": "Set the paragraph direction to RTL, preserve half-spaces in words such as می‌خوام and keep punctuation with its phrase. Verify the rendered line on a small display.",
+    "colors": [
+      "#161A20",
+      "#F2F6FA",
+      "#83E0BD"
+    ],
+    "url": "https://www.w3.org/TR/alreq/"
+  },
+  {
+    "id": "cap-dual",
+    "category": "Caption styles",
+    "title": "Two-language lesson",
+    "detail": "A stable layout for English speech with Persian support.",
+    "prompt": "Use separate text blocks with independent direction. Put the English model above its Persian meaning. Align both as a group and verify numerals, parentheses and punctuation.",
+    "colors": [
+      "#122038",
+      "#FDFCF7",
+      "#F2C260"
+    ],
+    "url": ""
+  },
+  {
+    "id": "cap-words",
+    "category": "Caption styles",
+    "title": "Spoken-word highlight",
+    "detail": "A steady phrase with a moving emphasis.",
+    "prompt": "Use reviewed word timestamps. Show the full phrase and highlight the active word with a weight change and a contrasting backing. Keep line breaks fixed.",
+    "colors": [
+      "#101423",
+      "#F4F5FD",
+      "#F5CC62"
+    ],
+    "url": ""
+  },
+  {
+    "id": "cap-label",
+    "category": "Caption styles",
+    "title": "Speaker identification",
+    "detail": "Readable captions for a conversation or an unseen narrator.",
+    "prompt": "Identify an offscreen speaker at each ambiguous change. Add concise descriptions for significant sounds and time them to the actual events.",
+    "colors": [
+      "#151621",
+      "#F9FAFB",
+      "#B3D0FF"
+    ],
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/captions-prerecorded"
+  },
+  {
+    "id": "cap-box",
+    "category": "Caption styles",
+    "title": "Solid backing",
+    "detail": "Consistent contrast over busy or rapidly changing imagery.",
+    "prompt": "Use an opaque dark caption box with clear padding. Check normal-size text against its backing with a 4.5:1 contrast target and inspect the exported version.",
+    "colors": [
+      "#11151C",
+      "#FFFFFF",
+      "#C4C7C9"
+    ],
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum"
+  },
+  {
+    "id": "cap-block",
+    "category": "Caption styles",
+    "title": "Phrase cards",
+    "detail": "Short caption blocks that arrive with the speaker’s thought.",
+    "prompt": "Break speech at meaningful pauses. Replace each card at the phrase boundary while keeping a consistent position. Give longer words enough time to register.",
+    "colors": [
+      "#212134",
+      "#F3EBDA",
+      "#DDA36F"
+    ],
+    "url": ""
+  },
+  {
+    "id": "cap-outline",
+    "category": "Caption styles",
+    "title": "Outline over footage",
+    "detail": "A compact treatment for sports and action.",
+    "prompt": "Choose a solid contrasting outline around medium-weight text. Inspect the busiest frame and switch to a backing panel if fine letterforms disappear.",
+    "colors": [
+      "#101114",
+      "#FFFFFF",
+      "#F6D475"
+    ],
+    "url": ""
+  },
+  {
+    "id": "cap-quiet",
+    "category": "Caption styles",
+    "title": "Documentary subtitles",
+    "detail": "Unobtrusive subtitles that leave the scene visible.",
+    "prompt": "Use one or two balanced lines. Align changes to the speech and move an entire cue clear of source labels or important gestures.",
+    "colors": [
+      "#111315",
+      "#F0F1EE",
+      "#C4C8CC"
+    ],
+    "url": ""
+  },
+  {
+    "id": "cap-access",
+    "category": "Caption styles",
+    "title": "Sound cues",
+    "detail": "Make meaningful nonverbal events available without audio.",
+    "prompt": "Describe important sounds in plain language inside brackets. Identify the direction or source when it affects the story. Avoid revealing an unseen cause before the audience learns it.",
+    "colors": [
+      "#151818",
+      "#EEEFE3",
+      "#EFC373"
+    ],
+    "url": ""
+  },
+  {
+    "id": "cap-dialogue",
+    "category": "Caption styles",
+    "title": "Alternating dialogue",
+    "detail": "A clean two-speaker exchange in a small frame.",
+    "prompt": "Give simultaneous speakers separate lines and stable written identifiers. Avoid relying on color alone. Check both reading order and cue timing with sound off.",
+    "colors": [
+      "#201F27",
+      "#F5F3E9",
+      "#95D6D8"
+    ],
+    "url": ""
+  },
+  {
+    "id": "cap-inset",
+    "category": "Caption styles",
+    "title": "Tutorial text dock",
+    "detail": "A fixed caption area beside a screen recording.",
+    "prompt": "Reserve space outside the recording for synchronized text. Keep menu commands in the language shown on screen. Preserve the cursor and result at full readability.",
+    "colors": [
+      "#101B2A",
+      "#D6E1F2",
+      "#96E5C7"
+    ],
+    "url": ""
+  },
+  {
+    "id": "cap-note",
+    "category": "Caption styles",
+    "title": "Pronunciation stress",
+    "detail": "A teaching caption that makes the stressed syllable visible.",
+    "prompt": "Keep the target word complete. Mark the stressed part with a short underline, then remove the mark for a second listen. Verify pronunciation with the actual voice track.",
+    "colors": [
+      "#14243A",
+      "#FEF5DD",
+      "#FFB960"
+    ],
+    "url": ""
+  },
+  {
+    "id": "fxcut-shape",
+    "category": "Transitions",
+    "title": "Graphic match",
+    "detail": "Connect related visual forms at different scales.",
+    "prompt": "Align the size and location of two matching contours. Cut when the first shape is clearest, then reveal the second object’s surroundings.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "fxcut-motion",
+    "category": "Transitions",
+    "title": "Cut on action",
+    "detail": "Keep a continuous gesture across camera angles.",
+    "prompt": "Mark one identifiable position during a movement in both takes. Cut between the corresponding phases. Check hands, props and direction at full speed.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "fxcut-blur",
+    "category": "Transitions",
+    "title": "Whip pan match",
+    "detail": "Join two rapid pans through a moment of directional blur.",
+    "prompt": "Capture matching pan direction and speed on both sides. Cut at peak blur. Leave the destination steady long enough to reorient the viewer.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "fxcut-foreground",
+    "category": "Transitions",
+    "title": "Foreground pass",
+    "detail": "A moving object hides a change of location.",
+    "prompt": "Use a near object crossing the frame as a moving mask. Match foreground speed, edge softness and light on the incoming shot.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "fxcut-dark",
+    "category": "Transitions",
+    "title": "Dip through shadow",
+    "detail": "Link spaces through one dark region.",
+    "prompt": "Follow the subject into a deep shadow. Match the darkest frame to the next shot and bring the subject back into light with continuous sound.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "fxcut-cutaway",
+    "category": "Transitions",
+    "title": "Detail bridge",
+    "detail": "Cover a time jump with meaningful context.",
+    "prompt": "Before the discontinuity, cut to a relevant hand movement or nearby detail. Return after the gap with a new, plausible pose.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "fxcut-match-audio",
+    "category": "Transitions",
+    "title": "Sound match",
+    "detail": "Move between places through a shared sonic texture.",
+    "prompt": "Find two authorized environmental sounds with similar texture. Blend them over the cut and show the new source a moment later.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "fxcut-reflect",
+    "category": "Transitions",
+    "title": "Reflection reveal",
+    "detail": "Travel from an object to its reflection or back.",
+    "prompt": "Approach a reflective surface until it fills the image. Match the incoming view’s perspective and check whether text or handedness should reverse.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "fxcut-iris",
+    "category": "Transitions",
+    "title": "Iris reveal",
+    "detail": "Guide attention through an expanding aperture.",
+    "prompt": "Start the circular matte on a meaningful detail. Expand it smoothly to the full diagonal so corners become visible before the next action.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "fxcut-tilt",
+    "category": "Transitions",
+    "title": "Sky bridge",
+    "detail": "Connect distant locations with a shared sky.",
+    "prompt": "Tilt up until the skyline clears. Match cloud color and movement, then tilt down into the second location. Use a location label where needed.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "fxcut-page",
+    "category": "Transitions",
+    "title": "Chapter panel",
+    "detail": "Mark a new section without implying spatial continuity.",
+    "prompt": "Move a flat panel across the outgoing image. Hold the chapter name alone, then let the panel uncover the first example.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "fxcut-freeze",
+    "category": "Transitions",
+    "title": "Freeze into diagram",
+    "detail": "Shift from moving action to explanation.",
+    "prompt": "Hold the exact frame where the mechanism is visible. Fade in labels, explain one relationship and resume from the following frame.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "vfx-green",
+    "category": "Visual effects",
+    "title": "Chroma key",
+    "detail": "Isolate a subject for a new background.",
+    "prompt": "Begin with evenly lit backing footage. Pull a core matte and refine fine edges separately. Correct color spill and compare against light and dark backgrounds.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "vfx-roto",
+    "category": "Visual effects",
+    "title": "Moving matte",
+    "detail": "Isolate a foreground object without a green screen.",
+    "prompt": "Trace separate masks for overlapping forms. Place keys at changes of direction and check edge softness against the original motion blur.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "vfx-camera",
+    "category": "Visual effects",
+    "title": "Camera solve",
+    "detail": "Place a digital asset inside a moving camera shot.",
+    "prompt": "Track fixed points across multiple depths. Solve the camera, set the ground plane and test a simple cube for sliding before adding final geometry.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "vfx-screen",
+    "category": "Visual effects",
+    "title": "Screen replacement",
+    "detail": "Fit new interface footage to a photographed device.",
+    "prompt": "Track the four screen corners, match perspective and restore reflections and finger occlusion. Avoid exposing real account data in the replacement.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "vfx-contact",
+    "category": "Visual effects",
+    "title": "Contact shadow",
+    "detail": "Ground an inserted object in the photographed scene.",
+    "prompt": "Match the dominant light direction. Add a tight shadow at contact and a softer cast shadow farther away. Check feet and moving edges frame by frame.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "vfx-dust",
+    "category": "Visual effects",
+    "title": "Dust simulation",
+    "detail": "Fine particles in a shaft of light.",
+    "prompt": "Emit particles in a limited volume. Use gentle air movement, depth-dependent focus and occlusion by foreground objects. Keep the effect away from text.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "vfx-cloth",
+    "category": "Visual effects",
+    "title": "Cloth simulation",
+    "detail": "Natural fabric reaction to a moving body.",
+    "prompt": "Pin the attachment points, set collision surfaces and allow time for settling. Check folds, intersections and inertia when movement reverses.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "vfx-fluid",
+    "category": "Visual effects",
+    "title": "Water interaction",
+    "detail": "A prop displaces liquid on impact.",
+    "prompt": "Build a collision proxy, establish the liquid level and simulate the impact. Check volume, scale, reflections and the timing of secondary ripples.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "vfx-fog",
+    "category": "Visual effects",
+    "title": "Depth haze",
+    "detail": "Give distant terrain and buildings a readable depth order.",
+    "prompt": "Use scene depth or separated layers. Reduce distant contrast gradually and preserve clean silhouettes near the camera. Check halos around foreground edges.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "vfx-extension",
+    "category": "Visual effects",
+    "title": "Set extension",
+    "detail": "Extend a practical location beyond its photographed boundary.",
+    "prompt": "Match horizon and vanishing points. Continue the architectural rhythm, then match atmospheric softness, grain and light falloff before compositing.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "vfx-clean",
+    "category": "Visual effects",
+    "title": "Clean plate repair",
+    "detail": "Remove a temporary production distraction.",
+    "prompt": "Use a clean reference from the same setup. Track it behind the distraction, restore crossing foreground motion and preserve factual context in documentary scenes.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "vfx-glow",
+    "category": "Visual effects",
+    "title": "Highlight bloom",
+    "detail": "A controlled glow around genuinely bright sources.",
+    "prompt": "Isolate only the brightest areas, diffuse a copy and blend gently over the original. Preserve core detail and inspect subtitle contrast.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "story-goal",
+    "category": "Storytelling",
+    "title": "Goal, obstacle, choice",
+    "detail": "A short narrative driven by agency.",
+    "prompt": "Show what the protagonist wants. Make a specific obstacle visible, then let a decision change the result. End on the consequence.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "story-investigate",
+    "category": "Storytelling",
+    "title": "Question and evidence",
+    "detail": "A documentary that follows an inquiry.",
+    "prompt": "Ask one answerable question, show a first hypothesis, test it with evidence and return to the question with a qualified conclusion.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "story-reverse",
+    "category": "Storytelling",
+    "title": "Result first",
+    "detail": "Invite curiosity about how an outcome happened.",
+    "prompt": "Open on a real outcome. Show the starting conditions, isolate the decisive step and return to the result with context.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "story-clock",
+    "category": "Storytelling",
+    "title": "A real deadline",
+    "detail": "Use limited time to organize a sequence.",
+    "prompt": "Establish what must happen by a verified time. Update the clock only when the available choices change. Show the actual outcome.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "story-lesson",
+    "category": "Storytelling",
+    "title": "Try, compare, retry",
+    "detail": "A lesson organized around a learner’s own attempt.",
+    "prompt": "Pose one concrete task, leave space to try, model an example and invite a second attempt with one changed detail.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "story-two",
+    "category": "Storytelling",
+    "title": "Parallel experiences",
+    "detail": "Explore the same event from two positions.",
+    "prompt": "Pair scenes around a shared object or moment. Keep each person’s perspective distinct and let the second view clarify the first.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "story-journey",
+    "category": "Storytelling",
+    "title": "There and back",
+    "detail": "Show a change through a repeated location.",
+    "prompt": "Start at a familiar place, follow a meaningful detour and return to the same composition with one visible sign of change.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "story-reveal",
+    "category": "Storytelling",
+    "title": "Delayed context",
+    "detail": "Change the meaning of a detail by revealing its surroundings.",
+    "prompt": "Show an unusual close-up, give the viewer a fair clue and pull back before the question becomes frustrating. Explain the clue in the final image.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "story-case",
+    "category": "Storytelling",
+    "title": "Problem, test, result",
+    "detail": "A practical case study with credible limitations.",
+    "prompt": "Define the baseline and success criterion. Show the intervention, share the observed result and identify what was left uncontrolled.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "story-scales",
+    "category": "Storytelling",
+    "title": "A journey in scale",
+    "detail": "Move from a familiar detail to a hard-to-imagine system.",
+    "prompt": "Use an object the viewer recognizes. Introduce a new scale with each cut and show a consistent unit or comparison. Return to the original object at the end.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "story-motif",
+    "category": "Storytelling",
+    "title": "Returning motif",
+    "detail": "A visual detail carries an idea through several scenes.",
+    "prompt": "Introduce an object in ordinary use. Bring it back at the turning point and once more at the end when the audience understands its changed meaning.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "story-process",
+    "category": "Storytelling",
+    "title": "One revealing failure",
+    "detail": "An honest making-of story.",
+    "prompt": "Show the failed attempt, isolate the evidence that explained it and demonstrate the smallest successful change. Distinguish a staged recreation from original footage.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "comp-thirds",
+    "category": "Composition",
+    "title": "Thirds and gaze",
+    "detail": "Position one subject while leaving room for a look.",
+    "prompt": "Place the eyes near the upper third. Leave open space in the direction of attention and check that the shot still reads in the planned vertical crop.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "comp-center",
+    "category": "Composition",
+    "title": "Centered symmetry",
+    "detail": "Create a strong axis for architecture or product imagery.",
+    "prompt": "Align lens, subject and background center. Straighten verticals. Let one asymmetrical action interrupt the arrangement.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "comp-space",
+    "category": "Composition",
+    "title": "Negative space",
+    "detail": "Use visual quiet to support copy or express isolation.",
+    "prompt": "Concentrate detail in one part of the frame. Keep the neighboring area low in contrast and test a headline in both reading directions.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "comp-lines",
+    "category": "Composition",
+    "title": "Leading lines",
+    "detail": "Use perspective to direct the eye.",
+    "prompt": "Find a road, handrail or edge that leads toward the main subject. Shift position until competing lines stop pulling attention out of frame.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "comp-depth",
+    "category": "Composition",
+    "title": "Three depth planes",
+    "detail": "Make distance legible in a flat image.",
+    "prompt": "Place one near shape, one clear middle action and one distant landmark. Separate the planes by overlap, value and scale.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "comp-window",
+    "category": "Composition",
+    "title": "Frame within frame",
+    "detail": "Focus a busy location on a small event.",
+    "prompt": "Use a doorway or arch as a secondary edge. Keep the subject separate from the frame and let the outer area establish place.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "comp-diagonal",
+    "category": "Composition",
+    "title": "Diagonal energy",
+    "detail": "Suggest travel through directional geometry.",
+    "prompt": "Connect the point of entry to a destination on the opposite side through a dominant diagonal. Reinforce it with the subject’s motion.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "comp-group",
+    "category": "Composition",
+    "title": "Triangular grouping",
+    "detail": "Balance three faces or objects.",
+    "prompt": "Stagger heights and distances. Put the point of attention at one vertex, then use gaze or gesture to connect the remaining two.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "comp-balance",
+    "category": "Composition",
+    "title": "Asymmetric balance",
+    "detail": "Offset a dominant mass with a small contrasting accent.",
+    "prompt": "Place the largest shape off center. Counter it with a smaller, brighter element. Review the composition as a tiny grayscale image.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "comp-mobile",
+    "category": "Composition",
+    "title": "Crop-aware framing",
+    "detail": "Protect the same scene across landscape and portrait deliveries.",
+    "prompt": "Overlay the intended 16:9, 9:16 and square crops. Keep essential motion in their shared region or plan a separate shot for portrait.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "comp-text",
+    "category": "Composition",
+    "title": "Visual hierarchy",
+    "detail": "Make the order of information clear.",
+    "prompt": "Choose one dominant image, one supporting headline and one secondary detail. View at small size and remove distractions that compete with the first read.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "comp-rtl",
+    "category": "Composition",
+    "title": "RTL editorial layout",
+    "detail": "Place Persian text alongside imagery without disrupting reading order.",
+    "prompt": "Reserve a right-aligned text area and position the subject toward the left. Check the visual flow with real Persian copy and keep embedded English phrases intact.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "ref-space",
+    "category": "Visual references",
+    "title": "Earthrise",
+    "detail": "NASA · William Anders, Apollo 8. Scale and negative space.",
+    "prompt": "Compare the small Earth with the wide lunar horizon. Plan an original landscape where a small colored object carries the emotional emphasis against a restrained background.",
+    "colors": [
+      "#090D15",
+      "#48586D",
+      "#6299BA",
+      "#E9ECED"
+    ],
+    "url": "https://science.nasa.gov/resource/image-earthrise/"
+  },
+  {
+    "id": "ref-miniature",
+    "category": "Visual references",
+    "title": "Four Knights in the Mountains",
+    "detail": "The Met · Iranian Shahnama folio. Figures in a stacked landscape.",
+    "prompt": "Look at how the riders remain individually legible among peaks. Design an original mountain crossing with three layers and a distinct silhouette for each traveler.",
+    "colors": [
+      "#314665",
+      "#658672",
+      "#B77145",
+      "#D5AF6F",
+      "#F2E4C3"
+    ],
+    "url": "https://www.metmuseum.org/art/collection/search/449107"
+  },
+  {
+    "id": "ref-ink",
+    "category": "Visual references",
+    "title": "A Nasta’liq Quatrain",
+    "detail": "The Met · Iranian album page. Borders and flowing script.",
+    "prompt": "Compare the density of the floral border with the writing panel. Sketch a new Persian title card using original lettering and a restrained ornamental edge.",
+    "colors": [
+      "#24383D",
+      "#506E72",
+      "#A66861",
+      "#C3A05A",
+      "#F5E6C5"
+    ],
+    "url": "https://www.metmuseum.org/art/collection/search/919184"
+  },
+  {
+    "id": "ref-balance",
+    "category": "Visual references",
+    "title": "Woman Holding a Balance",
+    "detail": "National Gallery of Art · Johannes Vermeer. Selective window light.",
+    "prompt": "Trace the light from the window to the hands. Design an original scene where the smallest gesture catches the strongest local contrast.",
+    "colors": [
+      "#171E22",
+      "#46433F",
+      "#897655",
+      "#C7A26A",
+      "#F1E5C8"
+    ],
+    "url": "https://www.nga.gov/artworks/1236-woman-holding-balance"
+  },
+  {
+    "id": "ref-wave",
+    "category": "Visual references",
+    "title": "Under the Wave off Kanagawa",
+    "detail": "The Met · Katsushika Hokusai. Curves and distant scale.",
+    "prompt": "Study how the wave encloses a distant landmark. Compose an original, unrelated scene where a foreground curve directs attention to a small background subject.",
+    "colors": [
+      "#152E59",
+      "#3A6588",
+      "#7DA5B4",
+      "#D4CDC0",
+      "#F6EED9"
+    ],
+    "url": "https://www.metmuseum.org/art/collection/search/36491"
+  },
+  {
+    "id": "ref-inkmountain",
+    "category": "Visual references",
+    "title": "Mountain Landscape",
+    "detail": "The Met · Soga Shōhaku. Depth through layered ink values.",
+    "prompt": "Compare the sharpest near edges to the pale far shapes. Make three small value studies for a new landscape before choosing a color scheme.",
+    "colors": [
+      "#20252B",
+      "#5B6462",
+      "#A2AA96",
+      "#DED8C2"
+    ],
+    "url": "https://www.metmuseum.org/art/collection/search/49079"
+  },
+  {
+    "id": "ref-motion",
+    "category": "Visual references",
+    "title": "The Horse in Motion",
+    "detail": "Library of Congress · 1878 motion studies. Contact and suspension.",
+    "prompt": "Observe the sequence of hoof contacts at one gait. Draw a fresh set of key poses and check the center of mass through each weight transfer.",
+    "colors": [
+      "#272621",
+      "#746956",
+      "#B5A17E",
+      "#F5EDDA"
+    ],
+    "url": "https://www.loc.gov/pictures/item/2005684184/"
+  },
+  {
+    "id": "ref-river",
+    "category": "Visual references",
+    "title": "Sanctuary Along the Kuiseb River",
+    "detail": "NASA Earth Observatory · Aerial view. A natural dividing line.",
+    "prompt": "Study the boundary between dune fields and rocky terrain. Sketch a new overhead composition in which a winding line separates two large textures.",
+    "colors": [
+      "#604236",
+      "#AF6F46",
+      "#DEAB72",
+      "#A59880",
+      "#E6DAB8"
+    ],
+    "url": "https://science.nasa.gov/earth/earth-observatory/sanctuary-along-the-kuiseb-river-84805/"
+  },
+  {
+    "id": "ref-posters",
+    "category": "Visual references",
+    "title": "WPA travel posters",
+    "detail": "Library of Congress · Travel and Tourism collection. Simplified shapes.",
+    "prompt": "Compare how different posters group terrain into a few color masses. Use a new destination and reduce its principal landmark to three readable shapes.",
+    "colors": [
+      "#173E3B",
+      "#5A8572",
+      "#D48945",
+      "#F4E5BF"
+    ],
+    "url": "https://www.loc.gov/collections/works-progress-administration-posters/articles-and-essays/collection-highlights/travel-and-tourism/"
+  },
+  {
+    "id": "ref-city",
+    "category": "Visual references",
+    "title": "Rainy Paris street",
+    "detail": "Art Institute of Chicago · Gustave Caillebotte. Perspective and cropping.",
+    "prompt": "Trace the changing scale of pedestrians along the street. Plan a new urban shot with a prominent near figure and a distant intersection.",
+    "colors": [
+      "#27323C",
+      "#536370",
+      "#878983",
+      "#C8C4AD",
+      "#E9E6D9"
+    ],
+    "url": "https://archive.artic.edu/500ways/artwork/20684"
+  },
+  {
+    "id": "ref-trio",
+    "category": "Visual references",
+    "title": "Abstract Trio",
+    "detail": "The Met · Paul Klee. Visual rhythm between three forms.",
+    "prompt": "Study variation in density and spacing. Create a new abstract visual sequence from three unrelated shapes that alternate in prominence. Review the source’s rights notice before reuse.",
+    "colors": [
+      "#222E34",
+      "#755F48",
+      "#D8A35F",
+      "#E7D6AC"
+    ],
+    "url": "https://www.metmuseum.org/art/collection/search/483154"
+  },
+  {
+    "id": "ref-window",
+    "category": "Visual references",
+    "title": "A Lady Writing",
+    "detail": "National Gallery of Art · Johannes Vermeer collection. Portrait lighting.",
+    "prompt": "Find A Lady Writing in the collection. Compare bright fabric, hands and face. Plan a different interior in which the highlights lead the viewer toward a task.",
+    "colors": [
+      "#302D24",
+      "#6B5647",
+      "#BE8F4F",
+      "#EBD9A7",
+      "#F6EDDB"
+    ],
+    "url": "https://www.nga.gov/artists/1951-johannes-vermeer"
+  },
+  {
+    "id": "interrupt-hold",
+    "category": "Pattern interrupts",
+    "title": "A still moment",
+    "detail": "Pause a rapid sequence at the point that matters.",
+    "prompt": "After a run of action shots, hold the decisive image long enough to inspect it. Resume only when the next movement adds information.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "interrupt-noaudio",
+    "category": "Pattern interrupts",
+    "title": "Drop the bed",
+    "detail": "Create space for an important line through sound alone.",
+    "prompt": "Fade the background down just before the crucial phrase. Keep speech and a little room tone intact. Bring the bed back after the reaction.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "interrupt-scale",
+    "category": "Pattern interrupts",
+    "title": "Jump in scale",
+    "detail": "Change the size of the idea by changing distance.",
+    "prompt": "Cut from a close-up texture to the complete object in context. Preserve one recognizable edge so the audience can connect both views.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "interrupt-predict",
+    "category": "Pattern interrupts",
+    "title": "Predict the result",
+    "detail": "Give the viewer a role before a demonstration.",
+    "prompt": "Pause on two plausible outcomes. Ask کدومش جواب می‌ده؟ Give time to choose, then demonstrate the answer in a continuous shot.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "interrupt-draw",
+    "category": "Pattern interrupts",
+    "title": "Draw over the action",
+    "detail": "Explain something easy to miss in moving footage.",
+    "prompt": "Pause on the important frame. Trace one path or circle a single object, then replay the moment with the annotation removed.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "interrupt-pov",
+    "category": "Pattern interrupts",
+    "title": "Switch viewpoint",
+    "detail": "Refresh a repeated action with an informative new angle.",
+    "prompt": "Move from a presenter to the receiving person’s perspective. Show what actually changes for them, then return to the explanation.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "interrupt-evidence",
+    "category": "Pattern interrupts",
+    "title": "Replace a claim with proof",
+    "detail": "Break a talking-head section with supporting material.",
+    "prompt": "At the exact claim, cut to a legible authorized source, measurement or real example. Keep its date and context visible before returning to the speaker.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "interrupt-language",
+    "category": "Pattern interrupts",
+    "title": "Switch the language",
+    "detail": "A bilingual listening challenge for a familiar format.",
+    "prompt": "Let the learner hear an English question before the Persian explanation. Pause for a response, then replay with both caption layers. Keep an accessible transcript.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "interrupt-visual",
+    "category": "Pattern interrupts",
+    "title": "Switch medium",
+    "detail": "Change the representation when a mechanism becomes difficult to see.",
+    "prompt": "Move from real footage to a simple cross-section showing the hidden action. Match orientation and label the illustration. Return to footage for the outcome.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "interrupt-reaction",
+    "category": "Pattern interrupts",
+    "title": "Reaction before result",
+    "detail": "Briefly shift attention from the outcome to its effect.",
+    "prompt": "Use the genuine synchronized reaction to an event. Return promptly to the event itself so the audience understands what prompted the response.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "interrupt-summary",
+    "category": "Pattern interrupts",
+    "title": "Two-second recap",
+    "detail": "Restore orientation during a complex explanation.",
+    "prompt": "Return to a simple overview with the completed step marked. Adjust the hold to its actual reading time. Highlight the next question as narration resumes.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "interrupt-access",
+    "category": "Pattern interrupts",
+    "title": "Low-stimulation reset",
+    "detail": "Redirect attention without flicker or abrupt level changes.",
+    "prompt": "Use a stable comparison frame, a quiet change in scale or a brief pause. Review the sequence for flashing and prepare a calmer version if needed.",
+    "colors": [],
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html"
+  },
+  {
+    "id": "retain-intro",
+    "category": "Pattern interrupts",
+    "title": "Opening promise audit",
+    "detail": "Retention editing · compare the opening to the title and thumbnail.",
+    "prompt": "Watch the first 30 seconds of a longer episode. Mark when it first delivers the promised subject. Test a version that reaches the example earlier.",
+    "colors": [],
+    "url": "https://support.google.com/youtube/answer/9314415?co=GENIE.Platform%3DDesktop&hl=en"
+  },
+  {
+    "id": "retain-dip",
+    "category": "Pattern interrupts",
+    "title": "Review a retention dip",
+    "detail": "Retention editing · locate a drop without guessing the cause.",
+    "prompt": "Mark the exact sequence before the drop. Check for a repeated explanation, a confusing cut or a finished task. Make one alternate edit and compare similar audiences.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "retain-peak",
+    "category": "Pattern interrupts",
+    "title": "Review a replay spike",
+    "detail": "Retention editing · distinguish interest from confusion.",
+    "prompt": "Inspect the speech and visual density around the spike. Try clearer labels on a complex moment or move a popular example earlier. Compare with viewer feedback.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "retain-variation",
+    "category": "Pattern interrupts",
+    "title": "One-variable opening test",
+    "detail": "Retention editing · learn from two comparable hooks.",
+    "prompt": "Keep the subject, length, audience and body edit stable. Compare two opening lines. Record sample size, viewing window and retention measure before choosing.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "retain-reward",
+    "category": "Pattern interrupts",
+    "title": "Early useful answer",
+    "detail": "Retention editing · reward attention before introducing the next question.",
+    "prompt": "Give a useful answer early. Use the remaining time for an example, limitation or second attempt. End once the audience can act on the result.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "retain-loop",
+    "category": "Pattern interrupts",
+    "title": "Loop with a payoff",
+    "detail": "Retention editing · close a short without hiding the answer.",
+    "prompt": "Resolve the question, then return to the first gesture from a fresh angle. Match the motion at the seam and watch two cycles for abrupt repetition.",
+    "colors": [],
+    "url": ""
+  },
+  {
+    "id": "art-realism",
+    "category": "Art styles",
+    "title": "Photorealism",
+    "detail": "An original scene grounded in the physical behavior of light and materials.",
+    "prompt": "Set an explicit lens height, scale reference and light source. Check surface roughness, contact shadows, reflections and the anatomy of any original figures.",
+    "colors": [
+      "#252A2B",
+      "#716155",
+      "#AE8D72",
+      "#E0C3A4"
+    ],
+    "url": ""
+  },
+  {
+    "id": "art-abstract",
+    "category": "Art styles",
+    "title": "Geometric abstraction",
+    "detail": "Use size, position and contrast to express a relationship.",
+    "prompt": "Choose three simple forms, assign each a distinct role and change one visible property when their relationship changes. Keep a stable underlying grid.",
+    "colors": [
+      "#142443",
+      "#2C76A6",
+      "#D85543",
+      "#F3BC57"
+    ],
+    "url": ""
+  },
+  {
+    "id": "art-experimental",
+    "category": "Art styles",
+    "title": "Experimental light study",
+    "detail": "A nonfigurative sequence driven by refraction and shadow.",
+    "prompt": "Project a slow field of light through translucent materials. Compare soft and sharp boundaries. Keep brightness changes gradual and avoid repeated flashes.",
+    "colors": [
+      "#151336",
+      "#4B4388",
+      "#AE709D",
+      "#F8CA97"
+    ],
+    "url": ""
+  },
+  {
+    "id": "art-engine",
+    "category": "Art styles",
+    "title": "Generative line art",
+    "detail": "A graphic system that varies with a measured input.",
+    "prompt": "Set a fixed family of curves, map one verified input to spacing and preserve a readable key. Render several edge cases before choosing the final range.",
+    "colors": [
+      "#142231",
+      "#357479",
+      "#89D6BE",
+      "#EBF1DB"
+    ],
+    "url": ""
+  }
+]

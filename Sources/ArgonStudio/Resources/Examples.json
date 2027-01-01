@@ -1,0 +1,3773 @@
+{
+  "solar-dusk": {
+    "title": "The Last Ridge",
+    "beats": [
+      "Hold on a black ridge before dawn.",
+      "Creep toward a beacon in the copper haze.",
+      "Let it pulse twice before fading out."
+    ],
+    "fa": "چراغ روی یال کوه دو بار توی مه مسی چشمک می‌زنه و تصویر تاریک می‌شه."
+  },
+  "amber-glass": {
+    "title": "Passenger Seat",
+    "beats": [
+      "Open on a lighthouse reflected in a visor.",
+      "Cut to the passenger looking left.",
+      "Carry her breath onto the wide view of the bay."
+    ],
+    "fa": "فانوس دریایی رو اول توی شیشهٔ کلاه ببینیم و بعد از چشم مسافر."
+  },
+  "glacial-blue": {
+    "title": "Blue Passage",
+    "beats": [
+      "Lock the horizon between two ice walls.",
+      "Glide past a dark rock at the edge.",
+      "Hold until a red coat emerges far below."
+    ],
+    "fa": "یه کوهنورد با کاپشن قرمز ته شکاف یخی پیدا می‌شه."
+  },
+  "lunar-silver": {
+    "title": "Two Circles",
+    "beats": [
+      "Frame a gray crater from above.",
+      "Match its edge to a circular shadow.",
+      "Dissolve to a potter shaping a white bowl."
+    ],
+    "fa": "لبهٔ دهانهٔ ماه آروم جاش رو به سایهٔ کاسهٔ سفالی می‌ده."
+  },
+  "archive-70": {
+    "title": "Station Reopened",
+    "beats": [
+      "Date a cleared photo of the old ticket hall.",
+      "Hold the amber print on the brass grille.",
+      "Cut to a new ticket sliding under that grille."
+    ],
+    "fa": "از عکس قدیمی باجه بپر به بلیت امروزی که از همون دریچه رد می‌شه."
+  },
+  "borealis": {
+    "title": "Winter Watch",
+    "beats": [
+      "Fix a tent at the bottom of frame.",
+      "Speed up the lights above the ridge.",
+      "Return to live speed as the zipper opens."
+    ],
+    "fa": "آسمون تند می‌گذره ولی با باز شدن زیپ چادر زمان عادی می‌شه."
+  },
+  "stellar-bloom": {
+    "title": "The First Spark",
+    "beats": [
+      "Isolate one speck in a dark theater.",
+      "Let it expand into rose-colored dust.",
+      "Resolve the dust into a field of stage lights."
+    ],
+    "fa": "نقطهٔ نور باز می‌شه و وسط غبار صورتی چراغ‌های صحنه پیدا می‌شن."
+  },
+  "speaking-cut": {
+    "title": "One More Try",
+    "beats": [
+      "Ask the viewer to pronounce a new word.",
+      "Trim the host’s false start and punch in.",
+      "Leave a full speaking pause after the example."
+    ],
+    "fa": "نمای مدرس موقع تلفظ کلمه نزدیک می‌شه و بعد نوبت تکرار بیننده‌ست."
+  },
+  "parallel": {
+    "title": "Bread at Seven",
+    "beats": [
+      "Introduce a baker by the kneading sound.",
+      "Alternate the oven door and a turning bike wheel.",
+      "Meet the courier at the counter as bread emerges."
+    ],
+    "fa": "در تنور و چرخ دوچرخه رو یکی‌درمیون نشون بده تا پیک به نونوایی برسه."
+  },
+  "evidence": {
+    "title": "Where the Time Went",
+    "beats": [
+      "Show the finished stopwatch comparison.",
+      "Reveal the dated log behind each time.",
+      "Call out the run with a different starting point."
+    ],
+    "fa": "اول دو زمان رو بذار کنار هم، بعد نشون بده چرا یکی از مسیرها کوتاه‌تر بوده."
+  },
+  "product": {
+    "title": "One-Hand Test",
+    "beats": [
+      "Show a cook fumbling with a jar.",
+      "Keep one hand on the bowl during the opener test.",
+      "Repeat from the same angle without the tool."
+    ],
+    "fa": "آشپز یه دستش به کاسه‌ست و با دست دیگه در شیشه رو با ابزار و بدون ابزار باز می‌کنه."
+  },
+  "quiet-luxury": {
+    "title": "Porcelain Edge",
+    "beats": [
+      "Skim a narrow light over a glazed rim.",
+      "Cut to a dark side profile of the cup.",
+      "Reveal the full set with a small maker’s mark."
+    ],
+    "fa": "نور روی لبهٔ فنجون می‌لغزه و آخرش کل سرویس و مهر سازنده دیده می‌شه."
+  },
+  "diary": {
+    "title": "Missed Stop",
+    "beats": [
+      "Keep the shaky step off the bus.",
+      "Follow the traveler unfolding a paper map.",
+      "Hold the laugh when the right bus passes."
+    ],
+    "fa": "مسافر نقشه رو باز می‌کنه و درست همون لحظه اتوبوس درست از جلوش رد می‌شه."
+  },
+  "tutorial": {
+    "title": "Export a Still",
+    "beats": [
+      "Show the frame the viewer wants to save.",
+      "Enlarge the export command before the click.",
+      "Open the saved image beside the timeline."
+    ],
+    "fa": "دکمهٔ ذخیرهٔ فریم رو درشت کن و عکس خروجی رو کنار خط زمان باز کن."
+  },
+  "essay": {
+    "title": "Night Shift",
+    "beats": [
+      "Cut a narrator’s account of an empty city.",
+      "Pair it with lit windows and passing sweepers.",
+      "Leave the first sunrise shot without speech."
+    ],
+    "fa": "قصهٔ کار شبانه روی خیابون خلوت پیش می‌ره و دم طلوع راوی ساکت می‌شه."
+  },
+  "sport": {
+    "title": "Clean Landing",
+    "beats": [
+      "Establish a skater moving right.",
+      "Cut to the wheels at the top of the jump.",
+      "Play the landing and knee bend at normal speed."
+    ],
+    "fa": "وسط پرش برو روی چرخ‌ها و موقع فرود خم شدن زانو رو کامل نشون بده."
+  },
+  "sketch": {
+    "title": "Dinner for Two",
+    "beats": [
+      "Show a cook setting two formal places.",
+      "Cut to the cook waiting without expression.",
+      "Reveal a cat in the other chair and hold."
+    ],
+    "fa": "دو تا بشقاب رسمی روی میزه و روی صندلی دوم یه گربه نشسته."
+  },
+  "two-up": {
+    "title": "Map Dispute",
+    "beats": [
+      "Keep the guest on screen during the question.",
+      "Place their hand-drawn map beside them.",
+      "Fill the frame with the missing turn."
+    ],
+    "fa": "مهمون مسیر رو توضیح می‌ده و روی نقشه معلوم می‌شه کدوم پیچ جا افتاده."
+  },
+  "loop": {
+    "title": "Orange Roll",
+    "beats": [
+      "Begin on an orange entering from the left.",
+      "Follow it around a curved chopping board.",
+      "Send it out right at the opening speed."
+    ],
+    "fa": "پرتقال از راست خارج می‌شه و توی تکرار با همون سرعت از چپ برمی‌گرده."
+  },
+  "process": {
+    "title": "From Block to Stool",
+    "beats": [
+      "Lock a wide view of the workbench.",
+      "Cut on each mallet strike to a later stage.",
+      "Seat the maker on the finished stool in real time."
+    ],
+    "fa": "با هر ضربهٔ چکش چهارپایه کامل‌تر می‌شه تا سازنده روش بشینه."
+  },
+  "interview": {
+    "title": "A Different Route",
+    "beats": [
+      "Open on a guide changing her mind.",
+      "Restore the question about the closed footbridge.",
+      "Cover a short trim with her finger tracing the detour."
+    ],
+    "fa": "راهنما دلیل تغییر مسیر رو می‌گه و انگشتش راه جایگزین رو روی نقشه دنبال می‌کنه."
+  },
+  "vertical-triptych": {
+    "title": "One Perfect Pour",
+    "beats": [
+      "Stack the café, milk jug and customer in three strips.",
+      "Align the pour with the customer leaning in.",
+      "Expand the cup view when the leaf appears."
+    ],
+    "fa": "کافه و پارچ و مشتری رو هم‌زمان ببینیم و وقتی طرح برگ کامل شد فنجون تمام‌صفحه بشه."
+  },
+  "live-stage": {
+    "title": "Curtain Call",
+    "beats": [
+      "Sync a wide stage view and two side angles.",
+      "Switch on a dancer’s raised arm.",
+      "Go wide as the group reforms a circle."
+    ],
+    "fa": "با بالا رفتن دست رقصنده زاویه عوض می‌شه و تشکیل حلقه رو از دور می‌بینیم."
+  },
+  "trailer": {
+    "title": "The Locked Garden",
+    "beats": [
+      "Establish a lush garden seen through iron bars.",
+      "Show a gate that refuses the key.",
+      "End on the caretaker holding a second key."
+    ],
+    "fa": "کلید اول نمی‌چرخه و تیزر با نمای کلید دوم توی دست باغبون تموم می‌شه."
+  },
+  "transition-cut": {
+    "title": "Catch the Rope",
+    "beats": [
+      "Start on a hand reaching out from the left.",
+      "Cut exactly as the fingers close.",
+      "Continue the pull from a wider angle."
+    ],
+    "fa": "موقع بسته شدن انگشت‌ها دور طناب از نمای نزدیک برو به نمای باز."
+  },
+  "transition-fade": {
+    "title": "Empty Tables",
+    "beats": [
+      "Let the last diner leave the frame.",
+      "Fade to black under the clink of dishes.",
+      "Bring up the same café at dawn."
+    ],
+    "fa": "صدای ظرف‌ها روی سیاهی می‌مونه و کافه توی نور صبح برمی‌گرده."
+  },
+  "transition-white": {
+    "title": "Snow Memory",
+    "beats": [
+      "Fill the frame with a pale winter window.",
+      "Ease once through white into a snowy path.",
+      "Prepare a gentle dissolve for a quieter version."
+    ],
+    "fa": "روشنی پنجره فقط یک بار قاب رو سفید می‌کنه و کنار جادهٔ برفی محو می‌شه."
+  },
+  "transition-wipe": {
+    "title": "Library Cart",
+    "beats": [
+      "Push a tall book cart across the lens.",
+      "Track its edge to reveal a different aisle.",
+      "Let the cart leave before the next line."
+    ],
+    "fa": "رد شدن چرخ کتاب جلوی دوربین راهروی بعدی رو آشکار می‌کنه."
+  },
+  "transition-slide": {
+    "title": "Recipe Steps",
+    "beats": [
+      "Hold a card showing the measured ingredients.",
+      "Slide left to reveal the bowl and whisk.",
+      "Move left again to the oven timer."
+    ],
+    "fa": "با هر حرکت به چپ از مواد اولیه می‌رسیم به هم‌زدن و بعد تایمر فر."
+  },
+  "transition-dissolve": {
+    "title": "Old Orchard",
+    "beats": [
+      "Center a sapling against a distant hill.",
+      "Match the trunk in a later photograph.",
+      "Blend into the mature tree with the same horizon."
+    ],
+    "fa": "نهال در همون قاب آروم به یه درخت پربار تبدیل می‌شه."
+  },
+  "ink": {
+    "title": "River Smoke",
+    "beats": [
+      "Wash a distant ridge in pale gray.",
+      "Leave the river as unpainted paper.",
+      "Draw one dark ferry crossing the current."
+    ],
+    "fa": "وسط مه خاکستری، قایق سیاه از سفیدی کاغذ رد می‌شه."
+  },
+  "miniature": {
+    "title": "Pomegranate Court",
+    "beats": [
+      "Stack three terraces above a lapis pool.",
+      "Add fine cypress branches between floors.",
+      "Place a red pomegranate in the guest’s hand."
+    ],
+    "fa": "انار سرخ توی دست مهمون از بین سروهای ریز حیاط پیداست."
+  },
+  "paper": {
+    "title": "Paper Harbor",
+    "beats": [
+      "Cut five layers from sea to skyline.",
+      "Cast narrow shadows with a side light.",
+      "Slide a paper tugboat into the nearest layer."
+    ],
+    "fa": "یدک‌کش کاغذی از جلوی پنج لایه موج و ساختمون می‌گذره."
+  },
+  "clay": {
+    "title": "Bakery in Miniature",
+    "beats": [
+      "Roll tiny buns from matte clay.",
+      "Press a thumbprint into the baker’s apron.",
+      "Light the counter through a single square window."
+    ],
+    "fa": "اثر انگشت روی پیش‌بند نونوای خمیری توی نور پنجره پیداست."
+  },
+  "cel": {
+    "title": "Rooftop Runner",
+    "beats": [
+      "Draw a courier against a pale sky.",
+      "Divide the coat into two shadow shapes.",
+      "Trace the sleeve with a thin strip of sunset."
+    ],
+    "fa": "لبهٔ نارنجی آستین، پیک رو از پشت‌بوم تاریک جدا می‌کنه."
+  },
+  "gouache": {
+    "title": "Market Postcard",
+    "beats": [
+      "Block in a row of painted awnings.",
+      "Soften the crowd into broad strokes.",
+      "Sharpen three bright lemons in front."
+    ],
+    "fa": "تو نقاشی بازار فقط سه تا لیموی جلوی بساط لبه‌های تیز دارن."
+  },
+  "technical": {
+    "title": "Hinge Anatomy",
+    "beats": [
+      "Draw a cabinet hinge from above.",
+      "Trace the door’s arc with a fine dashed line.",
+      "Label its measured open angle on a separate layer."
+    ],
+    "fa": "با خط‌چین نشون بده در کابینت تا کجا باز می‌شه."
+  },
+  "risograph": {
+    "title": "Print Shop Special",
+    "beats": [
+      "Print a blue bicycle silhouette.",
+      "Overlap a red sun to make a third tone.",
+      "Offset the dots but keep the headline aligned."
+    ],
+    "fa": "خورشید قرمز روی چرخ آبی یه رنگ سوم می‌سازه."
+  },
+  "isometric": {
+    "title": "Parcel Sorting Room",
+    "beats": [
+      "Build a roofless sorting office on a fixed grid.",
+      "Mark one parcel in yellow.",
+      "Follow it from scale to outbound van."
+    ],
+    "fa": "بستهٔ زرد رو از ترازو تا ماشین حمل توی نمای برش‌خورده دنبال کن."
+  },
+  "macro": {
+    "title": "A Grain of Salt",
+    "beats": [
+      "Skim light over a crystal edge.",
+      "Focus on one tiny fracture.",
+      "Pull back to reveal the kitchen spoon."
+    ],
+    "fa": "شکاف بلور از نزدیک مثل دره‌ست تا قاشق آشپزخونه پیدا می‌شه."
+  },
+  "film-noir": {
+    "title": "The Late Envelope",
+    "beats": [
+      "Look into a dark hall through an open door.",
+      "Leave a narrow strip of light below the threshold.",
+      "Slide a white envelope into that strip."
+    ],
+    "fa": "پاکت سفید از زیر در وارد باریکهٔ نور می‌شه."
+  },
+  "brutalist": {
+    "title": "Platform Nine",
+    "beats": [
+      "Grid a station photo and a narrow timetable.",
+      "Break the grid with an oversized orange 9.",
+      "Keep the departure time aligned and crisp."
+    ],
+    "fa": "عدد نارنجی ۹ از جدول بیرون زده ولی ساعت حرکت کاملاً خواناست."
+  },
+  "stained": {
+    "title": "Glass Orchard",
+    "beats": [
+      "Divide a pear tree into irregular glass panes.",
+      "Move a glow behind the amber fruit.",
+      "Let the nearest green panes catch the light."
+    ],
+    "fa": "نور پشت گلابی کهربایی شیشه‌های سبز کناری رو روشن می‌کنه."
+  },
+  "pixel": {
+    "title": "Tiny Observatory",
+    "beats": [
+      "Block a hilltop dome on a coarse grid.",
+      "Dither the twilight sky with two colors.",
+      "Open the dome in whole-pixel steps."
+    ],
+    "fa": "سقف رصدخونهٔ پیکسلی پله‌پله زیر آسمون دورنگ باز می‌شه."
+  },
+  "collage": {
+    "title": "City in a Teacup",
+    "beats": [
+      "Cut a skyline from your own street photos.",
+      "Fit the buildings inside a paper cup.",
+      "Add a small source strip along the paper edge."
+    ],
+    "fa": "ساختمون‌های عکس خیابون رو ببر و توی یه فنجون کاغذی بچین."
+  },
+  "neon": {
+    "title": "Last Tram",
+    "beats": [
+      "Set a warm tram sign against a blue street.",
+      "Stretch its reflection over wet cobbles.",
+      "Leave the waiting passenger’s face neutral."
+    ],
+    "fa": "تابلوی گرم تراموا روی سنگفرش خیس کش میاد و صورت مسافر طبیعی می‌مونه."
+  },
+  "botanical": {
+    "title": "Fig Leaf Study",
+    "beats": [
+      "Place the whole leaf against ivory.",
+      "Enlarge a vein and a serrated edge separately.",
+      "Align both labels outside the specimen."
+    ],
+    "fa": "کنار برگ انجیر، رگبرگ و لبهٔ دندونه‌دار رو درشت‌تر بکش."
+  },
+  "chalk": {
+    "title": "A Fraction of Pie",
+    "beats": [
+      "Draw a circle divided into four.",
+      "Shade one quarter and write its fraction.",
+      "Keep it visible beside the two-quarter example."
+    ],
+    "fa": "یک‌چهارم و دوچهارم رو روی دو دایره کنار هم با گچ رنگ کن."
+  },
+  "native-still": {
+    "title": "Reading the Stamp",
+    "beats": [
+      "Center a postcard under a fixed lens.",
+      "Leave its date and postmark fully visible.",
+      "Hold through one comfortable reading."
+    ],
+    "fa": "روی مهر کارت‌پستال مکث کن تا تاریخش کامل خونده بشه."
+  },
+  "native-push": {
+    "title": "The Missing Button",
+    "beats": [
+      "Start wide on a tailor’s jacket.",
+      "Move toward the loose thread at center.",
+      "Stop before the surrounding buttons leave frame."
+    ],
+    "fa": "کم‌کم به نخی نزدیک شو که جای دکمهٔ افتاده مونده."
+  },
+  "native-pull": {
+    "title": "Clay Fingerprint",
+    "beats": [
+      "Start tight on a spiral thumbprint.",
+      "Widen to reveal the tip of a small ear.",
+      "Show the complete clay rabbit."
+    ],
+    "fa": "از اثر انگشت روی گوش شروع کن تا کل خرگوش خمیری معلوم بشه."
+  },
+  "native-left": {
+    "title": "Window Visitor",
+    "beats": [
+      "Frame a child looking left.",
+      "Pan left across a sunny windowsill.",
+      "Settle on a sparrow beside the basil pot."
+    ],
+    "fa": "نگاه بچه رو به چپ دنبال کن تا گنجشک کنار گلدون ریحون پیدا بشه."
+  },
+  "native-right": {
+    "title": "A Line of Dominoes",
+    "beats": [
+      "Begin at the first blue tile.",
+      "Pan right along a winding chain.",
+      "Stop on the final tile beside a bell."
+    ],
+    "fa": "مسیر دومینوها رو به راست برو تا به زنگ کوچیک آخر صف برسی."
+  },
+  "native-up": {
+    "title": "Water Tower",
+    "beats": [
+      "Start beside the service ladder.",
+      "Rise past a band of peeling paint.",
+      "Leave sky above the tank’s rim."
+    ],
+    "fa": "از پای نردبون بالا بیا و بالای مخزن یه تکه آسمون جا بذار."
+  },
+  "native-down": {
+    "title": "Where the Trail Ends",
+    "beats": [
+      "Open above the treetops.",
+      "Tilt down along a winding trail.",
+      "Find the walker above the caption area."
+    ],
+    "fa": "از بالای درخت‌ها پایین بیا تا کوهنورد بالاتر از زیرنویس دیده بشه."
+  },
+  "push": {
+    "title": "Quiet Recognition",
+    "beats": [
+      "Anchor the crop on a visitor’s eyes.",
+      "Ease to 106% over five seconds.",
+      "Hold as she recognizes the old house."
+    ],
+    "fa": "وقتی مسافر خونهٔ قدیمی رو می‌شناسه، قاب طی پنج ثانیه کمی به چشم‌هاش نزدیک می‌شه."
+  },
+  "slide": {
+    "title": "Hills Through Glass",
+    "beats": [
+      "Separate window bars, hills and sky.",
+      "Move the three layers 50, 20 and 5 pixels.",
+      "Fill the sliver revealed behind the bars."
+    ],
+    "fa": "میله‌های پنجره تندتر از تپه و آسمون رد می‌شن تا عمق حس بشه."
+  },
+  "orbit": {
+    "title": "Brass Compass",
+    "beats": [
+      "Center a brass compass in a 3D scene.",
+      "Arc the camera a quarter turn around it.",
+      "Check the moving reflection against the needle."
+    ],
+    "fa": "دور قطب‌نما یک‌ربع دور بزن تا برق شیشه از روی عقربه رد بشه."
+  },
+  "title-track": {
+    "title": "The Train Is Here",
+    "beats": [
+      "Lay out «قطار رسید» on one baseline.",
+      "Reveal قطار as the speaker starts.",
+      "Bring in رسید intact at its spoken onset."
+    ],
+    "fa": "«قطار» و «رسید» رو با صدای گوینده و بدون تکه‌تکه شدن حروف ظاهر کن."
+  },
+  "wipe": {
+    "title": "Between Platforms",
+    "beats": [
+      "Start on a commuter at an empty bench.",
+      "Mask along the coat of a passing passenger.",
+      "Reveal a busy platform behind the coat."
+    ],
+    "fa": "پالتوی رهگذر از جلوی لنز می‌گذره و سکوی خلوت شلوغ می‌شه."
+  },
+  "diagram": {
+    "title": "Fresh Water Route",
+    "beats": [
+      "Draw a tank above a rooftop garden.",
+      "Trace the pipe to the planter in 1.2 seconds.",
+      "Reveal a drop at the outlet and hold."
+    ],
+    "fa": "خط لوله از مخزن تا باغچه کشیده می‌شه و قطره آخر مسیر ظاهر می‌شه."
+  },
+  "rack-focus": {
+    "title": "Key at the Door",
+    "beats": [
+      "Focus on a key left in the lock.",
+      "Shift focus to the tenant behind it.",
+      "Keep the camera still during the puzzled look."
+    ],
+    "fa": "وضوح از کلید توی قفل می‌ره روی صورت متعجب صاحب‌خونه."
+  },
+  "ramp": {
+    "title": "Final Serve",
+    "beats": [
+      "Watch a player set up at normal speed.",
+      "Ease through the long approach faster.",
+      "Restore real speed before racket contact."
+    ],
+    "fa": "قدم‌ها تند می‌شن ولی ضربهٔ راکت رو با سرعت واقعی ببینیم."
+  },
+  "stop-motion": {
+    "title": "Walking Scissors",
+    "beats": [
+      "Lock exposure on a cutting mat.",
+      "Move scissors through 12 poses each second.",
+      "Shorten the steps as they reach the cloth."
+    ],
+    "fa": "قیچی با قدم‌های ریز به پارچه نزدیک می‌شه و آخرش آروم می‌ایسته."
+  },
+  "rebound": {
+    "title": "Order Confirmed",
+    "beats": [
+      "Place a confirmation mark over the receipt.",
+      "Scale from 92% through 103% in one pulse.",
+      "Settle at 100% without shifting the price."
+    ],
+    "fa": "تیک رسید یه بار کمی بزرگ می‌شه و مبلغ تکون نمی‌خوره."
+  },
+  "split-screen": {
+    "title": "Wall Restoration",
+    "beats": [
+      "Align the original and restored mural photos.",
+      "Sweep a divider halfway and pause.",
+      "Finish the sweep with both dates visible."
+    ],
+    "fa": "خط وسط دیوارنگاره مکث می‌کنه تا تفاوت رنگ قبل و بعد معلوم بشه."
+  },
+  "float": {
+    "title": "Cloud Title",
+    "beats": [
+      "Keep a chapter title fixed above the horizon.",
+      "Drift two distant clouds over six seconds.",
+      "Match their speed and position at the seam."
+    ],
+    "fa": "ابرهای پشت عنوان توی شش ثانیه یه حرکت نرم و تکرارشونده دارن."
+  },
+  "map": {
+    "title": "Cycle to the Pier",
+    "beats": [
+      "Mark the station on a checked street map.",
+      "Trace the actual bike path beside the river.",
+      "Hold the pier label at the final bend."
+    ],
+    "fa": "خط مسیر دوچرخه از ایستگاه میاد و کنار اسکله متوقف می‌شه."
+  },
+  "morph": {
+    "title": "Seed to Leaf",
+    "beats": [
+      "Match the tips of a seed and leaf outline.",
+      "Stretch the midpoint into a small sprout.",
+      "Resolve the contour around a central vein."
+    ],
+    "fa": "شکل دونه کم‌کم جوانه می‌زنه و به برگ تبدیل می‌شه."
+  },
+  "particles": {
+    "title": "Attic Air",
+    "beats": [
+      "Place a thin dust field near the attic skylight.",
+      "Blur the closest drifting grains.",
+      "Exclude the caption band from the effect."
+    ],
+    "fa": "گردوغبار زیر نورگیر حرکت می‌کنه ولی روی زیرنویس نمیاد."
+  },
+  "timelapse": {
+    "title": "The Studio Wall",
+    "beats": [
+      "Fix the camera across from a blank wall.",
+      "Sample each hour of the mural painting.",
+      "Correct light flicker and show elapsed hours."
+    ],
+    "fa": "هر ساعت یه قاب از نقاشی دیوار بردار و زمان واقعی رو کنار تصویر بنویس."
+  },
+  "counter": {
+    "title": "Library Tally",
+    "beats": [
+      "Use the checked count of returned books.",
+      "Advance the digits in a fixed-width column.",
+      "Hold the final total beside the source log."
+    ],
+    "fa": "شمارهٔ کتاب‌های برگشتی بالا می‌ره و جمع آخر کنار دفتر ثبت می‌مونه."
+  },
+  "camera-tracking": {
+    "title": "Trail Marker",
+    "beats": [
+      "Track a painted knot on a passing wooden sign.",
+      "Offset the route label to the right.",
+      "Inspect the tracking as a branch passes in front."
+    ],
+    "fa": "برچسب مسیر کنار تابلو می‌مونه حتی وقتی شاخه از جلوش رد می‌شه."
+  },
+  "exploded": {
+    "title": "Inside a Pen",
+    "beats": [
+      "Separate cap, barrel and refill along the pen axis.",
+      "Hold the three parts apart against gray.",
+      "Slide in the refill before replacing the cap."
+    ],
+    "fa": "قطعات خودکار رو از هم باز کن و اول مغزی رو جا بزن."
+  },
+  "silhouette": {
+    "title": "New Instrument",
+    "beats": [
+      "Outline an instrument with a narrow backlight.",
+      "Hold its curved wooden outline for a beat.",
+      "Raise the fill as the narrator names the lute."
+    ],
+    "fa": "اول فقط سایهٔ ساز دیده می‌شه و موقع گفتن اسمش نور روی چوب می‌افته."
+  },
+  "water": {
+    "title": "Blue Ink Passage",
+    "beats": [
+      "Drop a blue plume over a paper harbor.",
+      "Use its darkest region to reveal open sea.",
+      "Let the ink settle before the next sentence."
+    ],
+    "fa": "جوهر آبی روی بندر کاغذی پخش می‌شه و جاش رو به دریا می‌ده."
+  },
+  "flip": {
+    "title": "Field Journal",
+    "beats": [
+      "Rotate a drawn page around its bound edge.",
+      "Carry a narrow shadow across the next sheet.",
+      "Land on a clean sketch of a shell."
+    ],
+    "fa": "صفحهٔ دفتر با سایهٔ باریکش ورق می‌خوره و طرح صدف دیده می‌شه."
+  },
+  "walk": {
+    "title": "Crossing the Dock",
+    "beats": [
+      "Pose one heel touching a wooden plank.",
+      "Keep that foot planted as the hips pass it.",
+      "Swing the opposite arm into the next step."
+    ],
+    "fa": "کف پا روی تخته سر نمی‌خوره و دست مخالف با قدم جلو میاد."
+  },
+  "lip-sync": {
+    "title": "At the Bakery",
+    "beats": [
+      "Use the recorded line «بابا نون آورد».",
+      "Time both lip closures in بابا to the recording.",
+      "Check at half speed and cut to bread if needed."
+    ],
+    "fa": "توی «بابا نون آورد» بسته شدن لب‌ها رو با هر دو «ب» جور کن."
+  },
+  "reduced-motion": {
+    "title": "Calm Transit Board",
+    "beats": [
+      "Remove the spinning station labels.",
+      "Hold each route steady with a soft fade.",
+      "Give the transfer note the same reading time."
+    ],
+    "fa": "اسم ایستگاه‌ها به‌جای چرخیدن آروم عوض می‌شن و فرصت خوندن می‌مونه."
+  },
+  "copper": {
+    "title": "Potter at Dusk",
+    "beats": [
+      "Balance a white tile beside the wheel.",
+      "Warm the potter’s hands and fired clay.",
+      "Cool the shaded shelves behind her."
+    ],
+    "fa": "گرمای سفال و دست‌های کوزه‌گر کنار سایهٔ سرد قفسه‌ها برجسته می‌شه."
+  },
+  "fog": {
+    "title": "Orchard in Mist",
+    "beats": [
+      "Lift the dark grass just above black.",
+      "Soften the pale sky’s brightest edge.",
+      "Leave the fruit picker darker than the haze."
+    ],
+    "fa": "چمن توی مه جزئیات داره و باغبون کمی تیره‌تر از محیط دیده می‌شه."
+  },
+  "sea": {
+    "title": "Tidal Pool",
+    "beats": [
+      "Shift distant water slightly toward teal.",
+      "Protect the swimmer’s face from the shift.",
+      "Recover the ripples in the reflected sun."
+    ],
+    "fa": "رنگ آب دوردست فیروزه‌ای می‌شه ولی پوست شناگر طبیعی می‌مونه."
+  },
+  "print": {
+    "title": "Summer Prints",
+    "beats": [
+      "Soften the white curtains in a family photo.",
+      "Mute a distracting cherry-red chair.",
+      "Add fine grain after resizing the photograph."
+    ],
+    "fa": "قرمزی صندلی رو کمتر کن تا عکس تابستونی حس چاپ قدیمی بگیره."
+  },
+  "night": {
+    "title": "Rainy Crossing",
+    "beats": [
+      "Expose for the pedestrian’s face.",
+      "Separate the cyan shop lights from pink signs.",
+      "Inspect exported blue shadows for banding."
+    ],
+    "fa": "نور مغازه و تابلو رو جدا تنظیم کن و آبی آسمون رو برای نوار رنگی بررسی کن."
+  },
+  "silver": {
+    "title": "Stone Steps",
+    "beats": [
+      "Darken blue railings in the channel mix.",
+      "Convert the staircase shot to monochrome.",
+      "Check that each railing remains distinct."
+    ],
+    "fa": "نردهٔ آبی رو قبل از سیاه‌وسفید کردن تیره کن تا توی پله‌ها گم نشه."
+  },
+  "sand": {
+    "title": "Desert Arch",
+    "beats": [
+      "Reduce the bright weeds beside the entrance.",
+      "Bring forward the warm stone texture.",
+      "Keep the white entry sign neutral."
+    ],
+    "fa": "سبزی علف‌ها رو کم کن تا بافت گرم طاق بیشتر به چشم بیاد."
+  },
+  "pastel": {
+    "title": "Counting Cards",
+    "beats": [
+      "Balance a sheet of white drawing paper.",
+      "Soften the red border of each card.",
+      "Keep the answer card warm apricot."
+    ],
+    "fa": "کارت جواب زردآلویی می‌مونه و حاشیهٔ بقیه کارت‌ها کم‌رنگ می‌شه."
+  },
+  "lab": {
+    "title": "Watch Catalog",
+    "beats": [
+      "Match exposure using a gray reference.",
+      "Compare the silver case across three angles.",
+      "Check the export beside the reference photo."
+    ],
+    "fa": "قاب نقره‌ای ساعت باید توی هر سه زاویه هم‌رنگ عکس مرجع باشه."
+  },
+  "jewel": {
+    "title": "Tiled Gate",
+    "beats": [
+      "Isolate blue tilework around an entrance.",
+      "Lift the amber highlights on the brass handle.",
+      "Exclude the passing visitor’s face."
+    ],
+    "fa": "کاشی لاجوردی و دستگیرهٔ طلایی رو جدا از صورت رهگذر تنظیم کن."
+  },
+  "forest": {
+    "title": "Under the Canopy",
+    "beats": [
+      "Cool the shaded ferns near the trail.",
+      "Keep sunlit leaves distinctly yellow-green.",
+      "Recover the light on the hiker’s forehead."
+    ],
+    "fa": "برگ‌های سایه‌دار خنک‌ترن و روی پیشونی کوهنورد جزئیات باقی می‌مونه."
+  },
+  "candy": {
+    "title": "Toy Shelf",
+    "beats": [
+      "Set the shelf against a flat neutral wall.",
+      "Separate a cobalt truck from a pink kite.",
+      "Review both colors on a phone display."
+    ],
+    "fa": "ماشین آبی و بادبادک صورتی رو جلوی دیوار ساده با گوشی هم بررسی کن."
+  },
+  "sepia": {
+    "title": "Letters Reimagined",
+    "beats": [
+      "Duplicate the staged letter-reading footage.",
+      "Lower saturation and warm the dark paper edges.",
+      "Label the scene as a reconstruction."
+    ],
+    "fa": "لبه‌های نامه رو قهوه‌ای کن و روی صحنه بنویس «بازسازی»."
+  },
+  "rain": {
+    "title": "Last Window",
+    "beats": [
+      "Mute the blue-gray apartment exterior.",
+      "Preserve one warm window on the top floor.",
+      "Check for fine rain against the dark wall."
+    ],
+    "fa": "یه پنجرهٔ گرم بین دیوارهای سرد می‌درخشه و خط بارون هنوز پیداست."
+  },
+  "fa-dialogue": {
+    "title": "Two Breaths",
+    "beats": [
+      "Set «امروز که رسیدم، خونه خالی بود» in RTL.",
+      "Break after the comma at the speaker’s pause.",
+      "Check خونه stays connected on a phone."
+    ],
+    "fa": "جملهٔ «امروز که رسیدم، خونه خالی بود» رو سر مکث گوینده دو خط کن."
+  },
+  "fa-mixed": {
+    "title": "Gate B12",
+    "beats": [
+      "Put «پرواز از کدوم گیت می‌ره؟» on an RTL line.",
+      "Set Gate B12 underneath in its own LTR layer.",
+      "Check that B and 12 remain in order."
+    ],
+    "fa": "زیر سؤال فارسی، شمارهٔ گیت رو مستقل بنویس تا B12 برعکس نشه."
+  },
+  "fa-kinetic": {
+    "title": "Right Here",
+    "beats": [
+      "Shape «کلید همین‌جاست» as a single Persian line.",
+      "Emphasize همین‌جاست on the speaker’s stress.",
+      "Keep the word spacing unchanged."
+    ],
+    "fa": "وقتی گوینده تأکید می‌کنه، فقط «همین‌جاست» پررنگ می‌شه."
+  },
+  "fa-learning": {
+    "title": "One More Minute",
+    "beats": [
+      "Show “Give me a minute” during the first listen.",
+      "Reveal «یه دقیقه بهم وقت بده» below.",
+      "Pause for the viewer to repeat the English."
+    ],
+    "fa": "بعد از شنیدن جمله، «یه دقیقه بهم وقت بده» ظاهر می‌شه و فرصت تکرار می‌مونه."
+  },
+  "serif": {
+    "title": "A Place Called Home",
+    "beats": [
+      "Set a restrained serif title on the open sky.",
+      "Place the shoot location beneath in small sans.",
+      "Keep the village rooftops unobstructed."
+    ],
+    "fa": "عنوان مستند رو روی آسمون خالی بذار تا بام‌های روستا پیدا بمونن."
+  },
+  "kinetic": {
+    "title": "Make Room",
+    "beats": [
+      "Reveal “Clear the desk” in two phrases.",
+      "Enlarge “desk” as the clutter disappears.",
+      "Settle all words before the next cut."
+    ],
+    "fa": "با خالی شدن میز، کلمهٔ آخر فقط یه بار بزرگ می‌شه."
+  },
+  "mono": {
+    "title": "Daily Rainfall",
+    "beats": [
+      "Align the decimal points of daily readings.",
+      "Keep mm fixed while the numbers update.",
+      "Show the station log beside the final reading."
+    ],
+    "fa": "عدد بارش روزانه تغییر می‌کنه ولی ممیز و واحد سر جاشون می‌مونن."
+  },
+  "lower-third": {
+    "title": "Meet the Restorer",
+    "beats": [
+      "Wait for the conservator’s opening words.",
+      "Place name and role opposite her face.",
+      "Clear both lines before the close-up caption."
+    ],
+    "fa": "نام مرمت‌گر و شغلش طرف خالی قاب میاد و قبل از زیرنویس بعدی می‌ره."
+  },
+  "contrast": {
+    "title": "White Snow Dark Text",
+    "beats": [
+      "Place a dark backing behind white dialogue.",
+      "Test it over snow and the black tent interior.",
+      "Label the unseen climber by name."
+    ],
+    "fa": "روی برف و داخل چادر یه زمینهٔ تیره خوانایی حرف‌های کوهنورد رو نگه می‌داره."
+  },
+  "chapters": {
+    "title": "Three Workshop Visits",
+    "beats": [
+      "Label the first stop “01 · The Forge”.",
+      "Align the next two titles to the same edge.",
+      "Copy their final start times into the chapter list."
+    ],
+    "fa": "شماره و عنوان هر کارگاه رو هم‌ردیف کن و زمان نهایی فصل‌ها رو بنویس."
+  },
+  "quote": {
+    "title": "From the Field Notes",
+    "beats": [
+      "Select one approved line from a recorded interview.",
+      "Attach speaker and recording date beneath it.",
+      "Read the line aloud to set the hold duration."
+    ],
+    "fa": "نقل‌قول تأییدشدهٔ مصاحبه رو با نام و تاریخ به اندازهٔ یه بار خوندن نگه دار."
+  },
+  "cover": {
+    "title": "Hidden in Plain Sight",
+    "beats": [
+      "Place “Find the red door” near the subject.",
+      "Check the square crop against the vertical cover.",
+      "Move the title clear of the door handle."
+    ],
+    "fa": "عنوان «در قرمز رو پیدا کن» توی قاب مربعی هم روی دستگیره نمی‌افته."
+  },
+  "counter-fa": {
+    "title": "The Last Warm Step",
+    "beats": [
+      "Show sunlight falling on a door mat.",
+      "Trace the final light from Sun to Earth.",
+      "Explain the roughly eight-minute delay."
+    ],
+    "fa": "از آفتاب جلوی در شروع کن و با مسیر نور نشون بده چرا حدود هشت دقیقه طول می‌کشه تا تاریکی رو ببینیم."
+  },
+  "counter-en": {
+    "title": "Light in Transit",
+    "beats": [
+      "Freeze an outdoor game at the imagined blackout.",
+      "Follow a light pulse over the Earth–Sun distance.",
+      "Resume play until the last light would arrive."
+    ],
+    "fa": "اگه خورشید خاموش بشه، بازی توی حیاط حدود هشت دقیقه دیگه زیر نور ادامه داره."
+  },
+  "voice-fa": {
+    "title": "A Seat on the Train",
+    "beats": [
+      "Ask “Is anyone sitting here?” on a morning train.",
+      "Leave room for the learner’s reply.",
+      "Offer “No, go ahead” with a welcoming gesture."
+    ],
+    "fa": "وقتی مسافر می‌پرسه صندلی خالیه، بعد از مکث با «No, go ahead» دعوتش کن بشینه."
+  },
+  "voice-en": {
+    "title": "A Question at the Lift",
+    "beats": [
+      "Let a neighbor ask “Which floor?”",
+      "Pause with a finger near the buttons.",
+      "Model “Third floor, please” and press three."
+    ],
+    "fa": "جلوی آسانسور فرصت بده بیننده طبقه رو بگه و بعد با جواب نمونه دکمهٔ سه رو بزن."
+  },
+  "order-fa": {
+    "title": "Milk or Black",
+    "beats": [
+      "Face the viewer from behind a coffee counter.",
+      "Ask whether they would like milk.",
+      "Contrast “No milk, thanks” with “Just a splash”."
+    ],
+    "fa": "بعد از سفارش قهوه بپرس شیر می‌خواد یا نه و تفاوت «بدون شیر» با «فقط یه کم» رو نشون بده."
+  },
+  "order-en": {
+    "title": "Two Sizes",
+    "beats": [
+      "Let the customer ask for an iced coffee.",
+      "Hold up small and large cups for a choice.",
+      "Model “Small, please” and “Could I get a large?”"
+    ],
+    "fa": "دو لیوان رو بالا بگیر و برای انتخاب سایز یه جواب کوتاه و یه جواب مؤدبانه‌تر بده."
+  },
+  "mistake-fa": {
+    "title": "Long Lecture",
+    "beats": [
+      "Show a yawning student beside a long lecture.",
+      "Label the student bored and the lecture boring.",
+      "Ask which word belongs after “I feel”."
+    ],
+    "fa": "دانشجو حوصله‌ش سر رفته و سخنرانی خسته‌کننده‌ست، پس برای حال دانشجو bored رو انتخاب کن."
+  },
+  "mistake-en": {
+    "title": "Waiting Room English",
+    "beats": [
+      "Replay the same slideshow for a waiting guest.",
+      "Compare “I’m bored” with “I’m boring”.",
+      "Reveal which line describes the guest’s feeling."
+    ],
+    "fa": "مسافری که از اسلاید تکراری کلافه شده می‌گه «I’m bored»، داره حال خودش رو می‌گه."
+  },
+  "repeat-fa": {
+    "title": "Borrow a Pencil",
+    "beats": [
+      "Model “Can I borrow your pencil?” once.",
+      "Leave the full question length for practice.",
+      "Repeat slowly with pencil emphasized."
+    ],
+    "fa": "درخواست مداد رو یک بار بگو، فرصت بده بیننده تکرار کنه و بعد روی pencil تأکید کن."
+  },
+  "repeat-en": {
+    "title": "Meet Me Outside",
+    "beats": [
+      "Say “Meet me by the blue gate”.",
+      "Mute the second take for the learner’s voice.",
+      "Replay with blue stressed beside two gates."
+    ],
+    "fa": "بار دوم جمله رو بیننده می‌گه و بار سوم تأکید روی آبی مشخص می‌کنه کدوم در منظور بوده."
+  },
+  "polite-fa": {
+    "title": "Dinner Invitation",
+    "beats": [
+      "Offer the same dinner invitation twice.",
+      "Compare “No” with “I can’t tonight, thanks”.",
+      "Point to the time limit and the thank-you."
+    ],
+    "fa": "برای رد دعوت شام، «امشب نمی‌تونم، مرسی» رو با یه «نه» خشک مقایسه کن."
+  },
+  "polite-en": {
+    "title": "Weekend Favor",
+    "beats": [
+      "Ask a friend for help moving on Saturday.",
+      "Try “No” and “Sorry, I’m busy this Saturday”.",
+      "Highlight the apology before the reason."
+    ],
+    "fa": "درخواست کمک برای اسباب‌کشی رو با یه عذرخواهی کوتاه و توضیح زمان رد کن."
+  },
+  "job-fa": {
+    "title": "At the Interview Desk",
+    "beats": [
+      "Ask a fictional applicant to introduce herself.",
+      "Hold the interviewer’s gaze for a reply.",
+      "Model “I’m a baker who designs custom wedding cakes”."
+    ],
+    "fa": "بعد از مکث، داوطلب با نقش قناد و نمونه‌کار کیک عروسی خودش رو توی یه جمله معرفی می‌کنه."
+  },
+  "job-en": {
+    "title": "One-Line Portfolio",
+    "beats": [
+      "Open on an interviewer closing a portfolio.",
+      "Ask for one sentence about the applicant’s work.",
+      "Try “I edit interviews into short museum films”."
+    ],
+    "fa": "جواب نمونهٔ مصاحبه هم مهارت تدوین رو می‌گه و هم کاربردش توی فیلم‌های موزه رو."
+  },
+  "guess-fa": {
+    "title": "The Second Exit",
+    "beats": [
+      "Play “Take the second exit” without visible text.",
+      "Repeat with the caption and a road diagram.",
+      "Point to خروجی دوم and offer a transcript."
+    ],
+    "fa": "بعد از شنیدن جمله، خروجی دوم رو روی نقشه مشخص کن تا معنی دقیقش روشن بشه."
+  },
+  "guess-en": {
+    "title": "A Change of Plans",
+    "beats": [
+      "Play “Let’s push it back an hour” once.",
+      "Replay with optional captions and a clock.",
+      "Move the meeting from two to three."
+    ],
+    "fa": "ساعت جلسه از دو می‌ره روی سه تا معلوم بشه «push it back» یعنی یه ساعت دیرتر."
+  },
+  "cafe-fa": {
+    "title": "The Blue Mug",
+    "beats": [
+      "Show a blue mug and a takeaway cup.",
+      "Ask “For here or to go?” and wait.",
+      "Raise the mug for “For here, please”."
+    ],
+    "fa": "با جواب «For here, please» ماگ آبی رو بده و لیوان بیرون‌بر رو کنار بذار."
+  },
+  "cafe-en": {
+    "title": "Lunch Break",
+    "beats": [
+      "Offer a sandwich on a plate or in a paper bag.",
+      "Give the learner a moment to choose.",
+      "Pack it for “To go” and plate it for “For here”."
+    ],
+    "fa": "برای «To go» ساندویچ توی پاکت می‌ره و برای «For here» روی بشقاب می‌مونه."
+  },
+  "word-fa": {
+    "title": "Postcard Home",
+    "beats": [
+      "Show a friend opening a postcard.",
+      "Reveal “I miss you” beside the Persian meaning.",
+      "Swap you for our walks to practice a memory."
+    ],
+    "fa": "بعد از «I miss you» بگو «I miss our walks» تا دلتنگی برای پیاده‌روی‌ها رو هم یاد بگیرن."
+  },
+  "word-en": {
+    "title": "After the Move",
+    "beats": [
+      "Frame two friends on a video call.",
+      "Offer “I miss you” as the everyday phrase.",
+      "Adapt it to “I miss you both” as a second face joins."
+    ],
+    "fa": "وقتی دوست دوم وارد تماس می‌شه، «I miss you» به «I miss you both» تغییر می‌کنه."
+  },
+  "listen-fa": {
+    "title": "The Empty Hook",
+    "beats": [
+      "Show a bare key hook, then a hand checking pockets.",
+      "Replay with a metallic rattle under the sofa.",
+      "Point out the empty hook that gave away the search."
+    ],
+    "fa": "حتی بی‌صدا هم جای خالی کلید می‌گه دنبال چی می‌گردن، صدا فقط مخفیگاهش رو لو می‌ده."
+  },
+  "listen-en": {
+    "title": "Late for the Bus",
+    "beats": [
+      "Play a silent dash toward closing bus doors.",
+      "Replay with the engine pulling away.",
+      "Freeze on the hand that missed the handle."
+    ],
+    "fa": "لحظه‌ای که دست به دستگیره نمی‌رسه رو نگه دار تا جا موندن از اتوبوس بدون صدا هم واضح باشه."
+  },
+  "frame-fa": {
+    "title": "One Bent Petal",
+    "beats": [
+      "Replace a single flower frame with a bent petal.",
+      "Replay slowly with a small pointer.",
+      "Compare the two petal positions side by side."
+    ],
+    "fa": "توی یه فریم فقط جهت گلبرگ عوض می‌شه و بازپخش آهسته تفاوت رو نشون می‌ده."
+  },
+  "frame-en": {
+    "title": "Clock Hand Trick",
+    "beats": [
+      "Shift a clock hand in exactly one frame.",
+      "Step back through the nearby frames.",
+      "Overlay a fine guide to show the change."
+    ],
+    "fa": "عقربه فقط توی یه فریم جابه‌جا شده، با خط راهنما جای درستش رو نشون بده."
+  },
+  "color-fa": {
+    "title": "Breakfast Twice",
+    "beats": [
+      "Duplicate a breakfast shot with a white plate.",
+      "Cool the shadows in one version only.",
+      "Wipe between grades and compare plate edges."
+    ],
+    "fa": "از روی سفیدی لبهٔ بشقاب نشون بده چرا همون میز صبحونه توی یکی از قاب‌ها سردتره."
+  },
+  "color-en": {
+    "title": "Two Winters",
+    "beats": [
+      "Hold a gray reference beside a wool coat.",
+      "Apply warm and cool grades to the same take.",
+      "Slide between them with the exposure unchanged."
+    ],
+    "fa": "یه برداشت از پالتو رو با دو رنگ نشون بده و روشنایی رو دست نزن."
+  },
+  "sound-fa": {
+    "title": "Guess the Courtyard",
+    "beats": [
+      "Play your own fountain and distant bird recordings.",
+      "Reveal the splash first, then the tall garden wall.",
+      "Explain how the echo suggested an enclosed yard."
+    ],
+    "fa": "از صدای آب و برگشت صدا حدس بزنیم توی حیاطیم و بعد حوض و دیوار بلند رو ببینیم."
+  },
+  "sound-en": {
+    "title": "A Room on Rails",
+    "beats": [
+      "Layer cleared wheel noise and a rattling teaspoon.",
+      "Reveal the cup on a moving train table.",
+      "Connect the regular vibration to the passing rails."
+    ],
+    "fa": "اول تق‌تق چرخ و قاشق رو بشنویم، بعد لیوان روی میز قطار رو ببینیم."
+  },
+  "scale-fa": {
+    "title": "Red on the Dune",
+    "beats": [
+      "Hold on a verified wide shot of a desert walker.",
+      "Enlarge the red speck at the dune’s base.",
+      "Return wide with the walker briefly marked."
+    ],
+    "fa": "اون نقطهٔ قرمز پای تپه یه آدمه، بعد از نمای نزدیک دوباره وسعت تپه رو نشون بده."
+  },
+  "scale-en": {
+    "title": "Keeper of the Gate",
+    "beats": [
+      "Show a tiny person beneath a hangar door.",
+      "Zoom to the worker’s raised hand.",
+      "Go wide again to compare hand and doorway."
+    ],
+    "fa": "وقتی دست کارگر رو از نزدیک ببینیم، برگشت به قاب باز بزرگی در آشیانه رو روشن می‌کنه."
+  },
+  "moon-fa": {
+    "title": "Shadow on Dust",
+    "beats": [
+      "Label an illustrated lunar slope as a simulation.",
+      "Place a figure under low, angled sunlight.",
+      "Show its long shadow bending over uneven dust."
+    ],
+    "fa": "تو شبیه‌سازی، نور مایل سایهٔ بلند فضانورد رو روی پستی‌وبلندی خاک ماه می‌ندازه."
+  },
+  "moon-en": {
+    "title": "Sun Angle Study",
+    "beats": [
+      "Build a labeled plain with a standing marker.",
+      "Compare overhead light with light near the horizon.",
+      "Show how lower light extends the shadow."
+    ],
+    "fa": "روی یه سطح ثابت زاویهٔ نور رو عوض کن تا فرق سایهٔ کوتاه و بلند دیده بشه."
+  },
+  "choice-fa": {
+    "title": "One Pocket Left",
+    "beats": [
+      "Set a pocket tripod beside a small clamp.",
+      "Try framing a cup with each on a bare table.",
+      "Choose the tripod where no mounting edge is free."
+    ],
+    "fa": "روی میز بدون لبهٔ آزاد گیره جایی وصل نمی‌شه، پس سه‌پایه رو بردار."
+  },
+  "choice-en": {
+    "title": "Rainy Sketchbook",
+    "beats": [
+      "Offer a pencil or a washable pen for a field kit.",
+      "Dampen two sample marks on the same paper.",
+      "Choose the tool whose line survives this test."
+    ],
+    "fa": "روی یه کاغذ رد مداد و روان‌نویس رو خیس کن و هر کدوم موندگارتر بود بردار."
+  },
+  "switch-fa": {
+    "title": "The Wandering Eye",
+    "beats": [
+      "Show a presenter glancing at a cue card.",
+      "Cover that glance with the demonstrated tool.",
+      "Replay and flag the misread word for a new take."
+    ],
+    "fa": "نمای ابزار نگاه به برگه رو می‌پوشونه ولی کلمه‌ای که غلط خونده شده باید دوباره ضبط بشه."
+  },
+  "switch-en": {
+    "title": "Bump in the Frame",
+    "beats": [
+      "Replay a tripod bump in an interview.",
+      "Bridge it with a close-up of the speaker’s notebook.",
+      "Listen again for audio damage the cut cannot fix."
+    ],
+    "fa": "لرزش رو با نمای دفتر بپوشون، بعد جداگانه بررسی کن صدای ضربه مونده یا نه."
+  },
+  "workflow-fa": {
+    "title": "Rename the Stills",
+    "beats": [
+      "Rename a photo by hand on screen.",
+      "Apply a batch rename to three test copies.",
+      "Check the sequence against the manual name."
+    ],
+    "fa": "اسم سه تا کپی عکس رو یکجا عوض کن و شماره‌ها رو با نمونهٔ دستی بسنج."
+  },
+  "workflow-en": {
+    "title": "Same Title Again",
+    "beats": [
+      "Build one episode heading manually.",
+      "Reuse the saved layout for a second heading.",
+      "Overlay both to verify the baselines."
+    ],
+    "fa": "عنوان قسمت دوم رو از روی چیدمان ذخیره‌شده بساز و جای خط پایه رو با اولی بسنج."
+  },
+  "story-fa": {
+    "title": "Wrong Birthday Chat",
+    "beats": [
+      "Stage a fictional message about a surprise cake.",
+      "Show it arriving in the birthday guest’s chat.",
+      "Reveal the guest walking in with matching candles."
+    ],
+    "fa": "پیام کیک غافلگیری اشتباهی به صاحب تولد می‌رسه و خودش شمع میاره."
+  },
+  "story-en": {
+    "title": "An Unexpected Rehearsal",
+    "beats": [
+      "Stage a fictional room change sent to a chess club.",
+      "Show chessboards arriving at a dance rehearsal.",
+      "End on dancers teaching a knight’s move."
+    ],
+    "fa": "پیام اشتباه باعث می‌شه شطرنج‌بازها سر تمرین رقص بیان و حرکت اسب رو اجرا کنن."
+  },
+  "handoff-fa": {
+    "title": "The Spare Ticket",
+    "beats": [
+      "Give a traveler one spare theater ticket.",
+      "Preview inviting a stranger or calling a friend.",
+      "Ask which invitation starts the better ending."
+    ],
+    "fa": "مسافر یه بلیت اضافه داره، از بیننده بخواه بین دعوت غریبه و زنگ به دوست انتخاب کنه."
+  },
+  "handoff-en": {
+    "title": "The Blue Parcel",
+    "beats": [
+      "Place an unmarked parcel on a fictional doorstep.",
+      "Preview a return and a delivery to the neighbor.",
+      "Give both options equal time before the vote."
+    ],
+    "fa": "برای بستهٔ آبی دو پایان بذار، برگشت به فرستنده یا تحویل به همسایه."
+  },
+  "loop-fa": {
+    "title": "Finished Bouquet",
+    "beats": [
+      "Start with the exact shot of the tied bouquet.",
+      "Trace the choice of flowers and ribbon.",
+      "Return to the first frame as the bow tightens."
+    ],
+    "fa": "اول دسته‌گل آماده رو ببینیم و آخرش با سفت شدن پاپیون به همون قاب برسیم."
+  },
+  "loop-en": {
+    "title": "The Last Puzzle Piece",
+    "beats": [
+      "Open on the complete tabletop puzzle.",
+      "Work backward to the overlooked piece under a cup.",
+      "Fit it and match the first overhead frame."
+    ],
+    "fa": "قطعهٔ گمشده زیر فنجونه و با جا افتادنش تصویر کامل اول تکرار می‌شه."
+  },
+  "detail-fa": {
+    "title": "Kitchen Intruder",
+    "beats": [
+      "Place a toothbrush among clean paintbrushes.",
+      "Hold the whole worktable for three seconds.",
+      "Mark the short plastic handle and name the object."
+    ],
+    "fa": "بین قلم‌موهای روی میز یه مسواک بذار و بعد از سه ثانیه دستهٔ پلاستیکیش رو مشخص کن."
+  },
+  "detail-en": {
+    "title": "One Wrong Shelf",
+    "beats": [
+      "Hide a small whisk among upright desk pens.",
+      "Pause while the viewer scans the pencil cup.",
+      "Enlarge its wire loops with a spoken explanation."
+    ],
+    "fa": "تو جامدادی یه همزن کوچیک جا بده و موقع جواب حلقه‌های سیمیش رو بزرگ کن."
+  },
+  "difference-fa": {
+    "title": "Ring Swap",
+    "beats": [
+      "Show two hands exchanging wrapped sweets.",
+      "Replay tight on the left thumb.",
+      "Reveal it sliding a ring into the ribbon."
+    ],
+    "fa": "توی بازپخش نزدیک معلوم می‌شه شست چپ چطور انگشتر رو لای روبان می‌ذاره."
+  },
+  "difference-en": {
+    "title": "The Vanishing Coin",
+    "beats": [
+      "Show an empty palm after a playful handoff.",
+      "Replay slowly from the same authorized take.",
+      "Reveal the coin resting against the other wrist."
+    ],
+    "fa": "دوباره روی مچ دست دوم زوم کن تا معلوم بشه سکه کجا مونده."
+  },
+  "room": {
+    "title": "Between Two Answers",
+    "beats": [
+      "Find the clean room tone from a studio interview.",
+      "Fill the gap left by a removed cough.",
+      "Crossfade both edges and listen on headphones."
+    ],
+    "fa": "جای سرفه رو با صدای خالی همون اتاق پر کن تا سکوت مصنوعی ایجاد نشه."
+  },
+  "j-cut": {
+    "title": "Next Stop Harbor",
+    "beats": [
+      "Keep the crowded street in view.",
+      "Bring in a ferry horn before the picture changes.",
+      "Cut to the dock as the horn tails off."
+    ],
+    "fa": "صدای بوق کشتی هنوز روی تصویر خیابون شنیده می‌شه و بعد اسکله پیدا می‌شه."
+  },
+  "l-cut": {
+    "title": "The First Recipe",
+    "beats": [
+      "Hold the cook’s last words about her mother.",
+      "Cut to her own hands opening an old notebook.",
+      "Keep her voice over the handwritten recipe."
+    ],
+    "fa": "صدای آشپز موقع تعریف خاطره روی دستور دست‌نویس مادرش ادامه داره."
+  },
+  "duck": {
+    "title": "Instructions Above the Crowd",
+    "beats": [
+      "Find the first syllable of the guide’s directions.",
+      "Lower the market bed by about 6 dB just before it.",
+      "Ease back up after the street name."
+    ],
+    "fa": "صدای بازار قبل از حرف راهنما کم می‌شه و بعد از اسم خیابون برمی‌گرده."
+  },
+  "foley": {
+    "title": "Tea on Stone",
+    "beats": [
+      "Match the saucer material to the filmed prop.",
+      "Align its tap to the first contact with the counter.",
+      "Blend the tap with the café ambience."
+    ],
+    "fa": "صدای برخورد نعلبکی رو دقیقاً روی لحظهٔ تماس با پیشخوان سنگی بذار."
+  },
+  "offscreen": {
+    "title": "A Visitor Upstairs",
+    "beats": [
+      "Let a chair scrape above the reader.",
+      "Follow the reader’s eyes toward the ceiling.",
+      "Cut upstairs to the moving chair."
+    ],
+    "fa": "صدای کشیده شدن صندلی اول نگاه کتاب‌خون رو به سقف می‌بره و بعد طبقهٔ بالا رو می‌بینیم."
+  },
+  "silence": {
+    "title": "The Open Envelope",
+    "beats": [
+      "Thin the office noise as a letter opens.",
+      "Keep only a faint air sound over the first look.",
+      "Restore the room after the reader exhales."
+    ],
+    "fa": "موقع باز شدن نامه همهمه کم می‌شه و با بازدم خواننده برمی‌گرده."
+  },
+  "perspective": {
+    "title": "From Pier to Boat",
+    "beats": [
+      "Start on a distant motor across the bay.",
+      "Bring up dry engine detail inside the cabin.",
+      "Restore the distant balance on shore."
+    ],
+    "fa": "موتور قایق از ساحل دور شنیده می‌شه و داخل کابین جزئیاتش واضح‌تره."
+  },
+  "voice-check": {
+    "title": "Name on the Ticket",
+    "beats": [
+      "Compare the Persian take to «بلیتِ بندرعباس».",
+      "Listen for the link after بلیت and stress in the name.",
+      "Mark any broken phrase for a corrected take."
+    ],
+    "fa": "توی «بلیتِ بندرعباس» هم کسرهٔ اضافه رو گوش کن و هم تلفظ اسم شهر رو."
+  },
+  "stereo": {
+    "title": "Crowd in Mono",
+    "beats": [
+      "Center the announcer over a wide stadium recording.",
+      "Check the crowd and voice in a mono fold-down.",
+      "Confirm the final score on a phone speaker."
+    ],
+    "fa": "وقتی صدا مونو می‌شه نتیجهٔ مسابقه هنوز باید واضح شنیده بشه."
+  },
+  "space": {
+    "title": "Inside the Visor",
+    "beats": [
+      "Stay close to helmet breathing in the interior.",
+      "Pull the breath away at the exterior cut.",
+      "Mark any stylized exterior effects in the edit notes."
+    ],
+    "fa": "از داخل کلاه که به بیرون می‌ریم، صدای نفس فضانورد رو کم کن."
+  },
+  "natural": {
+    "title": "Early Bookshop",
+    "beats": [
+      "Open with a shutter lifting.",
+      "Reveal low traffic through the doorway.",
+      "Let a page turn stand alone in the final shot."
+    ],
+    "fa": "کرکره بالا می‌ره، صدای خیابون میاد و آخرش فقط ورق خوردن کتاب می‌مونه."
+  },
+  "mix-pass": {
+    "title": "Quiet Words Loud Door",
+    "beats": [
+      "Check the door slam for clipping.",
+      "Audition the whispered reply at low volume.",
+      "Compare both moments in the exported file."
+    ],
+    "fa": "بعد از خروجی هم محکم بسته شدن در رو بررسی کن و هم وضوح جواب آروم رو."
+  },
+  "ui-sound": {
+    "title": "One Click to Save",
+    "beats": [
+      "Identify the final save click in a screen lesson.",
+      "Keep its feedback below the presenter’s voice.",
+      "Remove incidental typing during the explanation."
+    ],
+    "fa": "صدای تایپ اضافی رو بگیر تا فقط کلیک ذخیره زیر توضیح مدرس شنیده بشه."
+  },
+  "two-speakers": {
+    "title": "Two Voices at Lunch",
+    "beats": [
+      "Compare similar phrases from both table microphones.",
+      "Balance the quieter guest without muting reactions.",
+      "Replay the overlapping farewell."
+    ],
+    "fa": "صدای مهمون آروم‌تر رو تنظیم کن و خداحافظی هم‌زمان هر دو نفر رو دوباره گوش کن."
+  },
+  "sync": {
+    "title": "From Clap to Closing Line",
+    "beats": [
+      "Align the first visible clap with its transient.",
+      "Check lip closure on a word near the ending.",
+      "Investigate drift if only the ending slips."
+    ],
+    "fa": "اول دست زدن و آخر بسته شدن لب رو بسنج تا معلوم بشه صدا کم‌کم عقب افتاده یا نه."
+  },
+  "music-yt": {
+    "title": "Video Description Audit",
+    "beats": [
+      "Match a supplied file to its library record.",
+      "Check the intended video and attribution terms.",
+      "Place required credit in the description draft."
+    ],
+    "fa": "فایل تحویلی رو با سابقهٔ مجوزش تطبیق بده و اعتبار لازم رو توی توضیحات ویدیو بنویس."
+  },
+  "music-tiktok": {
+    "title": "Local Campaign Check",
+    "beats": [
+      "Choose the intended country for a shop campaign.",
+      "Check the supplied track against commercial terms.",
+      "Leave it out if the intended placement is unclear."
+    ],
+    "fa": "برای آگهی فروشگاه، مجوز استفاده از فایل تحویلی رو توی کشور مقصد بررسی کن."
+  },
+  "music-meta": {
+    "title": "Two Placement Versions",
+    "beats": [
+      "Review the supplied file’s approved placements.",
+      "Keep a separate cut for the cleared ad placement.",
+      "Leave audio off the alternate cut pending review."
+    ],
+    "fa": "اگه مجوز فایل فقط برای تبلیغ مشخصه، نسخهٔ دوم رو تا روشن شدن مجوز بدون اون نگه دار."
+  },
+  "music-master": {
+    "title": "Before the Platform Mix",
+    "beats": [
+      "Keep the café voiceover and cleared effects.",
+      "Mute the supplied song stem during master export.",
+      "Note the intended song entry on the first pour."
+    ],
+    "fa": "خروجی اصلی کافه رو بدون ترانه بگیر و زمان شروع پیشنهادی رو روی اولین ریختن قهوه علامت بزن."
+  },
+  "music-clear": {
+    "title": "Tour Trailer Rights",
+    "beats": [
+      "Find the supplied track’s license receipt.",
+      "Check dates, regions and paid promotion rights.",
+      "Flag missing festival coverage before publishing."
+    ],
+    "fa": "اگه مجوز فایل نمایش جشنواره‌ای رو پوشش نمی‌ده، نسخهٔ تیزر رو برای بررسی علامت بزن."
+  },
+  "music-voice": {
+    "title": "Lesson Listening Gap",
+    "beats": [
+      "Choose a quiet passage in the supplied instrumental.",
+      "Dip it beneath the tutor’s example line.",
+      "Mute it during the viewer’s speaking turn."
+    ],
+    "fa": "قطعهٔ تحویلی زیر جملهٔ مدرس کم می‌شه و موقع تکرار بیننده کاملاً قطع می‌شه."
+  },
+  "music-unknown": {
+    "title": "Before the Wide Shot",
+    "beats": [
+      "Mark a gradual swell in the supplied ambient track.",
+      "Keep the opening question free of music.",
+      "Align the swell with the first valley panorama."
+    ],
+    "fa": "سؤال اول بدون موسیقیه و اوج آرام فایل تحویلی با نمای باز دره میاد."
+  },
+  "music-build": {
+    "title": "Bench Assembly Edit",
+    "beats": [
+      "Mark clear accents in a supplied percussion file.",
+      "Align the tool changes to those markers.",
+      "Exit the track before testing the finished shelf."
+    ],
+    "fa": "تعویض ابزار رو با ضرب‌های فایل جور کن و موقع امتحان قفسه موسیقی رو ببند."
+  },
+  "music-glass": {
+    "title": "Polished Surface Cut",
+    "beats": [
+      "Find two spaced accents in the supplied recording.",
+      "Cut from bevel to full mirror on the second accent.",
+      "Leave its decay clear of the closing title."
+    ],
+    "fa": "با تأکید دوم قطعهٔ تحویلی از لبهٔ تراش‌خورده برو روی کل آینه."
+  },
+  "music-dance": {
+    "title": "Daylight Footwork",
+    "beats": [
+      "Select a cleared upbeat file from the user’s clips.",
+      "Match changes of direction to its strong accents.",
+      "Use its quieter passage for the footwork breakdown."
+    ],
+    "fa": "چرخش‌ها رو با ضرب قوی فایل تحویلی هماهنگ کن و بخش خلوت‌تر رو برای آموزش قدم‌ها بذار."
+  },
+  "music-persian": {
+    "title": "Morning Market Edit",
+    "beats": [
+      "Compare supplied tracks under the Persian narration.",
+      "Choose the passage that leaves consonants clear.",
+      "Lower it further before the vendor speaks."
+    ],
+    "fa": "از فایل‌های تحویلی بخشی رو بردار که کلمه‌های راوی بازار واضح بمونن و زیر حرف فروشنده کمش کن."
+  },
+  "music-focus": {
+    "title": "Platform Window Edit",
+    "beats": [
+      "Find a restrained section in the supplied track.",
+      "Let station ambience carry the arrival.",
+      "Bring back the file when scenery starts moving."
+    ],
+    "fa": "صدای ایستگاه موقع ورود قطار تنها می‌مونه و فایل موسیقی با حرکت منظره برمی‌گرده."
+  },
+  "music-irony": {
+    "title": "Dropped Spoon Timing",
+    "beats": [
+      "Mark the lightest passage of a supplied playful cue.",
+      "End the passage just before the spoon drops.",
+      "Let the cook’s stare play without music."
+    ],
+    "fa": "فایل شوخ تحویلی رو قبل از افتادن قاشق قطع کن و نگاه آشپز رو بی‌موسیقی بذار."
+  },
+  "music-news": {
+    "title": "Museum Report Edit",
+    "beats": [
+      "Pick an even passage in the supplied track.",
+      "Duck it beneath the curator’s explanation.",
+      "Mute the track for the final citation."
+    ],
+    "fa": "موسیقی تحویلی زیر توضیح موزه‌دار کم می‌شه و موقع نمایش منبع کنار می‌ره."
+  },
+  "music-warm": {
+    "title": "Guess the Shape Edit",
+    "beats": [
+      "Locate a gentle passage in an authorized user file.",
+      "Match the appearance of each shape to a clear accent.",
+      "Leave a quiet answer window after the triangle."
+    ],
+    "fa": "شکل‌ها رو با تکیه‌های ضبط تحویلی بیار و بعد از مثلث برای جواب مکث کن."
+  },
+  "music-tension": {
+    "title": "The Unmarked Door Edit",
+    "beats": [
+      "Choose a rising section from the supplied file.",
+      "Place the quietest opening under the key search.",
+      "Fade it away before the lock is explained."
+    ],
+    "fa": "از فایل تعلیقی تحویلی برای گشتن دنبال کلید استفاده کن و پیش از توضیح قفل محوش کن."
+  },
+  "music-fashion": {
+    "title": "Three Coat Changes",
+    "beats": [
+      "Use a supplied fashion track with distinct accents.",
+      "Switch coats at three visible timeline markers.",
+      "Drop its level for the final fabric close-up."
+    ],
+    "fa": "سه بار عوض شدن پالتو رو با ضرب‌های فایل جور کن و روی نمای بافت پارچه صدا رو کم کن."
+  },
+  "music-documentary": {
+    "title": "Family Archive Cut",
+    "beats": [
+      "Review a supplied acoustic file against photo timings.",
+      "Use a short cleared passage over the family album.",
+      "Leave the personal recollection unscored."
+    ],
+    "fa": "فایل آکوستیک تحویلی فقط روی ورق خوردن آلبوم بیاد و خاطره با صدای خود راوی شنیده بشه."
+  },
+  "roleplay": {
+    "title": "Tea for Here",
+    "beats": [
+      "Open a vertical clip with “Tea or coffee?”",
+      "Leave three seconds for a reply.",
+      "Model “Tea, please”, explain it in Persian and replay."
+    ],
+    "fa": "روی قاب عمودی انتخاب چای یا قهوه بده و سه ثانیه بعد جواب و معنی فارسیش رو بیار."
+  },
+  "pronunciation": {
+    "title": "Ship or Sheep",
+    "beats": [
+      "Show a toy ship and a small wool sheep.",
+      "Play one word while withholding its label.",
+      "Reveal the match and invite a second attempt."
+    ],
+    "fa": "قایق و گوسفند رو کنار هم بذار تا بیننده با شنیدن ship تصویر درست رو انتخاب کنه."
+  },
+  "kids": {
+    "title": "Point to Yellow",
+    "beats": [
+      "Arrange a yellow cup, blue ball and red spoon.",
+      "Ask for yellow and pause on the three objects.",
+      "Touch the cup and repeat the color name."
+    ],
+    "fa": "بین توپ آبی و قاشق قرمز و لیوان زرد، به بچه فرصت بده زرد رو پیدا کنه."
+  },
+  "long-doc": {
+    "title": "Why the Lake Moved",
+    "beats": [
+      "Compare dated shoreline maps in a wide frame.",
+      "Investigate rainfall and water use separately.",
+      "End with the missing measurement needed to decide."
+    ],
+    "fa": "با دو نقشهٔ خط ساحلی، نقش بارش و مصرف آب رو بررسی کن و بگو چه داده‌ای هنوز کمه."
+  },
+  "short-doc": {
+    "title": "One Moving Shadow",
+    "beats": [
+      "Show a pole’s shadow crossing pavement marks.",
+      "Use a labeled model of Earth’s rotation.",
+      "Return to time-stamped photos of the pole."
+    ],
+    "fa": "حرکت سایهٔ تیر رو با مدل چرخش زمین توضیح بده و دوباره به عکس‌هایی برگرد که زمان ثبتشون مشخصه."
+  },
+  "feature": {
+    "title": "No-Drip Test",
+    "beats": [
+      "Lead with a clean tabletop beside a pitcher.",
+      "Show the spout attachment going on in real time.",
+      "Pour from the same height and inspect the table."
+    ],
+    "fa": "قطعهٔ روی پارچ رو جا بزن و از همون ارتفاع آب بریز تا قطره‌های روی میز معلوم بشن."
+  },
+  "walkthrough": {
+    "title": "A Transparent Export",
+    "beats": [
+      "Show the desired logo over a checkered background.",
+      "Export once with a solid background by mistake.",
+      "Enable transparency and test over a colored card."
+    ],
+    "fa": "بعد از خروجی اشتباه با زمینهٔ سفید، شفافیت رو روشن کن و فایل رو روی کارت رنگی امتحان کن."
+  },
+  "testimonial": {
+    "title": "A Repair Shop Story",
+    "beats": [
+      "Use a consenting owner’s account of missing orders.",
+      "Show the actual new intake board at work.",
+      "Keep their own words about what changed."
+    ],
+    "fa": "صاحب تعمیرگاه با اجازهٔ خودش توضیح بده تابلوی پذیرش چه تغییری توی سفارش‌ها داده."
+  },
+  "podcast": {
+    "title": "The Follow-Up Matters",
+    "beats": [
+      "Retain the host’s question about a planned opening.",
+      "Keep the guest’s qualification about permits.",
+      "Point viewers to the full conversation."
+    ],
+    "fa": "جواب دربارهٔ افتتاح رو طوری کوتاه کن که شرط گرفتن مجوز از حرف مهمون حذف نشه."
+  },
+  "opinion": {
+    "title": "A Table Outside",
+    "beats": [
+      "State a personal preference for outdoor cafés.",
+      "Show a pleasant morning and a noisy afternoon.",
+      "Ask when the viewer would choose the indoor room."
+    ],
+    "fa": "همون کافه رو صبح و عصر نشون بده و بپرس چه ساعتی میز داخل رو ترجیح می‌دن."
+  },
+  "myth": {
+    "title": "Same Size on Screen",
+    "beats": [
+      "Explain that framing can change apparent size.",
+      "Film identical mugs at different camera distances.",
+      "Put them together and show the measured heights."
+    ],
+    "fa": "دو ماگ یکسان از فاصله‌های مختلف متفاوت به نظر میان، آخرش کنار خط‌کش بذارشون."
+  },
+  "launch": {
+    "title": "Introducing the Folding Stand",
+    "beats": [
+      "Open on a phone slipping against a stack of books.",
+      "Show the stand supporting a call and a recipe.",
+      "End with checked availability and destination."
+    ],
+    "fa": "پایهٔ تاشو رو اول برای تماس و بعد برای دیدن دستور غذا امتحان کن."
+  },
+  "teaser": {
+    "title": "A Night at the Mill",
+    "beats": [
+      "Tease a spinning water wheel in a vertical crop.",
+      "Reveal the name of the evening tour.",
+      "Hold the confirmed date, local time and venue."
+    ],
+    "fa": "چرخ آب رو نشون بده و بعد زمان تأییدشدهٔ بازدید شبانه و نشانی آسیاب رو وسط قاب بذار."
+  },
+  "compare": {
+    "title": "Two Desk Lamps",
+    "beats": [
+      "Light the same page from an equal distance.",
+      "Score both lamps on glare and coverage.",
+      "Show which setup suits reading versus sketching."
+    ],
+    "fa": "دو چراغ رو روی یه صفحه امتحان کن و برای مطالعه و طراحی جدا نتیجه بگیر."
+  },
+  "case": {
+    "title": "Queue at the Gallery",
+    "beats": [
+      "Open with a dated check-in log.",
+      "Describe the change to ticket collection.",
+      "Compare equal windows and note staffing differences."
+    ],
+    "fa": "صف ورودی رو توی دو بازهٔ برابر بسنج و تفاوت تعداد کارکنان رو هم بگو."
+  },
+  "travel": {
+    "title": "A Wharf in Fog",
+    "beats": [
+      "Establish the harbor from the passenger deck.",
+      "Cut to droplets on a coiled rope over gulls.",
+      "Finish on the same berth seen from land."
+    ],
+    "fa": "اول اسکله رو از عرشه ببینیم و بعد از نمای طناب خیس از خشکی به همون اسکله برگردیم."
+  },
+  "day": {
+    "title": "The Unfinished Sketch",
+    "beats": [
+      "Show a blank sketchbook over morning tea.",
+      "Capture rain interrupting the outdoor drawing.",
+      "Reveal the finished window sketch that evening."
+    ],
+    "fa": "بارون برنامهٔ طراحی بیرون رو عوض می‌کنه و شب طرح پنجره کامل شده."
+  },
+  "asmr": {
+    "title": "Paper Fold Close-Up",
+    "beats": [
+      "Begin with a square of handmade paper.",
+      "Sync the sharp crease to the fingertip movement.",
+      "Hold the finished paper boat in quiet light."
+    ],
+    "fa": "صدای تا خوردن کاغذ رو با حرکت انگشت جور کن و آخرش قایق رو ثابت نشون بده."
+  },
+  "build": {
+    "title": "Fixing the Reflection",
+    "beats": [
+      "Lead with a clean glass bottle portrait.",
+      "Show the rejected frame with a bright rectangle.",
+      "Reveal the black flag that removed the reflection."
+    ],
+    "fa": "اول عکس نهایی بطری رو ببینیم و بعد بفهمیم مقوای مشکی چطور بازتاب رو حذف کرده."
+  },
+  "stop-frame": {
+    "title": "Button Bridge",
+    "beats": [
+      "Pose three buttons before a gap on a book.",
+      "Move the largest button across as a bridge.",
+      "Roll the small ones over it under unchanged light."
+    ],
+    "fa": "دکمهٔ بزرگ پل می‌شه و دو دکمهٔ کوچیک از روی شکاف جلد کتاب رد می‌شن."
+  },
+  "explainer": {
+    "title": "Inside a Doorbell",
+    "beats": [
+      "Show the front button and indoor bell together.",
+      "Highlight one labeled connection at a time.",
+      "Return to the complete diagram as the bell rings."
+    ],
+    "fa": "مسیر دکمه تا زنگ رو بخش‌بخش روشن کن و با صدای زنگ کل نمودار رو برگردون."
+  },
+  "faq": {
+    "title": "Can I Crop This?",
+    "beats": [
+      "Paraphrase a real question about portrait cropping.",
+      "Show the crop box around a centered dancer.",
+      "Explain what to do when a second dancer enters."
+    ],
+    "fa": "قاب عمودی رو دور رقصنده تنظیم کن و وقتی نفر دوم میاد محدودیتش رو نشون بده."
+  },
+  "carousel": {
+    "title": "Four Ways to Read a Map",
+    "beats": [
+      "Present a claim about map symbols.",
+      "Use separate cards for a path and a river.",
+      "End on a numbered summary of both examples."
+    ],
+    "fa": "روی دو کارت جدا نماد مسیر و رودخونه رو بیار و آخرش هر دو رو جمع‌بندی کن."
+  },
+  "short-ad": {
+    "title": "Six Seconds to Fold",
+    "beats": [
+      "Open with a folding crate in use.",
+      "Show it flattening in one uninterrupted movement.",
+      "Hold a clear closed profile for the last two seconds."
+    ],
+    "fa": "جعبه توی یه حرکت تا می‌شه و دو ثانیهٔ آخر ضخامتش از کنار معلومه."
+  },
+  "silent-loop": {
+    "title": "Exhibit Loop",
+    "beats": [
+      "Start with an open mechanical flower.",
+      "Close and reopen it in a twenty-second cycle.",
+      "Check that the label makes sense from halfway in."
+    ],
+    "fa": "گل مکانیکی توی نمایشگاه باز و بسته می‌شه و نوشته حتی از وسط حلقه هم قابل فهمه."
+  },
+  "ig-app": {
+    "title": "Reel Cover Check",
+    "beats": [
+      "Preview a sample pottery Reel at 1080 × 1920.",
+      "Check that the cup survives the cover crop.",
+      "Review captions and audience in the destination app."
+    ],
+    "fa": "برای ریلز سفالگری مطمئن شو دستهٔ فنجون روی کاور نمی‌بره و زیرنویس زیر دکمه‌ها نمی‌ره."
+  },
+  "ig-api": {
+    "title": "Two-Minute API Cut",
+    "beats": [
+      "Inspect a sample two-minute portrait MP4.",
+      "Check H.264, 30 fps and AAC at 48 kHz.",
+      "Verify file size and the active API limits."
+    ],
+    "fa": "مشخصات کلیپ نمونهٔ دو دقیقه‌ای رو قبل از ارسال با سقف حجم و تنظیمات فعلی رابط بسنج."
+  },
+  "ig-audio": {
+    "title": "Two Uses of One Reel",
+    "beats": [
+      "Compare personal and promoted uses of a demo Reel.",
+      "Review the supplied recording’s commercial rights.",
+      "Keep a clean cut if clearance is unclear."
+    ],
+    "fa": "مجوز فایل روی ریلز شخصی رو جدا از نسخهٔ تبلیغی بررسی کن و خروجی بدون موسیقی داشته باش."
+  },
+  "fb-reels": {
+    "title": "Page Audience Review",
+    "beats": [
+      "Open a draft garden tour for a sample community page.",
+      "Inspect its portrait preview and audience setting.",
+      "Confirm the destination before any posting step."
+    ],
+    "fa": "برای تور باغ، اول ببین پیش‌نویس روی صفحهٔ انجمنه یا حساب شخصی و مخاطبش کیه."
+  },
+  "meta-ai": {
+    "title": "Imagined Town Square",
+    "beats": [
+      "Flag a photorealistic invented square in a travel edit.",
+      "Retain its source note through the export.",
+      "Check the app’s AI disclosure before publishing."
+    ],
+    "fa": "میدون خیالی شبیه عکس واقعیه، پس سابقهٔ تولیدش رو نگه دار و گزینهٔ اعلام استفاده از هوش مصنوعی رو بررسی کن."
+  },
+  "tiktok-api": {
+    "title": "Portrait Upload Rehearsal",
+    "beats": [
+      "Inspect a sample 1080 × 1920, 30 fps clip.",
+      "Compare duration with the creator’s current maximum.",
+      "Check both dimensions and size before submission."
+    ],
+    "fa": "قبل از ارسال کلیپ عمودی نمونه، زمانش رو با سقف فعلی حساب سازنده بسنج."
+  },
+  "tiktok-commercial": {
+    "title": "Regional Promotion Review",
+    "beats": [
+      "Plan a hypothetical bakery promotion for one market.",
+      "Match the supplied recording to its permitted region.",
+      "Recheck usage before extending the campaign."
+    ],
+    "fa": "برای تبلیغ فرضی نونوایی مجوز ضبط رو اول توی بازار مقصد و بعد برای منطقهٔ دوم بررسی کن."
+  },
+  "tiktok-ai": {
+    "title": "Virtual Host Notice",
+    "beats": [
+      "Identify a realistic fictional presenter in a demo.",
+      "Check the current disclosure workflow.",
+      "Review the AI label on the draft before upload."
+    ],
+    "fa": "توی پیش‌نویس معرفی محصول، مجری مجازی واقعی به نظر میاد، پس برچسب مربوط رو بررسی کن."
+  },
+  "youtube-shorts": {
+    "title": "Ninety-Second Short",
+    "beats": [
+      "Inspect a vertical 90-second sample on a test plan.",
+      "Check the target channel type and copyright status.",
+      "Replace disputed audio with a cleared supplied file."
+    ],
+    "fa": "برای ویدیوی عمودی نودثانیه‌ای، وضعیت حق نشر صدا رو ببین و اگه لازمه فایل مجاز تحویلی رو جایگزین کن."
+  },
+  "youtube-sdr": {
+    "title": "Workshop Master File",
+    "beats": [
+      "Start from a 1080p, 25 fps workshop recording.",
+      "Keep 25 fps and select progressive H.264.",
+      "Check the 8 Mbps SDR target and 48 kHz audio."
+    ],
+    "fa": "برای فیلم کارگاه با ۲۵ فریم، نرخ تصویر رو حفظ کن و مشخصات خروجی اچ‌دی رو بسنج."
+  },
+  "youtube-ai": {
+    "title": "A Fictional Flood",
+    "beats": [
+      "Identify the generated flood in a planning exercise.",
+      "Place a visible simulation label on that sequence.",
+      "Inspect the upload’s AI use declaration."
+    ],
+    "fa": "برای نمایش فرضی سیلاب هم روی تصویر بنویس «شبیه‌سازی» و هم گزینهٔ اعلام در بارگذاری رو ببین."
+  },
+  "linkedin-feed": {
+    "title": "Feed Demo Preflight",
+    "beats": [
+      "Test a hypothetical 75-second workflow demo.",
+      "Check file size and bitrate for an organic post.",
+      "Preview captions away from the interface edges."
+    ],
+    "fa": "نسخهٔ نمونهٔ آموزش کار رو توی پیش‌نمایش فید ببین تا زیرنویس زیر دکمه‌ها قرار نگیره."
+  },
+  "x-video": {
+    "title": "Standard Post Trim",
+    "beats": [
+      "Take a sample 155-second interview summary.",
+      "Trim repetition to reach a 130-second version.",
+      "Check the final file against the account size limit."
+    ],
+    "fa": "از جمع‌بندی فرضی ۱۵۵ ثانیه‌ای تکرارها رو بردار و حجم نسخهٔ ۱۳۰ ثانیه‌ای رو هم بررسی کن."
+  },
+  "pin-video": {
+    "title": "Pin Title Placement",
+    "beats": [
+      "Place a recipe title on a 1080 × 1920 sample.",
+      "Overlay the current Video Pin safe-zone guide.",
+      "Move the ingredient list above the lower controls."
+    ],
+    "fa": "عنوان غذا و فهرست مواد رو داخل محدودهٔ امن پیش‌نمایش پین جا بده."
+  },
+  "telegram": {
+    "title": "Channel Delivery Check",
+    "beats": [
+      "Measure a sample documentary file before sharing.",
+      "Compare the size with the sending account’s limit.",
+      "Check the Persian description in channel preview."
+    ],
+    "fa": "قبل از ارسال مستند نمونه به کانال، اندازهٔ فایل و شکست خط‌های توضیح فارسی رو ببین."
+  },
+  "aparat": {
+    "title": "Persian HD Review",
+    "beats": [
+      "Prepare a landscape 1920 × 1080 tutorial sample.",
+      "Inspect a lower-resolution test rendition too.",
+      "Check the dots on پ and چ at phone size."
+    ],
+    "fa": "توی نسخهٔ سبک آموزش هم نگاه کن نقطه‌های «پ» و «چ» روی گوشی گم نشن."
+  },
+  "threads": {
+    "title": "Start a Discussion",
+    "beats": [
+      "Select a self-contained workshop excerpt.",
+      "Draft a question about the choice of material.",
+      "Check reply controls and current duration limits."
+    ],
+    "fa": "کنار بخش کوتاه کارگاه بپرس «شما کدوم چوب رو انتخاب می‌کنید؟» و تنظیمات پاسخ رو ببین."
+  },
+  "snap": {
+    "title": "Spotlight Draft Review",
+    "beats": [
+      "Frame a vertical paper-folding demonstration.",
+      "Compare it with current recommendation guidelines.",
+      "Check that the final fold stays clear of controls."
+    ],
+    "fa": "کلیپ عمودی اوریگامی رو قبل از انتشار با راهنمای پیشنهاد محتوا و جای دکمه‌ها بسنج."
+  },
+  "bluesky": {
+    "title": "One Clip One Post",
+    "beats": [
+      "Pick one captioned MP4 for a mock weather diary.",
+      "Inspect the opening frame and advisory settings.",
+      "Confirm the current maximum length in the composer."
+    ],
+    "fa": "برای یادداشت تصویری هوا یه کلیپ انتخاب کن و توی صفحهٔ ارسال سقف زمان فعلی رو ببین."
+  },
+  "trend-reels": {
+    "title": "A Two-Day Audio Watch",
+    "beats": [
+      "Select a candidate from the available Reels trend view.",
+      "Log its title, date and displayed usage if available.",
+      "Compare tomorrow and verify the supplied file’s rights."
+    ],
+    "fa": "برای یه صدای پیشنهادی، میزان استفادهٔ امروز و فردا رو ثبت کن و مجوز فایل خودت رو جدا بسنج."
+  },
+  "trend-shorts": {
+    "title": "Daily Versus Weekly",
+    "beats": [
+      "Compare a candidate’s daily and weekly Shorts positions.",
+      "Keep the country and chart type fixed.",
+      "Confirm availability before using a supplied recording."
+    ],
+    "fa": "جایگاه روزانه و هفتگی یه گزینه رو در یک کشور ببین و بعد مجوز فایل تحویلی رو بررسی کن."
+  },
+  "trend-tt": {
+    "title": "A Weekend Craft Scan",
+    "beats": [
+      "Choose one market and a recent date window.",
+      "Save links to three distinct paper craft examples.",
+      "Design a fresh demonstration using a different object."
+    ],
+    "fa": "از سه نمونه کاردستی فقط ایدهٔ نمایش مراحل رو بگیر و با یه شیء تازه اجراش کن."
+  },
+  "trend-tt-interpret": {
+    "title": "Two Tag Comparison",
+    "beats": [
+      "Choose two food tags in the same time window.",
+      "Inspect each regional curve and audience context.",
+      "Write one breakfast idea for the better-matched group."
+    ],
+    "fa": "دو برچسب غذایی رو توی یه بازه بسنج و برای مخاطب مناسب‌تر یه ایدهٔ صبحونه بنویس."
+  },
+  "trend-yt-gap": {
+    "title": "Unanswered Lens Question",
+    "beats": [
+      "Review actual searches about phone photography.",
+      "Look for a missing close-up comparison.",
+      "Plan a split view of the same leaf at two distances."
+    ],
+    "fa": "اگه مقایسهٔ فاصله توی جواب‌ها کمه، از یه برگ با دو فاصله فیلم بگیر و کنار هم بذار."
+  },
+  "trend-google": {
+    "title": "Two Persian Searches",
+    "beats": [
+      "Compare آموزش زبان and مکالمه انگلیسی together.",
+      "Use the same region, period and search surface.",
+      "Save relative interest alongside the selected filters."
+    ],
+    "fa": "دو عبارت فارسی رو توی یه نمودار با فیلترهای یکسان ببین و میزان علاقهٔ نسبی رو یادداشت کن."
+  },
+  "trend-relative": {
+    "title": "Seasonal Spike Check",
+    "beats": [
+      "Imagine a rise in searches for school bags.",
+      "Compare equivalent periods in the same region.",
+      "Check a school calendar before interpreting the rise."
+    ],
+    "fa": "اگه جست‌وجوی کیف مدرسه بالا رفت، قبل از نتیجه‌گیری زمان باز شدن مدرسه‌ها رو هم بررسی کن."
+  },
+  "trend-pin": {
+    "title": "Planting Calendar",
+    "beats": [
+      "Compare local searches for seeds and balcony gardens.",
+      "Mark the earliest sustained lift if one appears.",
+      "Schedule a seed tray tutorial ahead of the observed peak."
+    ],
+    "fa": "اگه جست‌وجوی بذر توی منطقه بالا رفت، آموزش سینی نشا رو برای قبل از اوج علاقه آماده کن."
+  },
+  "trend-music": {
+    "title": "Which Chart Matters",
+    "beats": [
+      "Define whether the question is listening or reuse.",
+      "Choose the Shorts usage chart for a montage brief.",
+      "Log the chart period and check the supplied track."
+    ],
+    "fa": "برای تدوین مونتاژ، جدول استفاده در شورت‌ها رو ببین و فایل تحویلی رو جدا از نظر مجوز بررسی کن."
+  },
+  "anim-traditional": {
+    "title": "The Heavy Bucket",
+    "beats": [
+      "Sketch a figure reaching down and lifting a pail.",
+      "Add a crouch before the load leaves the floor.",
+      "Draw the quick change of grip with extra poses."
+    ],
+    "fa": "موقع بلند کردن سطل، زانوها اول خم می‌شن و دست با چند طراحی اضافه جای خودش رو عوض می‌کنه."
+  },
+  "anim-anime": {
+    "title": "Wind on the Roof",
+    "beats": [
+      "Hold a wide drawing of a student on a rooftop.",
+      "Animate a glance as loose pages start to lift.",
+      "Burst into action as she catches the last page."
+    ],
+    "fa": "توی قاب ثابت پشت‌بوم فقط چشم و کاغذها حرکت دارن تا لحظه‌ای که برگهٔ آخر رو می‌گیره."
+  },
+  "anim-cgi": {
+    "title": "Bridge Keeper",
+    "beats": [
+      "Block a rigged keeper pulling a lever.",
+      "Check foot contact and balance in a gray render.",
+      "Add coat motion as the bridge starts to rise."
+    ],
+    "fa": "قبل از تکون دادن پالتوی پل‌بان، توی رندر خاکستری مطمئن شو پاهاش موقع کشیدن اهرم روی زمین می‌مونن."
+  },
+  "anim-clay": {
+    "title": "Clay Beetle",
+    "beats": [
+      "Make two clay mouths for a tiny beetle.",
+      "Swap in the grin as it reaches a leaf.",
+      "Press each foot into the set at contact."
+    ],
+    "fa": "برای سوسک خمیری دو تا دهان بساز و وقتی به برگ می‌رسه، دهان خندون رو جا بزن."
+  },
+  "anim-stop": {
+    "title": "Traveling Teacups",
+    "beats": [
+      "Mark three cups under fixed lighting.",
+      "Move them in larger steps toward a tray.",
+      "Shorten the final steps into a neat row."
+    ],
+    "fa": "فنجون‌ها با فاصله‌های بزرگ به سینی می‌رسن و با حرکت ریز توی صف می‌ایستن."
+  },
+  "anim-roto": {
+    "title": "Ribbon Practice",
+    "beats": [
+      "Record a consenting dancer turning with a ribbon.",
+      "Trace the weight shift at each planted foot.",
+      "Simplify the costume while retaining the ribbon arc."
+    ],
+    "fa": "روی فیلم مجاز رقصنده جابه‌جایی وزن پا رو بکش و قوس روبان رو حفظ کن."
+  },
+  "anim-hybrid": {
+    "title": "A Desk Visitor",
+    "beats": [
+      "Film an empty desk and a cube for scale.",
+      "Animate a little paper figure behind a real mug.",
+      "Match its shadow to the mug’s shadow."
+    ],
+    "fa": "آدمک نقاشی‌شده پشت ماگ واقعی پنهان می‌شه و سایه‌ش با نور میز جوره."
+  },
+  "anim-cutout": {
+    "title": "Cardboard Conductor",
+    "beats": [
+      "Overlap paper forearms at the elbow pivots.",
+      "Turn the torso before lifting the baton.",
+      "Delay the sleeve by one small step."
+    ],
+    "fa": "رهبر ارکستر مقوایی اول می‌چرخه و آستینش کمی بعد از دست بالا میاد."
+  },
+  "anim-ink": {
+    "title": "Melting Skyline",
+    "beats": [
+      "Spread ink into a row of dark towers.",
+      "Pull the wet edges downward frame by frame.",
+      "Keep traces as the towers become reflections."
+    ],
+    "fa": "جوهر برج‌ها رو کم‌کم پایین بکش تا ردشون انعکاس توی آب بشه."
+  },
+  "anim-silhouette": {
+    "title": "The Lantern Bearer",
+    "beats": [
+      "Pose a cutout holding a lantern away from the body.",
+      "Pass behind a dark screen to change the set.",
+      "Reappear against a bright hill outline."
+    ],
+    "fa": "فانوس از بدن عروسک سایه‌ای فاصله داره و پشت پردهٔ تاریک صحنه عوض می‌شه."
+  },
+  "anim-pin": {
+    "title": "Dunes in Relief",
+    "beats": [
+      "Map a dune drawing onto a grid of pin heights.",
+      "Move a ridge beneath a fixed side light.",
+      "Inspect fine shadows in the final-size frame."
+    ],
+    "fa": "ارتفاع سوزن‌ها رو تغییر بده تا خط تپه زیر نور ثابت حرکت کنه."
+  },
+  "anim-hold": {
+    "title": "Painted Rain Shower",
+    "beats": [
+      "Block in a street under a bright sky.",
+      "Repaint reflected windows as a cloud passes.",
+      "Keep the vanishing point fixed through the storm."
+    ],
+    "fa": "با رد شدن ابر، بازتاب پنجره‌ها رو دوباره بکش و نقطهٔ گریز خیابون رو ثابت نگه دار."
+  },
+  "mg-lower": {
+    "title": "Meet the Curator",
+    "beats": [
+      "Place a long sample Persian name beside the guest.",
+      "Reveal the name before the role «موزه‌دار».",
+      "Test the same layout with a short English name."
+    ],
+    "fa": "زیر نام بلند فارسی، «موزه‌دار» رو ظاهر کن و چیدمان رو با یه نام انگلیسی کوتاه هم ببین."
+  },
+  "mg-progress": {
+    "title": "From Seed to Pot",
+    "beats": [
+      "Label the current chapter “Repotting”.",
+      "Tie the thin progress bar to that chapter’s end.",
+      "Restart it only when the watering chapter begins."
+    ],
+    "fa": "نوار پیشرفت فقط زمان بخش تعویض گلدون رو نشون می‌ده و با آبیاری از نو شروع می‌شه."
+  },
+  "mg-quote": {
+    "title": "A Line From the Interview",
+    "beats": [
+      "Place a cleared short quotation over quiet paper.",
+      "Bring the text in by complete thought groups.",
+      "Keep the speaker and date visible until the cut."
+    ],
+    "fa": "نقل‌قول مصاحبه رو عبارت‌به‌عبارت روی زمینهٔ کاغذی بیار و تاریخ و نام رو نگه دار."
+  },
+  "mg-feature": {
+    "title": "The Hidden Port",
+    "beats": [
+      "Track a recessed socket on a rotating recorder.",
+      "Draw a thin line toward clear space on the left.",
+      "Reveal the connector label after the line settles."
+    ],
+    "fa": "وقتی دستگاه می‌چرخه خط راهنما به سوکت می‌چسبه و اسمش توی فضای خالی باز می‌شه."
+  },
+  "mg-chart": {
+    "title": "Two Water Tanks",
+    "beats": [
+      "Show liters and the measurement date first.",
+      "Grow both bars from zero using actual readings.",
+      "Leave the final values beside the marked tanks."
+    ],
+    "fa": "حجم دو مخزن رو از صفر با واحد لیتر مقایسه کن و عددهای نهایی رو نگه دار."
+  },
+  "mg-line": {
+    "title": "Missing Tuesday",
+    "beats": [
+      "Plot daily temperature readings on a dated axis.",
+      "Break the line where Tuesday’s reading is absent.",
+      "Label the next verified point when it appears."
+    ],
+    "fa": "جای دمای ثبت‌نشدهٔ سه‌شنبه رو توی نمودار خالی بذار و مقدار بعدی رو مشخص کن."
+  },
+  "mg-question": {
+    "title": "Find the Verb",
+    "beats": [
+      "Show a sentence with two candidate words.",
+      "Pause while the viewer chooses.",
+      "Underline the verb and add the label «فعل»."
+    ],
+    "fa": "بین دو کلمه فرصت انتخاب بده و بعد علاوه بر خط زیر کلمه، برچسب «فعل» هم بیار."
+  },
+  "mg-map": {
+    "title": "Island Ferry",
+    "beats": [
+      "Show the verified island on a cleared regional map.",
+      "Move in toward its ferry terminal.",
+      "Settle on the dock name while preserving map credit."
+    ],
+    "fa": "روی نقشه به اسکلهٔ جزیره نزدیک شو و نام منبع رو گوشهٔ تصویر نگه دار."
+  },
+  "mg-list": {
+    "title": "Pack a Sketch Kit",
+    "beats": [
+      "List pencil, paper and eraser beside a bag.",
+      "Check off each item as it enters the bag.",
+      "Hold the completed list before closing the zip."
+    ],
+    "fa": "هر وسیله وقتی واقعاً توی کیف می‌ره تیک می‌خوره و قبل از بستن زیپ کل فهرست دیده می‌شه."
+  },
+  "mg-compare": {
+    "title": "The Pour Test",
+    "beats": [
+      "Label two pitchers above matched recordings.",
+      "Align both pours at the first drop.",
+      "Reveal measured spill amounts after both stop."
+    ],
+    "fa": "اولین قطرهٔ دو پارچ رو هم‌زمان کن و بعد از توقف مقدار آب ریخته‌شده رو نشون بده."
+  },
+  "mg-ribbon": {
+    "title": "Source on Screen",
+    "beats": [
+      "Find the exact moment a rainfall total is mentioned.",
+      "Show the report name, publisher and year underneath.",
+      "Add the full source link to the description draft."
+    ],
+    "fa": "وقتی راوی میزان بارش رو می‌گه، اسم گزارش و سالش پایین قاب بیاد."
+  },
+  "mg-end": {
+    "title": "Next Lesson Card",
+    "beats": [
+      "End a lesson with a completed practice sentence.",
+      "Show one action to open the next exercise.",
+      "Reserve clear space for the platform’s own button."
+    ],
+    "fa": "بعد از جملهٔ تمرینی فقط دعوت به تمرین بعدی رو بیار و جای دکمهٔ پلتفرم رو خالی بذار."
+  },
+  "char-sheet": {
+    "title": "The Night Postwoman",
+    "beats": [
+      "Draw a fictional courier from four directions.",
+      "Align shoulders and knees across the drawings.",
+      "Keep the satchel strap on her left shoulder."
+    ],
+    "fa": "پستچی شب رو از چهار طرف بکش و بند کیف رو همیشه روی شونهٔ چپش نگه دار."
+  },
+  "char-sil": {
+    "title": "Three Market Helpers",
+    "beats": [
+      "Pose a tall porter, a bent clerk and a quick runner.",
+      "Fill all three figures in black.",
+      "Read each silhouette while they lift a box."
+    ],
+    "fa": "سه کمک‌فروشنده رو طوری طراحی کن که موقع بلند کردن جعبه فقط از سایه قابل تشخیص باشن."
+  },
+  "char-face": {
+    "title": "An Unexpected Friend",
+    "beats": [
+      "Draw a neutral face with fixed eye spacing.",
+      "Lift one brow in doubt, then soften both eyelids.",
+      "Finish with a grin of recognition."
+    ],
+    "fa": "چهره از شک به شناختن دوست قدیمی می‌رسه ولی فاصلهٔ چشم‌ها تغییر نمی‌کنه."
+  },
+  "char-pose": {
+    "title": "The Patient Coach",
+    "beats": [
+      "Pose a coach resting beside a bench.",
+      "Shift weight to the back leg before pointing.",
+      "Let the fingertips settle after the wrist."
+    ],
+    "fa": "مربی قبل از اشاره وزنش رو روی پای عقب می‌ندازه و نوک انگشت‌ها آخر از همه آروم می‌گیرن."
+  },
+  "char-proportion": {
+    "title": "A Seat That Fits",
+    "beats": [
+      "Measure a stylized mechanic in head units.",
+      "Compare elbow height standing and seated.",
+      "Check arm length as the wrench is reached."
+    ],
+    "fa": "قد مکانیک رو با اندازهٔ سرش بسنج و توی حالت نشسته هم طول دست موقع برداشتن آچار رو چک کن."
+  },
+  "char-teacher": {
+    "title": "Where Is the Apple",
+    "beats": [
+      "Give a round bird a small teal satchel.",
+      "Raise its crest as it asks for the apple.",
+      "Keep the beak still while the learner points."
+    ],
+    "fa": "موقع سؤال کاکل پرنده بالا می‌ره و وقتی بچه دنبال سیب می‌گرده منقارش بسته می‌مونه."
+  },
+  "char-pilot": {
+    "title": "Sample Number Four",
+    "beats": [
+      "Put a blue patch on the explorer’s right glove.",
+      "Draw the sample strap across the ochre suit.",
+      "Check the patch in a reverse view of the rock pickup."
+    ],
+    "fa": "نشان آبی موقع برداشتن سنگ حتی از زاویهٔ مخالف هم روی دستکش راست بمونه."
+  },
+  "char-machine": {
+    "title": "Loose Screw Scout",
+    "beats": [
+      "Lock a little inspection robot to a broad base.",
+      "Tilt its lamp toward a rolling screw.",
+      "Bend only the second hinge for a closer look."
+    ],
+    "fa": "ربات کوچیک بدون تکون دادن پایه، چراغش رو به‌طرف پیچ قل‌خورده خم می‌کنه."
+  },
+  "char-materials": {
+    "title": "The Patched Apron",
+    "beats": [
+      "Photograph an original apron under neutral light.",
+      "Mark the patched pocket and worn lower edge.",
+      "Compare both marks indoors and in daylight."
+    ],
+    "fa": "جای وصلهٔ جیب و ساییدگی لبهٔ پیش‌بند رو توی نور روز و داخل کارگاه یکسان نگه دار."
+  },
+  "char-mouth": {
+    "title": "A Word for Dad",
+    "beats": [
+      "Draw the mouth at rest and with closed lips.",
+      "Align the two closures to a recording of «بابا».",
+      "Test the rounded pose against the vowel in «روز»."
+    ],
+    "fa": "برای «بابا» دو بار لب‌ها بسته می‌شن و برای مصوت «روز» دهان گرد می‌شه."
+  },
+  "char-acting": {
+    "title": "The Last Biscuit",
+    "beats": [
+      "Let the guest notice the last biscuit.",
+      "Pause on a small breath and a forward lean.",
+      "Reach only after checking the other guest’s face."
+    ],
+    "fa": "مهمون اول شیرینی آخر رو می‌بینه، به نفر کناری نگاه می‌کنه و بعد دست دراز می‌کنه."
+  },
+  "char-continuity": {
+    "title": "A Familiar Face",
+    "beats": [
+      "Compare the archivist in two neutral scene frames.",
+      "Check the hair part, earring and collar shape.",
+      "Correct the switched earring before the next render."
+    ],
+    "fa": "دوتا نمای آرام بایگان رو مقایسه کن و گوشواره‌ای رو که سمتش عوض شده اصلاح کن."
+  },
+  "env-courtyard": {
+    "title": "Reflected Noon",
+    "beats": [
+      "Build an arcade around a shallow rectangular pool.",
+      "Bounce rippled light onto a shaded plaster wall.",
+      "Check sun direction from the opposite corner."
+    ],
+    "fa": "موج نور حوض روی گچ دیوار سایه‌دار می‌افته و جهت آفتاب از زاویهٔ دوم هم همونه."
+  },
+  "env-ice": {
+    "title": "Path Through Ice",
+    "beats": [
+      "Mark a curving trail on a top-down sketch.",
+      "Set layered ice walls on each side.",
+      "Leave footprints leading to a thin blue opening."
+    ],
+    "fa": "مسیر رد پا بین دیوارهای لایه‌لایهٔ یخ به روزنهٔ آبی باریک می‌رسه."
+  },
+  "env-mars": {
+    "title": "A Yellow Way Home",
+    "beats": [
+      "Lay out a landing pad and shelter on volcanic rock.",
+      "Connect them with a sealed walkway.",
+      "Repeat a yellow stripe through every junction."
+    ],
+    "fa": "خط زرد از محل فرود تا پناهگاه روی همهٔ پیچ‌های راهرو ادامه پیدا می‌کنه."
+  },
+  "env-studio": {
+    "title": "Words at the Table",
+    "beats": [
+      "Put a tutor beside a warm, plain wall.",
+      "Keep only a cup and spoon on the tabletop.",
+      "Reserve wall space for «قاشق» and “spoon”."
+    ],
+    "fa": "فقط فنجون و قاشق روی میز کلاس باشه و دیوار کنار مدرس برای دو زبان خالی بمونه."
+  },
+  "env-bazaar": {
+    "title": "Following the Blue Arch",
+    "beats": [
+      "Sketch a market lane with two turning points.",
+      "Alternate bright stalls with covered passages.",
+      "Return to a blue arch to orient the viewer."
+    ],
+    "fa": "بعد از هر پیچ بازار، طاق آبی کمک می‌کنه مسیر رو گم نکنیم."
+  },
+  "env-night": {
+    "title": "Through the Carriage Glass",
+    "beats": [
+      "Map the route past a lit platform.",
+      "Move near posts faster than the distant skyline.",
+      "Check the direction of sliding glass reflections."
+    ],
+    "fa": "تیرهای نزدیک سکو از آسمون‌خراش‌های دور تندتر می‌گذرن و انعکاس شیشه هم‌جهته."
+  },
+  "env-ocean": {
+    "title": "The Lost Anchor",
+    "beats": [
+      "Place a bright water surface above a dark seabed.",
+      "Reduce contrast around the distant anchor.",
+      "Drift suspended sand past a familiar diving fin."
+    ],
+    "fa": "شن معلق کنار بالهٔ غواص می‌گذره و لنگر ته آب از دور کم‌رنگه."
+  },
+  "env-forest": {
+    "title": "A World Below Ferns",
+    "beats": [
+      "Set the camera level with a bead of dew.",
+      "Layer fern stems behind a broad foreground leaf.",
+      "Let one gust move the canopy shadows together."
+    ],
+    "fa": "از ارتفاع قطرهٔ شبنم ببینیم سایهٔ سرخس‌ها با یه وزش باد حرکت می‌کنه."
+  },
+  "env-cabin": {
+    "title": "The Luthier’s Bench",
+    "beats": [
+      "Position the workbench beside the widest window.",
+      "Put worn tools within arm’s reach.",
+      "Hang an unfinished instrument above the bench."
+    ],
+    "fa": "کنار پنجره میز سازنده رو بچین و ساز نیمه‌کاره رو بالای ابزارهای ساییده آویزون کن."
+  },
+  "env-cutaway": {
+    "title": "Neighbors at Noon",
+    "beats": [
+      "Open the front wall of a three-story miniature.",
+      "Connect differently colored rooms by one staircase.",
+      "Follow a parcel upward as each neighbor opens a door."
+    ],
+    "fa": "جعبه از راه‌پلهٔ مشترک بالا می‌ره و همسایه‌ها توی اتاق‌های رنگی در رو باز می‌کنن."
+  },
+  "env-dream": {
+    "title": "The Door Again",
+    "beats": [
+      "Draw a red door at the foot of a library stair.",
+      "Return to the same door after a full climb.",
+      "Shrink the shelves around it on the next visit."
+    ],
+    "fa": "پله‌ها دوباره به در قرمز می‌رسن ولی این دفعه قفسه‌ها خیلی کوچیک‌تر شدن."
+  },
+  "env-pano": {
+    "title": "Endless Boardwalk",
+    "beats": [
+      "Place fencing, shops and hills on separate layers.",
+      "Match the first and last fence posts precisely.",
+      "Scroll twice to catch any seam in the distant hills."
+    ],
+    "fa": "حصار اول و آخر مسیر باید جفت بشن و بعد از دو دور هنوز درز تپه‌ها پیدا نباشه."
+  },
+  "cine-establish": {
+    "title": "Cross the Terminal",
+    "beats": [
+      "Frame the arrival door and far luggage belt together.",
+      "Let a traveler walk halfway across the hall.",
+      "Cut closer when the first suitcase appears."
+    ],
+    "fa": "در ورودی و نوار چمدون توی یه قابن و با رسیدن اولین کیف نمای نزدیک میاد."
+  },
+  "cine-medium": {
+    "title": "A Tale in Two Hands",
+    "beats": [
+      "Frame a storyteller from the waist up.",
+      "Leave room for both hands to show a fish’s size.",
+      "Keep a background lamp away from the face."
+    ],
+    "fa": "راوی اندازهٔ ماهی رو با دست‌هاش نشون می‌ده و هیچ انگشتی از کادر بیرون نمی‌زنه."
+  },
+  "cine-close": {
+    "title": "After the News",
+    "beats": [
+      "Focus on the listener’s nearer eye.",
+      "Hold through the last words of the announcement.",
+      "Keep filming until the smallest smile appears."
+    ],
+    "fa": "با تموم شدن خبر کات نزن و صبر کن اولین نشونهٔ لبخند پیدا بشه."
+  },
+  "cine-extreme": {
+    "title": "The Wrong Key",
+    "beats": [
+      "Show the lock beside a ring of brass keys.",
+      "Isolate a tiny missing tooth on one key.",
+      "Return to the matching gap in the lock diagram."
+    ],
+    "fa": "اول جای کلیدها رو نشون بده و بعد دندونهٔ شکسته رو از نزدیک ببینیم."
+  },
+  "cine-shoulder": {
+    "title": "Across the Cutting Table",
+    "beats": [
+      "Frame a tailor over the customer’s shoulder.",
+      "Keep both cameras on one side of the table axis.",
+      "Match the eyeline when the customer replies."
+    ],
+    "fa": "توی برگشت از خیاط به مشتری خط نگاه رو نگه دار و از محور میز رد نشو."
+  },
+  "cine-pov": {
+    "title": "Who Left the Light On",
+    "beats": [
+      "Show the caretaker glancing up a staircase.",
+      "Cut to the lit room from the caretaker’s eye height.",
+      "Return to the hand pausing on the banister."
+    ],
+    "fa": "اتاق روشن رو از قد چشم سرایدار ببینیم و بعد دستش رو که روی نرده مکث کرده."
+  },
+  "cine-two": {
+    "title": "Sharing the Bench",
+    "beats": [
+      "Seat two strangers at opposite ends of a bench.",
+      "Keep both visible as one offers an umbrella.",
+      "Cut close only when the second person accepts."
+    ],
+    "fa": "هر دو نفر تا لحظهٔ قبول کردن چتر توی نمای دونفره می‌مونن."
+  },
+  "cine-overhead": {
+    "title": "The First Fold",
+    "beats": [
+      "Align the camera parallel to a square of paper.",
+      "Mark the top corner and leave both hands visible.",
+      "Fold toward the mark without rotating the view."
+    ],
+    "fa": "از بالا گوشهٔ کاغذ رو علامت بزن و بدون چرخوندن تصویر تا بزن."
+  },
+  "cine-low": {
+    "title": "The Giant Suitcase",
+    "beats": [
+      "Lower the lens just above the station floor.",
+      "Let a suitcase rise past the platform horizon.",
+      "Keep a nearby shoe in frame to reveal its scale."
+    ],
+    "fa": "چمدون از کف سکو خیلی بزرگ به نظر میاد ولی کفش کنارش اندازهٔ واقعی رو معلوم می‌کنه."
+  },
+  "cine-high": {
+    "title": "One Way Through",
+    "beats": [
+      "Look down on a walker in a hedge maze.",
+      "Show the dead end and the remaining passage.",
+      "Move closer after the walker turns around."
+    ],
+    "fa": "از بالا بن‌بست و راه باز رو با هم ببینیم و بعد از برگشتن رهگذر نزدیک بشیم."
+  },
+  "cine-deep": {
+    "title": "Bakery at Three Depths",
+    "beats": [
+      "Place a tray, a waiter and an oven in three planes.",
+      "Move the tray first, then let the waiter turn.",
+      "Open the distant oven only after the turn."
+    ],
+    "fa": "اول سینی نزدیک حرکت می‌کنه، بعد پیشخدمت می‌چرخه و آخر در فر دور باز می‌شه."
+  },
+  "cine-long": {
+    "title": "Houses on the Hill",
+    "beats": [
+      "Frame a cyclist near low hillside houses.",
+      "Back up and use a longer lens to match rider size.",
+      "Compare how tightly the houses stack behind her."
+    ],
+    "fa": "با دور شدن دوربین و لنز بلندتر، خونه‌ها پشت دوچرخه‌سوار فشرده‌تر دیده می‌شن."
+  },
+  "cam-pan": {
+    "title": "The Source of the Whistle",
+    "beats": [
+      "Start on a keeper turning toward a sound.",
+      "Pan smoothly along the fence in that direction.",
+      "Settle on a kettle by the open window."
+    ],
+    "fa": "نگاه نگهبان رو کنار حصار دنبال کن تا کتری سوت‌کش کنار پنجره پیدا بشه."
+  },
+  "cam-tilt": {
+    "title": "From Rope to Bell",
+    "beats": [
+      "Frame a thick rope near a stone floor.",
+      "Rotate upward along it from a fixed tripod.",
+      "Stop with a little space above the hanging bell."
+    ],
+    "fa": "از طناب نزدیک کف سنگی شروع کن و بدون جابه‌جایی پایه تا ناقوس بالا برو."
+  },
+  "cam-track": {
+    "title": "Along the Colonnade",
+    "beats": [
+      "Match the pace of a walker in profile.",
+      "Pass behind columns at a steady distance.",
+      "Keep the eyes level as daylight returns."
+    ],
+    "fa": "کنار رهگذر با سرعت خودش حرکت کن تا ستون‌ها از جلو رد بشن و چشم‌ها هم‌سطح بمونن."
+  },
+  "cam-dolly": {
+    "title": "Recognition at the Counter",
+    "beats": [
+      "Start across from a clerk reading a note.",
+      "Move the camera forward as the clerk looks up.",
+      "Keep the eyes sharp while shelves shift behind."
+    ],
+    "fa": "موقع بالا آوردن سر فروشنده، دوربین واقعاً جلو میاد و قفسه‌های پشتش جابه‌جا دیده می‌شن."
+  },
+  "cam-retreat": {
+    "title": "A Table for Forty",
+    "beats": [
+      "Open close on a carefully placed spoon.",
+      "Travel backward along a row of plates.",
+      "Come to rest on a full banquet hall."
+    ],
+    "fa": "از یه قاشق عقب برو تا معلوم بشه سفره برای یه سالن مهمون چیده شده."
+  },
+  "cam-arc": {
+    "title": "Partners in Profile",
+    "beats": [
+      "Begin with two speakers almost overlapping.",
+      "Arc around them as the conversation changes.",
+      "End with two separate profiles facing each other."
+    ],
+    "fa": "دوربین دور دو همکار می‌چرخه تا از دو چهرهٔ روی هم به دو نیمرخ جدا برسیم."
+  },
+  "cam-jib": {
+    "title": "Parade in the Square",
+    "beats": [
+      "Begin beside one marcher in a red coat.",
+      "Raise the virtual camera toward the clock tower.",
+      "Reveal the group making a spiral in the square."
+    ],
+    "fa": "از کنار یه نفر بالا برو تا مارپیچ جمعیت دور برج ساعت معلوم بشه."
+  },
+  "cam-hand": {
+    "title": "Inside the Rehearsal",
+    "beats": [
+      "Follow a violin maker entering the workshop.",
+      "Let each breath produce only a small sway.",
+      "Steady the framing during the delicate repair."
+    ],
+    "fa": "توی ورود به کارگاه تکون مختصر بمونه ولی موقع تعمیر ظریف ساز قاب آروم باشه."
+  },
+  "cam-lead": {
+    "title": "Walk and Explain",
+    "beats": [
+      "Rehearse a clear route ahead of a museum guide.",
+      "Match the guide’s pace from the front.",
+      "Leave room for a glance toward the exhibit."
+    ],
+    "fa": "روبروی راهنما هم‌سرعتش برو و سمت نگاهش برای دیدن ویترین جا بذار."
+  },
+  "cam-dollyzoom": {
+    "title": "An Endless Hallway",
+    "beats": [
+      "Center a character at a corridor’s far end.",
+      "Dolly forward while widening the lens.",
+      "Match face size as the corridor seems to stretch."
+    ],
+    "fa": "هم‌زمان با جلو رفتن دوربین زاویه رو باز کن تا صورت ثابت بمونه و راهرو کش بیاد."
+  },
+  "cam-locked": {
+    "title": "After the Last Guest",
+    "beats": [
+      "Lock on a coat stand beside an open doorway.",
+      "Let the last guest enter and take a scarf.",
+      "Stay on the empty hallway after the exit."
+    ],
+    "fa": "بعد از برداشتن شال و رفتن مهمون، راهروی خالی رو چند لحظه نگه دار."
+  },
+  "cam-roll": {
+    "title": "Turning the Boat",
+    "beats": [
+      "Introduce a slight virtual roll during a turn.",
+      "Level the horizon when the sailor regains balance.",
+      "Keep a second version with a fixed horizon."
+    ],
+    "fa": "موقع پیچیدن قایق قاب کمی مایل می‌شه و با برگشتن تعادل ملوان دوباره صاف می‌شه."
+  },
+  "light-three": {
+    "title": "Portrait of a Weaver",
+    "beats": [
+      "Place a soft key above and beside the weaver.",
+      "Bounce weaker fill onto the opposite cheek.",
+      "Use a backlight to separate hair from dark yarn."
+    ],
+    "fa": "نور اصلی از کنار میاد، سمت دیگه کمی روشن می‌شه و نور پشت موها رو از کلاف تیره جدا می‌کنه."
+  },
+  "light-window": {
+    "title": "By the Kitchen Window",
+    "beats": [
+      "Angle a seated guest toward a broad window.",
+      "Return a little light with a pale card.",
+      "Save a reference frame for the afternoon pickup."
+    ],
+    "fa": "کنار پنجره با مقوای روشن کمی نور برگردون و برای برداشت عصر یه قاب مرجع بگیر."
+  },
+  "light-rembrandt": {
+    "title": "The Letter Reader",
+    "beats": [
+      "Raise a soft side key over a reader’s face.",
+      "Find the small bright shape under the far eye.",
+      "Retain a catchlight as the reader looks down."
+    ],
+    "fa": "مثلث نور رو زیر چشم دورتر پیدا کن و وقتی نگاه روی نامه می‌افته برق چشم رو نگه دار."
+  },
+  "light-split": {
+    "title": "Two Sides of a Decision",
+    "beats": [
+      "Place a single light beside the actor’s chair.",
+      "Stop its spill from reaching the back wall.",
+      "Keep a hint of detail in the shaded eye."
+    ],
+    "fa": "با یه نور کناری نصف صورت توی سایه می‌ره ولی چشم اون سمت هنوز پیداست."
+  },
+  "light-high": {
+    "title": "White on White",
+    "beats": [
+      "Set a porcelain teapot against pale cloth.",
+      "Use broad fill while keeping a shadow under the lid.",
+      "Check detail in the brightest glaze."
+    ],
+    "fa": "روی پارچهٔ سفید، سایهٔ زیر در قوری و بافت لعاب رو توی نور روشن حفظ کن."
+  },
+  "light-rim": {
+    "title": "Edge of a Bicycle",
+    "beats": [
+      "Hide a narrow source behind a dark bicycle.",
+      "Keep the lens clear of the direct beam.",
+      "Add a touch of fill to reveal the chain."
+    ],
+    "fa": "نور پشت فقط لبهٔ چرخ‌ها رو خط می‌ندازه و یه نور کم زنجیر رو معلوم می‌کنه."
+  },
+  "light-practical": {
+    "title": "The Desk Lamp Illusion",
+    "beats": [
+      "Leave a small reading lamp in the shot.",
+      "Match an unseen key to its warm downward angle.",
+      "Dim the competing fixture in the hallway."
+    ],
+    "fa": "چراغ مطالعه توی قابه و نور پنهان هم از همون سمت و با همون گرما روی کتاب می‌افته."
+  },
+  "light-grazing": {
+    "title": "Woven Threads",
+    "beats": [
+      "Skim a small light over rough linen.",
+      "Rotate the cloth until each thread casts a shadow.",
+      "Protect detail on the brightest ridges."
+    ],
+    "fa": "پارچهٔ کتان رو زیر نور مماس بچرخون تا سایهٔ تار و پودش دیده بشه."
+  },
+  "light-negative": {
+    "title": "A Quieter Reflection",
+    "beats": [
+      "Hold a portrait setup in a bright white room.",
+      "Move a dark panel just outside the cheek line.",
+      "Compare both takes at identical exposure."
+    ],
+    "fa": "توی اتاق سفید مقوای تیره رو کنار صورت بگیر و دو برداشت رو با نوردهی برابر مقایسه کن."
+  },
+  "light-gel": {
+    "title": "Ceramic Studio at Night",
+    "beats": [
+      "Keep the maker’s key light neutral.",
+      "Wash the back wall blue and edge the wheel in amber.",
+      "Review skin tone beside the colored background."
+    ],
+    "fa": "دیوار رو آبی و لبهٔ چرخ رو کهربایی کن ولی نور صورت استادکار خنثی بمونه."
+  },
+  "light-dusk": {
+    "title": "Last Open Shop",
+    "beats": [
+      "Set exposure for detail in the evening sky.",
+      "Balance the shopkeeper against a warm front window.",
+      "Film the wide exterior before daylight fades."
+    ],
+    "fa": "نمای باز مغازه رو تا هنوز آسمون آبیه بگیر و صورت فروشنده رو با نور گرم ویترین بسنج."
+  },
+  "light-sim": {
+    "title": "Passing Headlights",
+    "beats": [
+      "Move a broad virtual light over the bedroom wall.",
+      "Let curtain folds block parts of the beam.",
+      "Match the sweep in the bedside mirror."
+    ],
+    "fa": "نور ماشین از لای چین پرده می‌گذره و همون حرکت توی آینهٔ کنار تخت دیده می‌شه."
+  },
+  "cap-fa": {
+    "title": "A Persian Question",
+    "beats": [
+      "Set «می‌خوای فردا بریم؟» as one RTL sentence.",
+      "Keep the half-space inside می‌خوای intact.",
+      "Verify the question mark in the rendered clip."
+    ],
+    "fa": "توی «می‌خوای فردا بریم؟» هم نیم‌فاصله رو نگه دار و هم جای علامت سؤال رو بعد از خروجی ببین."
+  },
+  "cap-dual": {
+    "title": "At Counter Seven",
+    "beats": [
+      "Put “Is this counter 7?” on its own English line.",
+      "Place «اینجا باجهٔ شمارهٔ ۷ هست؟» below in RTL.",
+      "Verify the numeral and both question marks."
+    ],
+    "fa": "زیر سؤال انگلیسی بنویس «اینجا باجهٔ شمارهٔ ۷ هست؟» و جای عدد و علامت سؤال رو بررسی کن."
+  },
+  "cap-words": {
+    "title": "Just One More",
+    "beats": [
+      "Keep “One more try” visible while the learner speaks.",
+      "Move a small backing block to each spoken word.",
+      "Make the stressed word bolder without reflow."
+    ],
+    "fa": "زمینهٔ رنگی با هر کلمهٔ گفته‌شده جلو می‌ره ولی جای عبارت «یه بار دیگه» ثابت می‌مونه."
+  },
+  "cap-label": {
+    "title": "At the Back Door",
+    "beats": [
+      "Identify the unseen neighbor calling outside.",
+      "Caption the knock just before the answer.",
+      "Change the label when the tenant responds."
+    ],
+    "fa": "قبل از جواب ساکن، صدای در زدن و اسم همسایهٔ بیرون قاب رو توی زیرنویس بیار."
+  },
+  "cap-box": {
+    "title": "Across Fresh Snow",
+    "beats": [
+      "Back the guide’s words with an opaque charcoal panel.",
+      "Check the contrast against the actual panel color.",
+      "Watch the exported text over snow and dark rocks."
+    ],
+    "fa": "حرف راهنما روی نوار زغالی، هم روی برف و هم روی صخرهٔ تیره، واضح دیده می‌شه."
+  },
+  "cap-block": {
+    "title": "Two Clues",
+    "beats": [
+      "Display “Behind the chair” through the first pause.",
+      "Replace it with “under the old carpet”.",
+      "Hold the longer phrase until the carpet lifts."
+    ],
+    "fa": "اول «پشت صندلی» و بعد «زیر فرش قدیمی» رو بیار و عبارت دوم رو تا بلند شدن فرش نگه دار."
+  },
+  "cap-outline": {
+    "title": "Fast Green Field",
+    "beats": [
+      "Outline white commentary over the grass.",
+      "Inspect the lettering against moving white jerseys.",
+      "Use a dark panel if any letters disappear."
+    ],
+    "fa": "لبهٔ نوشتهٔ سفید رو روی لباس سفید بازیکن‌ها ببین و اگه گم شد زمینهٔ تیره بذار."
+  },
+  "cap-quiet": {
+    "title": "Letters From Port",
+    "beats": [
+      "Break the translation into two balanced lines.",
+      "Hold each cue for its spoken phrase.",
+      "Raise the full cue above a dated archive credit."
+    ],
+    "fa": "زیرنویس دوخطی رو یکجا بالاتر ببر تا تاریخ و منبع تصویر بندر پوشیده نشن."
+  },
+  "cap-access": {
+    "title": "Beyond the Curtain",
+    "beats": [
+      "Caption a soft rustle behind the curtain.",
+      "Identify its direction without naming the cause.",
+      "Name the kitten only after it becomes visible."
+    ],
+    "fa": "اول بنویس «خش‌خش از پشت پرده» و اسم گربه رو تا وقتی دیده نشده لو نده."
+  },
+  "cap-dialogue": {
+    "title": "An Overlapping Hello",
+    "beats": [
+      "Assign Mina and Reza short written identifiers.",
+      "Separate their simultaneous greetings onto two lines.",
+      "Review the order with the sound muted."
+    ],
+    "fa": "سلام هم‌زمان مینا و رضا رو با اسم هر کدوم روی دو خط جدا بذار."
+  },
+  "cap-inset": {
+    "title": "One Menu at a Time",
+    "beats": [
+      "Reserve a lower strip outside the screen capture.",
+      "Keep “Save As” exactly as shown in the menu.",
+      "Check that the cursor never crosses the caption."
+    ],
+    "fa": "زیرنویس رو بیرون ضبط صفحه نگه دار تا اسم گزینهٔ Save As و خود نشانگر واضح بمونن."
+  },
+  "cap-note": {
+    "title": "A Stress Shift",
+    "beats": [
+      "Play the noun “record” in a short sentence.",
+      "Underline the first syllable as it is stressed.",
+      "Remove the underline for the second listen."
+    ],
+    "fa": "بار اول زیر هجای اول اسم record خط بکش و بار دوم اجازه بده زبان‌آموز خودش تکیه رو بشنوه."
+  },
+  "fxcut-shape": {
+    "title": "The Round Departure",
+    "beats": [
+      "Center a round clock above a station entrance.",
+      "Match a train wheel to its diameter and position.",
+      "Cut as the wheel starts to turn."
+    ],
+    "fa": "از ساعت گرد ایستگاه به چرخ قطار هم‌اندازه‌اش بپر و حرکت رو شروع کن."
+  },
+  "fxcut-motion": {
+    "title": "Basket Handoff",
+    "beats": [
+      "Mark where two hands meet around a basket.",
+      "Match that grip in the reverse angle.",
+      "Cut midway through the lift and check direction."
+    ],
+    "fa": "وسط بلند شدن سبد زاویه رو عوض کن و جای انگشت‌های دو نفر رو ثابت نگه دار."
+  },
+  "fxcut-blur": {
+    "title": "Two Busy Kitchens",
+    "beats": [
+      "End a café shot with a quick rightward pan.",
+      "Begin a home kitchen shot at matching speed.",
+      "Cut in the blur and hold on the new stove."
+    ],
+    "fa": "وسط تاری حرکت به راست از آشپزخونهٔ کافه به خونه برو و روی اجاق مکث کن."
+  },
+  "fxcut-foreground": {
+    "title": "Through the Crowd",
+    "beats": [
+      "Let a dark backpack pass close to the camera.",
+      "Use its moving edge to hide a location change.",
+      "Match the edge softness on the next street."
+    ],
+    "fa": "لبهٔ کوله‌پشتی جلوی دوربین، عوض شدن خیابون رو پنهان می‌کنه."
+  },
+  "fxcut-dark": {
+    "title": "Beneath the Arch",
+    "beats": [
+      "Follow a bicycle into a dark tunnel.",
+      "Cut at the deepest shadow to a shaded courtyard.",
+      "Carry the wheel sound back into daylight."
+    ],
+    "fa": "توی تاریک‌ترین نقطهٔ تونل به حیاط سایه‌دار کات بزن و صدای چرخ رو ادامه بده."
+  },
+  "fxcut-cutaway": {
+    "title": "A Shorter Wait",
+    "beats": [
+      "Show a traveler settling beside a window.",
+      "Cut to the departure board changing.",
+      "Return when the traveler stands with a bag."
+    ],
+    "fa": "تغییر تابلو زمان انتظار رو کوتاه می‌کنه و وقتی برمی‌گردیم مسافر آمادهٔ رفتنه."
+  },
+  "fxcut-match-audio": {
+    "title": "From Rain to Applause",
+    "beats": [
+      "Isolate cleared rain taps on a metal roof.",
+      "Blend them into audience claps over the picture cut.",
+      "Reveal the theater before the applause ends."
+    ],
+    "fa": "ضربه‌های بارون روی سقف آروم تبدیل به تشویق می‌شن و سالن تئاتر دیده می‌شه."
+  },
+  "fxcut-reflect": {
+    "title": "Shopfront Passage",
+    "beats": [
+      "Move toward a street reflected in shop glass.",
+      "Fill the view with the reflected bicycle.",
+      "Cut outside and check the direction of travel."
+    ],
+    "fa": "توی بازتاب ویترین به دوچرخه نزدیک شو و توی نمای خیابون جهت حرکتش رو چک کن."
+  },
+  "fxcut-iris": {
+    "title": "A Button Opens the Room",
+    "beats": [
+      "Start a circular reveal on a bright coat button.",
+      "Expand the opening beyond the corner of the frame.",
+      "Begin the fitting scene once the full room is visible."
+    ],
+    "fa": "دایره از دکمهٔ پالتو باز می‌شه و بعد از دیده شدن اتاق، پرو شروع می‌شه."
+  },
+  "fxcut-tilt": {
+    "title": "Across the Bay",
+    "beats": [
+      "Tilt from a lighthouse up to pale clouds.",
+      "Match a second cloud shot from the opposite shore.",
+      "Tilt down to the pier and identify the new location."
+    ],
+    "fa": "از فانوس به ابرها برو و وقتی دوربین پایین میاد اسکلهٔ ساحل مقابل رو معرفی کن."
+  },
+  "fxcut-page": {
+    "title": "From Flour to Fire",
+    "beats": [
+      "Cover a mixing bowl with a warm flat panel.",
+      "Hold the chapter name “Into the Oven”.",
+      "Slide the panel away to reveal the hot tray."
+    ],
+    "fa": "کارت «داخل فر» روی کاسه میاد و بعد با کنار رفتنش سینی داغ رو می‌بینیم."
+  },
+  "fxcut-freeze": {
+    "title": "The Catch Explained",
+    "beats": [
+      "Pause a closing latch just before it locks.",
+      "Identify the hook and spring with two labels.",
+      "Continue from the very next frame."
+    ],
+    "fa": "لحظهٔ قبل از چفت شدن رو نگه دار، قلاب و فنر رو معرفی کن و از فریم بعد ادامه بده."
+  },
+  "vfx-green": {
+    "title": "Wind in the Hair",
+    "beats": [
+      "Key an evenly lit portrait over a new garden plate.",
+      "Refine the hair separately from the solid torso.",
+      "Review green spill against both bright and dark leaves."
+    ],
+    "fa": "دور موهای در حال حرکت رو جدا تنظیم کن و سبزی اضافه رو روی برگ روشن و تیره بررسی کن."
+  },
+  "vfx-roto": {
+    "title": "A Sleeve in Front",
+    "beats": [
+      "Mask the moving hand and sleeve separately.",
+      "Key their outlines when the wrist turns.",
+      "Check the blurred cuff against the inserted sign."
+    ],
+    "fa": "برای دست و آستین دو ماسک بذار تا لبهٔ سرآستین روی تابلوی اضافه‌شده طبیعی بمونه."
+  },
+  "vfx-camera": {
+    "title": "The Digital Plinth",
+    "beats": [
+      "Track fixed points across a moving gallery shot.",
+      "Solve the floor plane and place a test cube.",
+      "Replace it with a pedestal after checking for slip."
+    ],
+    "fa": "اول مکعب آزمایشی رو روی کف گالری بذار و اگه نلغزید پایهٔ مجسمه رو جاش بیار."
+  },
+  "vfx-screen": {
+    "title": "Kitchen Timer App",
+    "beats": [
+      "Track all four corners of a phone in a cook’s hand.",
+      "Insert a demo timer with fictional data.",
+      "Return the finger occlusion and window reflection."
+    ],
+    "fa": "تایمر نمونه رو روی صفحهٔ گوشی جا بده و بازتاب پنجره و انگشت آشپز رو برگردون."
+  },
+  "vfx-contact": {
+    "title": "A Cup on the Bench",
+    "beats": [
+      "Add a digital cup to a filmed wooden bench.",
+      "Darken the narrow contact at its base.",
+      "Soften the longer shadow away from the cup."
+    ],
+    "fa": "سایهٔ چسبیده به ته فنجون رو تیره کن و هرچی دورتر می‌ره نرم‌ترش کن."
+  },
+  "vfx-dust": {
+    "title": "The Projector Beam",
+    "beats": [
+      "Restrict tiny dust particles to a narrow beam.",
+      "Let the nearest flecks fall out of focus.",
+      "Mask them behind the audience silhouettes."
+    ],
+    "fa": "ذرات فقط توی نور پروژکتور دیده می‌شن و از جلوی سر تماشاچی‌ها رد نمی‌شن."
+  },
+  "vfx-cloth": {
+    "title": "Scarf at a Turn",
+    "beats": [
+      "Pin a simulated scarf loosely at the collar.",
+      "Use the shoulders as collision surfaces.",
+      "Inspect the trailing end when the wearer turns back."
+    ],
+    "fa": "شال به یقه وصله و وقتی شخصیت برمی‌گرده انتهاش با کمی تأخیر از روی شونه رد می‌شه."
+  },
+  "vfx-fluid": {
+    "title": "The Falling Pebble",
+    "beats": [
+      "Set the water level inside a shallow virtual bowl.",
+      "Drop a pebble proxy through the surface.",
+      "Check the returning ripple against the bowl wall."
+    ],
+    "fa": "بعد از افتادن سنگریزه توی کاسه، موج برگشتی از دیواره رو هم بررسی کن."
+  },
+  "vfx-fog": {
+    "title": "Faraway Bridges",
+    "beats": [
+      "Separate three bridges into depth layers.",
+      "Reduce contrast most on the farthest span.",
+      "Look for halos around the nearest cables."
+    ],
+    "fa": "پل دور رو توی مه کم‌رنگ کن ولی دور کابل‌های پل نزدیک هاله نمونه."
+  },
+  "vfx-extension": {
+    "title": "One More Floor",
+    "beats": [
+      "Find the horizon in a photographed fictional station.",
+      "Extend the upper row of arches along the same grid.",
+      "Match haze and grain across the dividing line."
+    ],
+    "fa": "یه ردیف طاق به ایستگاه خیالی اضافه کن و بافت تصویر رو دو طرف مرز یکدست نگه دار."
+  },
+  "vfx-clean": {
+    "title": "A Stand in the Corner",
+    "beats": [
+      "Identify a light stand in a staged scene.",
+      "Track a matching clean wall plate over it.",
+      "Restore the actor’s hand as it crosses the wall."
+    ],
+    "fa": "پایهٔ نور رو با تصویر دیوار خالی بپوشون و دست بازیگر رو موقع رد شدن برگردون."
+  },
+  "vfx-glow": {
+    "title": "Lantern in the Rain",
+    "beats": [
+      "Isolate the glowing center of a street lantern.",
+      "Blend a soft copy around its edge.",
+      "Keep the metal grille and captions sharply visible."
+    ],
+    "fa": "فقط اطراف نور فانوس هاله بذار تا شبکهٔ فلزی و زیرنویس واضح بمونن."
+  },
+  "story-goal": {
+    "title": "Across the Closed Bridge",
+    "beats": [
+      "Give a courier a package due across the river.",
+      "Reveal a barred footbridge at the end of the lane.",
+      "Follow the decision to board the ferry instead."
+    ],
+    "fa": "پیک با بسته به پل بسته می‌رسه و تصمیم می‌گیره با قایق به اون‌طرف بره."
+  },
+  "story-investigate": {
+    "title": "Why the Floor Is Wet",
+    "beats": [
+      "Ask whether water came from the roof or a plant pot.",
+      "Compare the wet trail with both possible sources.",
+      "Show the leaking saucer and note any uncertainty."
+    ],
+    "fa": "رد آب کف اتاق رو از گلدون تا سقف بررسی کن و نشتی زیرگلدونی رو نشون بده."
+  },
+  "story-reverse": {
+    "title": "A Print Worth Keeping",
+    "beats": [
+      "Open on a crisp two-color print.",
+      "Show the misaligned first test and paper guides.",
+      "Repeat the print with one corner fixed."
+    ],
+    "fa": "اول چاپ تمیز رو ببینیم و بعد بفهمیم ثابت کردن یه گوشه چطور رنگ‌ها رو هم‌ردیف کرد."
+  },
+  "story-clock": {
+    "title": "Last Ferry Home",
+    "beats": [
+      "Show the actual sailing time on the pier board.",
+      "Update the clock only when a route is blocked.",
+      "Show whether the traveler boards in time."
+    ],
+    "fa": "زمان واقعی حرکت قایق رو نشون بده و با بسته شدن مسیر معلوم کن مسافر هنوز فرصت داره یا نه."
+  },
+  "story-lesson": {
+    "title": "Ask for Directions",
+    "beats": [
+      "Invite the viewer to ask for a train station.",
+      "Model “How do I get to the station?”",
+      "Retry the question with “library” as the destination."
+    ],
+    "fa": "اول راه ایستگاه رو بپرس و دفعهٔ دوم از بیننده بخواه کتابخونه رو جایگزین کنه."
+  },
+  "story-two": {
+    "title": "The Same Rainstorm",
+    "beats": [
+      "Follow a gardener watching the first raindrops.",
+      "Cut to a market seller protecting paper goods.",
+      "Return to the puddle between both locations."
+    ],
+    "fa": "برای باغبون بارون خوش‌خبره و برای فروشندهٔ کاغذ دردسره، هر دو رو به یه چالهٔ آب وصل کن."
+  },
+  "story-journey": {
+    "title": "Back to the Easel",
+    "beats": [
+      "Begin at a clean easel facing a blank wall.",
+      "Follow the artist gathering sketches outdoors.",
+      "Return to the same angle with the wall full of ideas."
+    ],
+    "fa": "بعد از طراحی بیرون، همون سه‌پایه رو این بار کنار دیوار پر از طرح ببینیم."
+  },
+  "story-reveal": {
+    "title": "The Giant Spiral",
+    "beats": [
+      "Frame an unfamiliar spiral of shiny steel.",
+      "Leave one wooden shaving in the corner as a clue.",
+      "Widen to reveal a hand pencil sharpener."
+    ],
+    "fa": "تراشهٔ چوب گوشهٔ تصویر یه سرنخه و با باز شدن قاب مدادتراش رو می‌بینیم."
+  },
+  "story-case": {
+    "title": "Does a Label Help",
+    "beats": [
+      "Time a search through unmarked storage bins.",
+      "Add labels and repeat with a comparable task.",
+      "Report both times and the possible practice effect."
+    ],
+    "fa": "زمان پیدا کردن وسیله رو با برچسب و بدون برچسب بسنج و اثر آشنایی قبلی رو هم بگو."
+  },
+  "story-scales": {
+    "title": "From Button to Building",
+    "beats": [
+      "Measure a coat button beside a ruler.",
+      "Compare it with a doorway, then the whole façade.",
+      "End back on the button with dimensions visible."
+    ],
+    "fa": "از اندازهٔ دکمه به در و بعد کل ساختمون برس و آخر با خط‌کش به دکمه برگرد."
+  },
+  "story-motif": {
+    "title": "The Green Thread",
+    "beats": [
+      "Show green thread mending a worn sleeve.",
+      "Use the same thread to mark a shared pattern.",
+      "End on matching stitches across two generations."
+    ],
+    "fa": "نخ سبز از آستین قدیمی به الگوی مشترک می‌رسه و آخر روی لباس دو نسل دیده می‌شه."
+  },
+  "story-process": {
+    "title": "A Wobbly Table",
+    "beats": [
+      "Show a finished table rocking on the shop floor.",
+      "Identify a short leg against a flat reference.",
+      "Fit a small shim and repeat the same test."
+    ],
+    "fa": "کوتاهی یه پایه رو روی سطح صاف پیدا کن و با یه لایی دوباره لق زدن میز رو امتحان کن."
+  },
+  "comp-thirds": {
+    "title": "Watching the Balloons",
+    "beats": [
+      "Place a child’s eyes near the upper-left third.",
+      "Leave room to the right for the rising balloons.",
+      "Test the sightline in a portrait crop."
+    ],
+    "fa": "چشم‌ها نزدیک یک‌سوم چپ باشن و توی برش عمودی هم برای بادکنک‌های سمت راست جا بمونه."
+  },
+  "comp-center": {
+    "title": "Crossing the Courtyard",
+    "beats": [
+      "Center both sides of an arched courtyard.",
+      "Straighten the columns along the frame edges.",
+      "Let one cyclist cross the central axis."
+    ],
+    "fa": "تقارن طاق‌ها و ستون‌ها رو یه دوچرخه‌سوار که از وسط رد می‌شه می‌شکنه."
+  },
+  "comp-space": {
+    "title": "Room for a Headline",
+    "beats": [
+      "Place a small kite in a quiet expanse of sky.",
+      "Use the clear side for a short Persian headline.",
+      "Test an English layout without covering the string."
+    ],
+    "fa": "تیتر فارسی رو توی فضای خالی آسمون بذار تا نخ بادبادک پوشیده نشه."
+  },
+  "comp-lines": {
+    "title": "Railings to the Sea",
+    "beats": [
+      "Aim two pier rails toward a solitary fisherman.",
+      "Shift until the rails meet behind the subject.",
+      "Keep the distant horizon level."
+    ],
+    "fa": "جای دوربین رو عوض کن تا نرده‌های اسکله چشم رو مستقیم به ماهیگیر برسونن."
+  },
+  "comp-depth": {
+    "title": "Morning Through Leaves",
+    "beats": [
+      "Frame the edge with an out-of-focus branch.",
+      "Stage the main action at the middle-distance garden.",
+      "Keep a distant water tower visible between leaves."
+    ],
+    "fa": "شاخهٔ نزدیک و برج آب دور، عمق باغچه‌ای رو می‌سازن که کار اصلی توش انجام می‌شه."
+  },
+  "comp-window": {
+    "title": "Through the Oven Door",
+    "beats": [
+      "Use the oven opening as an inner rectangle.",
+      "Position the loaf clear of the dark metal rim.",
+      "Leave part of the kitchen visible around the opening."
+    ],
+    "fa": "دهنهٔ فر یه قاب دوم می‌سازه و نون وسطش از لبهٔ تیره جدا می‌مونه."
+  },
+  "comp-diagonal": {
+    "title": "The Uphill Path",
+    "beats": [
+      "Start a trail in the lower-left corner.",
+      "Place the destination high on the opposite side.",
+      "Follow a hiker along that diagonal."
+    ],
+    "fa": "مسیر کوهنورد از پایین چپ قاب تا کلبهٔ بالای سمت راست می‌ره."
+  },
+  "comp-group": {
+    "title": "Three People One Map",
+    "beats": [
+      "Seat two hikers below a standing guide.",
+      "Place the map near the triangle’s center.",
+      "Use all three gazes to connect the group."
+    ],
+    "fa": "دو کوهنورد نشسته و راهنمای ایستاده با نگاهشون نقشهٔ وسط گروه رو برجسته می‌کنن."
+  },
+  "comp-balance": {
+    "title": "One Red Boat",
+    "beats": [
+      "Set a large dark cliff left of center.",
+      "Balance it with a tiny bright boat on the right.",
+      "Check the weight of both shapes in grayscale."
+    ],
+    "fa": "قایق کوچیک روشن سمت راست سنگینی صخرهٔ تیرهٔ سمت چپ رو جبران می‌کنه."
+  },
+  "comp-mobile": {
+    "title": "A Dance in Three Crops",
+    "beats": [
+      "Overlay wide, portrait and square crop guides.",
+      "Check both dancers at the widest arm extension.",
+      "Plan a separate vertical take if a hand disappears."
+    ],
+    "fa": "وقتی دست هر دو رقصنده بازه سه برش رو چک کن و اگه لازمه برای عمودی جدا بگیر."
+  },
+  "comp-text": {
+    "title": "A Single Offer",
+    "beats": [
+      "Let one product photo dominate the layout.",
+      "Add a brief headline above the small delivery note.",
+      "Review at thumbnail size and remove a competing badge."
+    ],
+    "fa": "عکس محصول اول دیده بشه و بعد تیتر، نشان اضافی رو اگه حواس پرت می‌کنه بردار."
+  },
+  "comp-rtl": {
+    "title": "Persian Book Review",
+    "beats": [
+      "Keep the book cover on the left.",
+      "Right-align «این کتاب به درد کی می‌خوره؟».",
+      "Put the English title on a separate line."
+    ],
+    "fa": "جلد رو سمت چپ بذار و سؤال فارسی رو راست‌چین کن تا اسم انگلیسی کتاب توی خط بعد درست بمونه."
+  },
+  "ref-space": {
+    "title": "A Kite Above Salt Flats",
+    "beats": [
+      "Draw a long quiet salt horizon.",
+      "Place one tiny orange kite in the open sky.",
+      "Remove extra accents until the kite carries the scene."
+    ],
+    "fa": "بالای خط سفید نمکزار فقط یه بادبادک نارنجی بذار تا وسعت آسمون حس بشه."
+  },
+  "ref-miniature": {
+    "title": "The Three Shepherds",
+    "beats": [
+      "Stack three bands of dry mountain pasture.",
+      "Place a shepherd with a different pose in each band.",
+      "Use a winding path to connect their silhouettes."
+    ],
+    "fa": "سه چوپان با حالت‌های متفاوت توی سه لایهٔ کوهستان با یه مسیر به هم وصل می‌شن."
+  },
+  "ref-ink": {
+    "title": "A New Spring Card",
+    "beats": [
+      "Write «بهار نزدیکه» in original Persian lettering.",
+      "Keep a wide quiet margin around the phrase.",
+      "Concentrate small painted blossoms along one edge."
+    ],
+    "fa": "دور دست‌خط «بهار نزدیکه» خلوت بمونه و شکوفه‌ها فقط حاشیهٔ یه طرف رو پر کنن."
+  },
+  "ref-balance": {
+    "title": "The Last Stitch",
+    "beats": [
+      "Light an original tailoring room from a side window.",
+      "Let the thread pass through the brightest patch.",
+      "Hold on the small gesture of tying the knot."
+    ],
+    "fa": "توی اتاق خیاطی روشن‌ترین نور پنجره فقط روی گرهٔ آخر نخ می‌افته."
+  },
+  "ref-wave": {
+    "title": "Under the Fern",
+    "beats": [
+      "Arc a giant foreground fern over a garden path.",
+      "Frame a distant lantern beneath its curved tip.",
+      "Balance the large leaf against the tiny warm light."
+    ],
+    "fa": "قوس برگ سرخس رو طوری بگیر که فانوس کوچیک دوردست درست زیر نوکش جا بشه."
+  },
+  "ref-inkmountain": {
+    "title": "Quarry in Three Values",
+    "beats": [
+      "Paint a dark stone ledge across the foreground.",
+      "Separate pale quarry walls with a middle gray.",
+      "Choose the strongest of three tiny value studies."
+    ],
+    "fa": "معدن سنگ رو با سه درجهٔ تیرگی بکش و قبل از رنگ‌گذاری واضح‌ترین طرح رو بردار."
+  },
+  "ref-motion": {
+    "title": "A Foal in Motion",
+    "beats": [
+      "Study hoof contact in a historical motion sequence.",
+      "Sketch new poses for a foal crossing a meadow.",
+      "Check weight transfer before drawing the mane."
+    ],
+    "fa": "برای کره‌اسب خودت اول تماس سم‌ها و جابه‌جایی وزن رو بکش و بعد سراغ یال برو."
+  },
+  "ref-river": {
+    "title": "Canal From Above",
+    "beats": [
+      "Sketch a winding canal between farms and rooftops.",
+      "Build ordered rows of crops on one side.",
+      "Contrast them with irregular roofs across the water."
+    ],
+    "fa": "از بالا کانال پیچ‌دار مرز بین ردیف‌های منظم کشت و بام‌های نامنظمه."
+  },
+  "ref-posters": {
+    "title": "Postcard for a Marsh",
+    "beats": [
+      "Reduce a local wetland to three large color shapes.",
+      "Use reeds to frame the low sun.",
+      "Place an original destination title in open water."
+    ],
+    "fa": "تالاب رو با سه سطح رنگ ساده کن و اسم مقصد رو توی فضای خلوت آب بنویس."
+  },
+  "ref-city": {
+    "title": "At the Crosswalk",
+    "beats": [
+      "Crop a shopper’s umbrella close to the camera.",
+      "Place a distant crossing along the pavement lines.",
+      "Stagger pedestrians to show the change of scale."
+    ],
+    "fa": "لبهٔ چتر نزدیک دوربین و آدم‌های ریز کنار چهارراه فاصلهٔ خیابون رو نشون می‌دن."
+  },
+  "ref-trio": {
+    "title": "Three Shapes in Conversation",
+    "beats": [
+      "Draw a broad spiral, a narrow ladder and a small dot.",
+      "Give each shape one turn as the darkest element.",
+      "Finish with a new balance of spacing and density."
+    ],
+    "fa": "مارپیچ و نردبون و نقطه به نوبت تیره می‌شن تا نگاه بین هر سه حرکت کنه."
+  },
+  "ref-window": {
+    "title": "The Watch Repairer",
+    "beats": [
+      "Design an original room with a side-lit workbench.",
+      "Connect three highlights on cuff, hand and screw.",
+      "End the eye’s path on the tiny screw head."
+    ],
+    "fa": "نور از سرآستین به دست ساعت‌ساز می‌رسه و آخر روی پیچ کوچیک می‌ایسته."
+  },
+  "interrupt-hold": {
+    "title": "Which Thread Broke",
+    "beats": [
+      "Race through three weaving actions.",
+      "Stop on the single broken strand.",
+      "Resume once its replacement is visible."
+    ],
+    "fa": "بعد از سه حرکت سریع بافنده، روی نخ پاره مکث کن تا محل پارگی معلوم بشه."
+  },
+  "interrupt-noaudio": {
+    "title": "The Winner’s Name",
+    "beats": [
+      "Fade a supplied background track before the result.",
+      "Keep the announcer’s voice and light crowd noise.",
+      "Return the track after the winner reacts."
+    ],
+    "fa": "قبل از اعلام اسم برنده موسیقی تحویلی کم می‌شه و بعد از واکنشش برمی‌گرده."
+  },
+  "interrupt-scale": {
+    "title": "From Grain to Mountain",
+    "beats": [
+      "Open tight on coarse brown texture.",
+      "Cut wide while preserving a diagonal ridge.",
+      "Reveal the surface of an enormous sand dune."
+    ],
+    "fa": "بافت شن ناگهان به تپهٔ بزرگ تبدیل می‌شه و خط مورب توی هر دو نما ثابته."
+  },
+  "interrupt-predict": {
+    "title": "Which Cup Fits",
+    "beats": [
+      "Show two lids beside one travel cup.",
+      "Ask «کدومش اندازه‌ست؟» and wait.",
+      "Fit both in one continuous shot to show the answer."
+    ],
+    "fa": "دو درپوش کنار لیوان بذار و بعد از فرصت حدس زدن، جفتشون رو بدون کات امتحان کن."
+  },
+  "interrupt-draw": {
+    "title": "Trace the Thread",
+    "beats": [
+      "Pause as a needle crosses the fabric.",
+      "Draw one small arc around the thread path.",
+      "Replay at normal speed without the mark."
+    ],
+    "fa": "موقع عبور سوزن مسیر نخ رو با یه قوس نشون بده و دوباره بدون علامت پخش کن."
+  },
+  "interrupt-pov": {
+    "title": "Receiving the Package",
+    "beats": [
+      "Begin on the sender sealing a parcel.",
+      "Switch to the recipient looking into the box.",
+      "Show the protective fold from their viewpoint."
+    ],
+    "fa": "از دست فرستنده برو به نگاه گیرنده تا معلوم بشه تای محافظ چطور دور وسیله رو گرفته."
+  },
+  "interrupt-evidence": {
+    "title": "The Price Tag Test",
+    "beats": [
+      "Pause the presenter at a comparison claim.",
+      "Show two dated receipts with private details hidden.",
+      "Return after the relevant totals are readable."
+    ],
+    "fa": "موقع مقایسهٔ قیمت، دو رسید تاریخ‌دار با اطلاعات شخصی پوشیده رو به اندازهٔ خوندن مبلغ نگه دار."
+  },
+  "interrupt-language": {
+    "title": "Two Tickets Please",
+    "beats": [
+      "Play “How many tickets?” over a ticket window.",
+      "Pause before offering the Persian meaning.",
+      "Repeat with both captions and model “Two, please”."
+    ],
+    "fa": "اول سؤال رو انگلیسی بشنویم و بعد با دو زبان و جواب «دو تا لطفاً» دوباره پخش کنیم."
+  },
+  "interrupt-visual": {
+    "title": "Inside the Pump",
+    "beats": [
+      "Show a bicycle pump moving in profile.",
+      "Switch to a labeled cross-section at the same angle.",
+      "Return to the tire inflating on camera."
+    ],
+    "fa": "با همون زاویه از تلمبهٔ واقعی برو به برش داخلی و بعد باد شدن لاستیک رو ببینیم."
+  },
+  "interrupt-reaction": {
+    "title": "The First Glimpse",
+    "beats": [
+      "Cut to a guest’s actual smile at a surprise.",
+      "Reveal the handmade portrait a moment later.",
+      "Keep the synchronized laugh across both views."
+    ],
+    "fa": "اول لبخند واقعی مهمون رو ببینیم و بلافاصله تابلویی رو که باعثش شده نشون بده."
+  },
+  "interrupt-summary": {
+    "title": "Where We Are Now",
+    "beats": [
+      "Return to a three-step map of the repair.",
+      "Mark the completed wheel removal.",
+      "Highlight the next step before zooming back in."
+    ],
+    "fa": "وسط تعمیر دوباره نقشهٔ سه‌مرحله‌ای رو بیار، باز کردن چرخ رو تیک بزن و مرحلهٔ بعد رو نشون بده."
+  },
+  "interrupt-access": {
+    "title": "Calm Recipe Reset",
+    "beats": [
+      "End a busy stirring sequence on a fixed bowl shot.",
+      "Show the two mixtures side by side without flashes.",
+      "Hold the sound level steady through the comparison."
+    ],
+    "fa": "بعد از هم‌زدن سریع، دو کاسه رو بی‌حرکت کنار هم بذار و صدا رو ناگهانی تغییر نده."
+  },
+  "retain-intro": {
+    "title": "Keep the Opening Promise",
+    "beats": [
+      "Compare a bread video’s title with its first 30 seconds.",
+      "Mark when the loaf interior first appears.",
+      "Try moving that real example ahead of the welcome."
+    ],
+    "fa": "اگه عنوان دربارهٔ بافت نونه، یه نسخه بساز که برش نون رو قبل از خوشامدگویی نشون بده."
+  },
+  "retain-dip": {
+    "title": "After the Third Explanation",
+    "beats": [
+      "Inspect a possible dip near a repeated setup step.",
+      "Check whether the viewer’s task was already complete.",
+      "Compare a cut that skips only the repeated instruction."
+    ],
+    "fa": "اگه نزدیک توضیح تکراری افت دیدی، یه نسخه فقط بدون همون تکرار رو مقایسه کن."
+  },
+  "retain-peak": {
+    "title": "Why Replay the Knot",
+    "beats": [
+      "Review a possible replay peak on a knot tutorial.",
+      "Check whether a finger hides the final loop.",
+      "Test a version with a clear close-up of that loop."
+    ],
+    "fa": "اگه بخش گره زیاد تکرار شده، بررسی کن انگشت حلقه رو نپوشونده باشه و نمای نزدیک رو امتحان کن."
+  },
+  "retain-variation": {
+    "title": "A Question or a Result",
+    "beats": [
+      "Open one test cut with a question about fading paint.",
+      "Start the other with the finished repair.",
+      "Keep the body fixed and log comparable viewing periods."
+    ],
+    "fa": "یه شروع با سؤال و یکی با تعمیر نهایی بساز و بقیهٔ تدوین و بازهٔ سنجش رو یکسان نگه دار."
+  },
+  "retain-reward": {
+    "title": "Name the Shortcut Early",
+    "beats": [
+      "Show the actual resize command in the first shot.",
+      "Use the remaining time for a worked image example.",
+      "End once viewers can verify their own result."
+    ],
+    "fa": "اول فرمان تغییر اندازه رو بده، بعد روی یه عکس اجرا کن و با بررسی ابعاد تمومش کن."
+  },
+  "retain-loop": {
+    "title": "Ribbon Loop Payoff",
+    "beats": [
+      "Show the completed knot before the ending.",
+      "Follow the loose ribbon back to the opening gesture.",
+      "Watch two loops for a visible jump in the hand."
+    ],
+    "fa": "گرهٔ کامل رو قبل از برگشت نشون بده و دو بار ببین دست توی نقطهٔ تکرار نپره."
+  },
+  "art-realism": {
+    "title": "A Pear on Slate",
+    "beats": [
+      "Use a low lens and a teaspoon for scale.",
+      "Match the pear’s contact shadow to the window light.",
+      "Check that waxy skin and rough slate reflect differently."
+    ],
+    "fa": "کنار گلابی قاشق بذار و تفاوت برق پوست میوه با سطح زبر سنگ رو حفظ کن."
+  },
+  "art-abstract": {
+    "title": "Pull of the Center",
+    "beats": [
+      "Place a triangle and a square around a dark circle.",
+      "Reduce their distance as the relationship strengthens.",
+      "Keep the grid and colors fixed for comparison."
+    ],
+    "fa": "با نزدیک شدن مربع و مثلث به دایره رابطه رو نشون بده و رنگ‌ها رو ثابت نگه دار."
+  },
+  "art-experimental": {
+    "title": "Light Through Glass",
+    "beats": [
+      "Pass a soft beam through a textured glass sheet.",
+      "Compare hard and diffuse edges on a paper wall.",
+      "Move slowly to preserve gradual brightness changes."
+    ],
+    "fa": "شیشهٔ بافت‌دار رو آروم جلوی نور حرکت بده و لبهٔ نرم و تیز لکه‌های نور رو روی کاغذ مقایسه کن."
+  },
+  "art-engine": {
+    "title": "Wind in Lines",
+    "beats": [
+      "Map measured wind speed to spacing between curves.",
+      "Check calm and strongest readings against a small key.",
+      "Hold the common scale across the full sequence."
+    ],
+    "fa": "فاصلهٔ منحنی‌ها رو با سرعت ثبت‌شدهٔ باد تنظیم کن و مقیاس رو از اول تا آخر ثابت بذار."
+  }
+}
