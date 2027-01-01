@@ -128,6 +128,7 @@ struct BrandBoard: View {
 struct CharacterBoard: View {
   @EnvironmentObject var s: Studio
   var body: some View {
+    GuideBuilder()
     Text(
       "Define recurring original characters. Their written details travel with the project brief and brand kit. Reference images stay local unless you choose an image-based action."
     ).foregroundStyle(Color.muted)
@@ -156,6 +157,8 @@ struct CharacterBoard: View {
                   Color.ink, in: RoundedRectangle(cornerRadius: 12))
             }
             Button("Add reference…") { s.importIdentityImage(for: person.id) }
+            Button("Continuity…") { s.openCast(person) }.buttonStyle(ActionStyle(active: true))
+              .disabled(person.reference == nil)
             Menu("From project") {
               ForEach(s.p.media.filter { $0.kind == "image" }) { a in
                 Button(a.name) { person.reference = a.id }
@@ -172,6 +175,7 @@ struct CharacterBoard: View {
               .lineLimit(2...4)
             TextField("Voice, expressions and gestures", text: $person.voice)
             TextField("Avoid changing…", text: $person.avoid)
+            PosePicker(person: $person)
             HStack {
               Button("Storyboard prompt") {
                 s.creativePrompt =
@@ -189,7 +193,7 @@ struct CharacterBoard: View {
               Spacer()
               Button("Remove") {
                 let id = person.id
-                s.p.cast.removeAll { $0.id == id }
+                s.uncast(id)
               }
             }
           }

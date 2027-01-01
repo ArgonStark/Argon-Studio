@@ -50,6 +50,7 @@ extension Studio {
         transition: i == 0 ? "Cut" : "Dissolve")
       q.clips.append(clip)
     }
+    q.reconcileCut(replacing: p.clips)
     p = q
     choose(0)
     page = 0

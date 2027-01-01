@@ -135,6 +135,98 @@ do {
     precondition(recovered == workspaceSample)
   }
   print("SQLite reopen, recovery, snapshot, brand, calendar, archive and component copies OK")
+  do {
+    var demo = Project.demo()
+    demo.clips = Array(demo.clips.prefix(3))
+    let images = try GuideArtwork.Pose.allCases.map {
+      try GuideArtwork(palette: 0, pose: $0).save(in: home)
+    }
+    var guide = GuideArtwork().persona(name: "Sprig", reference: images[0].id)
+    guide.poses = [
+      CastPose(title: "Point", id: images[1].id), CastPose(title: "Celebrate", id: images[2].id),
+    ]
+    demo.cast = [guide]
+    demo.media += images
+    let titles = Set(demo.clips.map(\.id))
+    let variant = try demo.settingArtwork(
+      guide, asset: images[0].id, shots: titles, position: .left, size: 0.3)
+    let q = try variant.settingArtwork(
+      guide, asset: images[1].id, shots: [demo.clips[1].id], position: .right, size: 0.28)
+    precondition(
+      q.asKit.media.count == 3 && q.uses(images[2]) == 1 && q.layers.count == 3
+        && q.artworkWarnings.isEmpty)
+    precondition(q.layers[1].id == variant.layers[1].id && q.layers[1].asset?.id == images[1].id)
+    precondition(
+      (try? q.settingArtwork(
+        guide, asset: demo.media[0].id, shots: titles, position: .left, size: 0.22)) == nil)
+    let table = try Runner().continuity(q, person: guide, shots: titles, fraction: 0.45)
+    let request = try table.review(
+      guide, selected: [q.clips[2].id], question: "What should I change?")
+    precondition(
+      request.pictures.count == 2 && request.pictures[0] == table.reference.jpeg
+        && request.pictures[1] == table.takes[2].still.jpeg)
+    precondition(
+      request.prompt.contains("shot 3") && !request.prompt.contains("shot 1")
+        && !request.prompt.contains(home.path))
+    precondition((try? table.review(guide, selected: [], question: "")) == nil)
+    for portrait in [true, false] {
+      let quick = try ArtworkInput.make(images[2], title: "Action", portrait: portrait)
+      guard let jpg = NSBitmapImageRep(data: quick.bytes),
+        jpg.pixelsWide == (portrait ? 720 : 1280), jpg.pixelsHigh == (portrait ? 1280 : 720)
+      else {
+        throw Failure("Unexpected pose framing.")
+      }
+      try Client.verifyStills([quick.bytes])
+    }
+    let sheet = try table.export()
+    guard let thumb = NSImage(data: sheet), thumb.size.width > 1000, table.takes.count == 3,
+      table.takes[1].label == "Linked · Point", table.swatches.count == 2,
+      table.referencePresence.max()! > 0.01, table.takes.allSatisfy({ $0.presence.max()! > 0.001 })
+    else { throw Failure("Unexpected artwork or color coverage.") }
+    try sheet.write(
+      to: URL(fileURLWithPath: fm.currentDirectoryPath).appendingPathComponent(
+        "work/testsuite/Continuity.jpg"))
+    let package = home.appendingPathComponent("Guide")
+    try q.package(at: package)
+    var copy = try Project.loadFile(package.appendingPathComponent("Project.argon")).0
+    precondition(
+      copy.cast == q.cast && copy.artworkWarnings.isEmpty
+        && copy.layers.allSatisfy({ $0.asset!.path.contains("/Media/") }))
+    precondition(copy.splitShot(1, at: 1.15))
+    precondition(
+      copy.layers.count == 4 && copy.layers[2].artwork?.shot == copy.clips[2].id
+        && copy.artworkWarnings.isEmpty)
+    copy.clips.swapAt(0, 2)
+    copy.alignGeneratedSound()
+    precondition(copy.artworkWarnings.isEmpty && copy.layers[2].start == 0)
+    let repeated = try q.rhythmic(1.6)
+    precondition(repeated.layers.count == repeated.clips.count && repeated.artworkWarnings.isEmpty)
+    let doubled = try Plan.local("Duplicate shot 2", project: q, selection: 0).apply(q)
+    precondition(doubled.layers.count == 4 && doubled.artworkWarnings.isEmpty)
+    let reduced = try Plan.local("Remove shot 2", project: q, selection: 0).apply(q)
+    precondition(reduced.layers.count == 2 && reduced.artworkWarnings.isEmpty)
+    let scene = try q.component(1)
+    copy.appendComponent(scene)
+    precondition(copy.cast.count == 1 && copy.layers.last?.artwork?.shot == copy.clips.last?.id)
+    var fresh = Project()
+    fresh.appendComponent(scene)
+    precondition(
+      fresh.cast == q.cast && fresh.asKit.media.count == 3 && fresh.artworkWarnings.isEmpty)
+    fresh.cast[0].name = "Redesigned"
+    fresh.appendComponent(scene)
+    fresh.appendComponent(scene)
+    precondition(
+      fresh.cast.count == 2 && fresh.cast[0].name == "Redesigned"
+        && fresh.cast[1].name == "Sprig" && fresh.cast[1].id != guide.id
+        && fresh.layers[1].artwork?.character == fresh.cast[1].id
+        && fresh.layers[2].artwork?.character == fresh.cast[1].id && fresh.artworkWarnings.isEmpty)
+    _ = try fresh.checked()
+    copy.detachArtwork(at: 0)
+    precondition(copy.layers[0].artwork == nil)
+    print(
+      "Original poses, artwork links, movement, split, component reuse, Rust coverage and rendered contact sheet OK"
+    )
+  }
   let r = Runner()
   let dir = URL(fileURLWithPath: fm.currentDirectoryPath).appendingPathComponent("work")
   let companion = dir.appendingPathComponent("CrossPortable/Project.argon")

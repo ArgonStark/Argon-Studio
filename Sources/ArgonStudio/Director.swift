@@ -324,6 +324,7 @@ extension Studio {
       q.layers = []
       q.ratio = board.ratio
       if q.episode?.kind.screen == true { q.fit = true }
+      q.sounds.removeAll { $0.generatedCue != nil }
       q.soundDraft = nil
     }
     let index = q.clips.count

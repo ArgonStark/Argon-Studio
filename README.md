@@ -36,6 +36,12 @@ Choose **Editor → Layers → Add → Drawing** for a [vector animation](Docume
 
 ![Editing an arrow over a recorded tutorial in Drawing](Documentation/Images/drawing.jpg)
 
+### Give a series a familiar guide
+
+Choose **Characters and continuity** in the project menu. Draw three original poses locally or attach your own artwork. Place each pose on the shots where it belongs. [Review the rendered frames](Documentation/Continuity.md) before saving a kit for the next episode.
+
+![A reference and rendered character layers across three shots](Documentation/Images/continuity.jpg)
+
 ## What is in the Mac app
 
 - **Director** builds a timed, editable shot list. Codex uses the local App Server for ChatGPT sign-in, model selection, optional research, specialist delegation and reviewable requests to other providers. A local planner works from supplied material without a model.

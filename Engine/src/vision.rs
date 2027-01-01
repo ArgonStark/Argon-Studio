@@ -129,3 +129,48 @@ mod tests {
         assert_eq!(img, [10, 20, 30, 253, 200, 210, 220, 99]);
     }
 }
+
+/// Count thumbnail pixels near each reference swatch in RGB space. Swatches
+/// can overlap and coverage is intentionally independent for each color.
+pub fn swatch_coverage(rgb: &[u8], swatches: &[u8], coverage: &mut [f64]) -> bool {
+    if rgb.is_empty()
+        || rgb.len() % 3 != 0
+        || !(1..=12).contains(&coverage.len())
+        || swatches.len() != 3 * coverage.len()
+    {
+        return false;
+    }
+    let count = (rgb.len() / 3) as f64;
+    for (color, result) in swatches.chunks_exact(3).zip(coverage) {
+        let mut near = 0usize;
+        for pixel in rgb.chunks_exact(3) {
+            let dr = i32::from(pixel[0]) - i32::from(color[0]);
+            let dg = i32::from(pixel[1]) - i32::from(color[1]);
+            let db = i32::from(pixel[2]) - i32::from(color[2]);
+            if dr * dr + dg * dg + db * db <= 44 * 44 {
+                near += 1;
+            }
+        }
+        *result = near as f64 / count;
+    }
+    true
+}
+
+#[cfg(test)]
+mod swatch_tests {
+    use super::*;
+    #[test]
+    fn approximate_colors_are_counted_independently() {
+        let mut result = [0.0; 2];
+        let colors = [0, 0, 0, 255, 200, 70];
+        assert!(swatch_coverage(
+            &[0, 0, 0, 44, 0, 0, 45, 0, 0, 255, 198, 78],
+            &colors,
+            &mut result
+        ));
+        assert_eq!(result, [0.5, 0.25]);
+        assert!(!swatch_coverage(&[], &colors, &mut result));
+        assert!(!swatch_coverage(&[0, 0], &colors, &mut result));
+        assert!(!swatch_coverage(&[0, 0, 0], &colors[..3], &mut result));
+    }
+}

@@ -56,7 +56,7 @@ Move shot 2 to 1
 شات ۱، زیرنویس «با سه تصویر شروع کن»
 ```
 
-Use **Apply to timeline** after inspecting the recognized changes. This local parser covers common edits and can miss parts of an open-ended direction. **Review** sends a request to the selected model after confirmation. Source gain changes only the original clip audio. Independent narration and music keep their own levels. Reordering moves attached cues and deleting a shot removes those cues from the timeline. Their media stays available. A duplicate copies just the picture settings and shot caption. Timed subtitles keep their positions. Use Undo if the result needs another pass.
+Use **Apply to timeline** after inspecting the recognized changes. This local parser covers common edits and can miss parts of an open-ended direction. **Review** sends a request to the selected model after confirmation. Source gain changes only the original clip audio. Independent narration and music keep their own levels. Reordering moves attached cues and deleting a shot removes those cues from the timeline. Their media stays available. A duplicate copies the picture settings, shot caption and [linked character artwork](Continuity.md). Transient sound cues stay with the original shot. Timed subtitles keep their positions. Use Undo if the result needs another pass.
 
 ## Preparation matters
 

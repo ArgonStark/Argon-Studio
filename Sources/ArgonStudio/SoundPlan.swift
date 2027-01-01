@@ -243,7 +243,10 @@ extension Project {
   mutating func reconcileCut(replacing previous: [Clip]) {
     let removed = Set(previous.map(\.id)).subtracting(clips.map(\.id))
     if !removed.isEmpty {
-      layers.removeAll { $0.marker.map { removed.contains($0.shot) } ?? false }
+      layers.removeAll { layer in
+        (layer.marker.map { removed.contains($0.shot) } ?? false)
+          || (layer.artwork.map { removed.contains($0.shot) } ?? false)
+      }
       let dropped = Set(
         (soundDraft ?? []).filter { removed.contains($0.shot) && $0.kind != .music }.map(\.id))
       soundDraft?.removeAll { dropped.contains($0.id) }
@@ -252,16 +255,40 @@ extension Project {
     alignGeneratedSound()
   }
 
+  /// Replicate only reusable artwork. Transient effects and spoken lines
+  /// remain anchored to the originally reviewed performance.
+  mutating func copyArtwork(_ shots: [UUID: [UUID]]) {
+    guard !shots.isEmpty else { return }
+    var expanded = [Layer]()
+    for layer in layers {
+      expanded.append(layer)
+      guard let anchor = layer.artwork, let newIDs = shots[anchor.shot] else { continue }
+      for shot in newIDs {
+        var next = layer
+        next.id = UUID()
+        next.artwork = ArtworkLink(character: anchor.character, shot: shot)
+        expanded.append(next)
+      }
+    }
+    layers = expanded
+  }
   /// Preserve absolute placement for recordings and manual tracks. Only cues
   /// attached to a surviving shot follow that shot across a re-order.
   mutating func alignGeneratedSound() {
     let draft = soundDraft ?? []
-    guard !draft.isEmpty || layers.contains(where: { $0.marker != nil }) else { return }
+    guard !draft.isEmpty || layers.contains(where: { $0.marker != nil || $0.artwork != nil }) else {
+      return
+    }
     let times = MediaCore.offsets(clips.map(\.seconds))
     let starts = Dictionary(
       zip(clips.indices, clips).map { ($1.id, (times[$0], $1.seconds)) },
       uniquingKeysWith: { a, _ in a })
     for i in layers.indices {
+      if let anchor = layers[i].artwork, let (time, length) = starts[anchor.shot] {
+        layers[i].start = time
+        layers[i].duration = length
+        continue
+      }
       guard let pin = layers[i].marker, let (time, length) = starts[pin.shot] else { continue }
       let delay = min(pin.delay, max(0, length - 0.08))
       layers[i].start = time + delay

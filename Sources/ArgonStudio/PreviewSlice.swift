@@ -110,6 +110,7 @@ extension Project {
   /// additional segments. The first segment keeps the original ID.
   mutating func transferAnchors(_ splits: [UUID: [(start: Double, id: UUID)]]) {
     guard !splits.isEmpty else { return }
+    copyArtwork(splits.mapValues { $0.map(\.id) })
     func destination(_ id: UUID, _ delay: Double) -> (start: Double, id: UUID)? {
       guard let segments = splits[id] else { return nil }
       var low = 0

@@ -75,8 +75,8 @@ The main application is the native Mac editor. Read each row for the actual scop
 | 48 | Animatic Generator | Local | Create timed shots from script lines and media, preview a shot or render the sequence. |
 | 49 | Shot List Generator | Local | Edit visual actions, keywords, timing, camera moves, grades and transitions. Export the board as JSON. |
 | 50 | Scene Planner | Local | Order shots, set source in points, link files and change individual cues before creating the timeline. |
-| 51 | Character Creator | Connected | Generate character design notes and use a connected image service for optional artwork. Store a local cast sheet. |
-| 52 | Character Consistency System | Partial | Reapply reference images, wardrobe, silhouettes and written details. Inspect generated scenes for visual drift. |
+| 51 | Character Creator | Local | Draw three original poses in four palettes. Attach your own transparent artwork and save a cast sheet. An optional service can draft a new reference. |
+| 52 | Character Consistency System | Local | Link exact artwork and alternate poses to shots. Save a kit, compare rendered frames, and flag color differences. Generated footage can drift and needs review. |
 | 53 | Asset Requirement Planner | Connected | Ask the production assistant for a grouped source list. Unlinked shots and pending slates are flagged locally. |
 | 54 | Production Plan Generator | Connected | Generate production checklists, costs, dependencies and shot planning from supplied information. Track tasks in Projects. |
 

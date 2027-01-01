@@ -62,8 +62,8 @@ struct ProductStage {
     NSGradient(starting: upper, ending: ink)?.draw(
       in: NSRect(x: 0, y: 0, width: w, height: h), angle: 238)
     NSGradient(starting: a.withAlphaComponent(0.105), ending: a.withAlphaComponent(0))?.draw(
-      in: NSRect(x: -w * 0.6, y: h * 0.24, width: w * 1.9, height: h * 1.3),
-      relativeCenterPosition: NSPoint(x: 0.17, y: 0.13))
+      fromCenter: CGPoint(x: w * 0.51, y: h * 0.96), radius: 0,
+      toCenter: CGPoint(x: w * 0.51, y: h * 0.96), radius: max(w, h) * 0.81, options: [])
     let rim = NSColor.white.withAlphaComponent(0.23)
     for (i, p) in [screen, detail].enumerated() {
       let area = p.bounds

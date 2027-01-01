@@ -290,7 +290,10 @@ extension Runner {
         try overlay(layer.text, style, w, h, to: u)
         inputs += ["-loop", "1", "-framerate", String(fps), "-t", length, "-i", u.path]
       }
-      let baseWidth = layer.marker == nil ? w : min(w, h)
+      let baseWidth =
+        layer.artwork != nil
+        ? Int(Double(min(w, h)) * min(1, layer.asset?.displayAspect ?? 1))
+        : layer.marker == nil ? w : min(w, h)
       let width = fullText ? w : max(2, Int(Double(baseWidth) * layer.size) / 2 * 2)
       var effect =
         "[\(index):v:0]fps=\(fps),"

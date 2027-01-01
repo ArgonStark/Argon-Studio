@@ -236,3 +236,32 @@ pub unsafe extern "C" fn argon_rapid_changes(
         1
     }
 }
+
+/// # Safety
+/// rgb contains len readable bytes. swatches contains 3 * count bytes.
+/// coverage is a disjoint writable array of count f64 values.
+#[no_mangle]
+pub unsafe extern "C" fn argon_swatch_coverage(
+    rgb: *const u8,
+    len: usize,
+    swatches: *const u8,
+    count: usize,
+    coverage: *mut f64,
+) -> i32 {
+    if rgb.is_null()
+        || swatches.is_null()
+        || coverage.is_null()
+        || len > 3 * 16384 * 16384
+        || !(1..=12).contains(&count)
+    {
+        return -1;
+    }
+    let input = unsafe { slice::from_raw_parts(rgb, len) };
+    let palette = unsafe { slice::from_raw_parts(swatches, count * 3) };
+    let shares = unsafe { slice::from_raw_parts_mut(coverage, count) };
+    if vision::swatch_coverage(input, palette, shares) {
+        0
+    } else {
+        1
+    }
+}

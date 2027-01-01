@@ -124,6 +124,22 @@ import SwiftUI
             throw Failure("Episode was not prepared.")
           }
         } else if i == 22 {
+          let original = studio.p
+          let effectURL = dir.appendingPathComponent("Check-\(UUID()).wav")
+          try Runner.effect("Soft tap", seconds: 0.22).data.write(to: effectURL)
+          let effectAsset = try Runner().probe(effectURL)
+          var testCut = original
+          testCut.sounds = [
+            Sound(asset: effectAsset, role: "Effect", generatedCue: UUID()),
+            Sound(asset: effectAsset, role: "Effect"),
+          ]
+          testCut.media.append(effectAsset)
+          studio.p = testCut
+          studio.boardTimeline(append: false)
+          precondition(
+            studio.p.sounds.map(\.id) == [testCut.sounds[1].id]
+              && studio.p.media.contains(effectAsset))
+          studio.p = original
           studio.boardTimeline(append: false)
           precondition(studio.page == 10 && studio.p.fit && studio.cueList.count == 2)
           studio.planEffects = true
@@ -565,6 +581,50 @@ import SwiftUI
         !result.asset.audio, abs(result.seconds - 3) < 0.01
       else { throw Failure("Engine sample did not import.") }
       print("Bundled extension routing, native proposal review and external job import OK")
+      studio.new(.demo())
+      studio.manage("Characters")
+      try await screen(32)
+      studio.generateGuide(name: "Sprig", palette: 0)
+      while studio.busy { try await Task.sleep(nanoseconds: 50_000_000) }
+      guard let guide = studio.p.cast.first, guide.poses?.count == 2, studio.page == 15 else {
+        throw Failure(studio.error ?? "Guide creation failed.")
+      }
+      let state = studio.castEdit
+      for (n, pose) in guide.artworkOptions.enumerated() {
+        state.shots = [studio.p.clips[n].id]
+        state.poseID = pose.id
+        state.scale = 0.31
+        state.position = n == 1 ? .right : .left
+        studio.linkArtwork(guide)
+      }
+      state.shots = Set(studio.p.clips.prefix(3).map(\.id))
+      studio.proveCast(guide)
+      while studio.busy { try await Task.sleep(nanoseconds: 50_000_000) }
+      guard let table = state.proof, table.takes.count == 3, state.send.isEmpty else {
+        throw Failure(studio.error ?? "Continuity sheet failed.")
+      }
+      state.send = [table.takes[1].id]
+      state.question =
+        "Check the leaves and accent colors. Does the character hide important details?"
+      studio.creativeModel = "Codex"
+      try await screen(33)
+      studio.p.clips[0].grade = "Borealis"
+      precondition(state.proof == nil && state.send.isEmpty)
+      studio.undo()
+      precondition(studio.p.artworkWarnings.isEmpty && studio.p.layers.count == 3)
+      let reference = studio.p.media.first { $0.id == guide.reference }!
+      let shotTotal = studio.p.clips.count
+      studio.prepareArtwork(guide, source: reference)
+      while studio.busy { try await Task.sleep(nanoseconds: 50_000_000) }
+      guard let input = studio.artworkInput, input.source == reference, input.bytes.count > 1000,
+        !input.portrait, studio.task == "Image to video", studio.provider == .runway,
+        studio.p.clips.count == shotTotal
+      else { throw Failure(studio.error ?? "Pose input missing.") }
+      try await screen(34)
+      studio.route(.codexCLI, "Write", "")
+      precondition(studio.artworkInput == nil)
+      print(
+        "Guide creation, pose assignment, local review, invalidation, animation input and undo OK")
       print(
         "NATIVE CHECK PASS \(studio.library.count) entries, native screens, undo/redo and journal")
       exit(0)

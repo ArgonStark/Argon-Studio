@@ -94,7 +94,7 @@ extension Studio {
       if c.seconds < 0.3 { problems.append(prefix + "Review rapid cut.") }
     }
     problems += p.captionNotes
-    problems += p.soundWarnings + p.musicIssues
+    problems += p.soundWarnings + p.musicIssues + p.artworkWarnings
     for a in p.sounds {
       if a.offset + a.length > p.duration {
         problems.append("Audio extends past picture · " + a.asset.name)

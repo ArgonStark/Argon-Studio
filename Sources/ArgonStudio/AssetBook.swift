@@ -12,7 +12,7 @@ extension Project {
     var n = clips.filter { $0.asset.id == id }.count + sounds.filter { $0.asset.id == id }.count
     n += layers.filter { $0.asset?.id == id }.count
     n += variants.filter { $0.source == id }.count
-    n += cast.filter { $0.reference == id }.count
+    n += cast.filter { $0.references.contains(id) }.count
     n += storyboard?.shots.filter { $0.assetID == id }.count ?? 0
     return n + (logo == id ? 1 : 0)
   }

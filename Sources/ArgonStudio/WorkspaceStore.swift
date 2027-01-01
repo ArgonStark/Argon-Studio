@@ -219,7 +219,7 @@ extension Project {
     kit.destination = destination
     kit.instructions = instructions
     kit.favorites = favorites
-    let refs = Set(cast.compactMap(\.reference))
+    let refs = Set(cast.flatMap(\.references))
     kit.media = media.filter { refs.contains($0.id) || $0.id == logo }
     return kit
   }
@@ -264,8 +264,12 @@ extension Project {
     part.cues = cues.filter { $0.end > start && $0.start < end }.map { cue in
       Cue(start: max(0, cue.start - start), end: min(clip.seconds, cue.end - start), text: cue.text)
     }
+    let linked = Set(part.layers.compactMap { $0.artwork?.character })
+    part.cast = cast.filter { linked.contains($0.id) }
+    let needed = Set(part.cast.flatMap(\.references))
+    let references = media.filter { needed.contains($0.id) }
     var known = Set<UUID>()
-    part.media = ([clip.asset] + part.layers.compactMap(\.asset)).filter {
+    part.media = ([clip.asset] + part.layers.compactMap(\.asset) + references).filter {
       known.insert($0.id).inserted
     }
     return try part.checked()
@@ -273,8 +277,34 @@ extension Project {
   mutating func appendComponent(_ part: Project) {
     let offset = duration
     if cues.isEmpty && !part.cues.isEmpty { cues = visibleCaptions }
+    let fresh = Dictionary(uniqueKeysWithValues: part.clips.map { ($0.id, UUID()) })
+    // Reuse an identical design and preserve any local revision as a separate character.
+    var roster = [UUID: UUID]()
+    for person in part.cast {
+      if let existing = cast.first(where: { candidate in
+        var normalized = candidate
+        normalized.id = person.id
+        return normalized == person
+      }) {
+        roster[person.id] = existing.id
+      } else {
+        var next = person
+        if cast.contains(where: { $0.id == person.id }) { next.id = UUID() }
+        cast.append(next)
+        roster[person.id] = next.id
+      }
+    }
     for l in part.layers {
       var other = l
+      if var pin = other.marker, let shot = fresh[pin.shot] {
+        pin.shot = shot
+        other.marker = pin
+      }
+      if var pin = other.artwork, let shot = fresh[pin.shot] {
+        pin.shot = shot
+        pin.character = roster[pin.character] ?? pin.character
+        other.artwork = pin
+      }
       other.id = UUID()
       other.start += offset
       layers.append(other)
@@ -287,7 +317,7 @@ extension Project {
     }
     for clip in part.clips {
       var c = clip
-      c.id = UUID()
+      c.id = fresh[clip.id] ?? UUID()
       clips.append(c)
     }
   }

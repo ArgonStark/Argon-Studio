@@ -250,7 +250,16 @@ struct AssistantPanel: View {
             })
         ) { ForEach(Provider.allCases) { a in Text(a.rawValue).tag(a) } }
         if s.provider == .runway { RunwayLink() }
-        if s.task == "Image to video" {
+        if s.task == "Image to video", let input = s.artworkInput {
+          Text(input.caption).font(.headline)
+          if let image = NSImage(data: input.bytes) {
+            Image(nsImage: image).resizable().scaledToFit().frame(maxHeight: 164)
+          }
+          Text(
+            "Runway will receive this exact JPEG and the prompt after approval. Generated poses can vary."
+          ).font(.caption).foregroundStyle(Color.muted)
+          Button("Use timeline still instead") { s.artworkInput = nil }
+        } else if s.task == "Image to video" {
           Text(
             s.current?.asset.kind == "image"
               ? "The selected still will be sent to Runway as a cropped JPEG."
@@ -618,6 +627,20 @@ struct LayerPanel: View {
               TextField("", value: $l.start, format: .number)
               Text("Length")
               TextField("", value: $l.duration, format: .number)
+            }.disabled(l.artwork != nil || l.marker != nil)
+            if l.artwork != nil {
+              HStack {
+                Label("Linked artwork", systemImage: "link").foregroundStyle(Color.minty)
+                Spacer()
+                Button("Detach") {
+                  if let index = s.p.layers.firstIndex(where: { $0.id == l.id }) {
+                    s.p.detachArtwork(at: index)
+                  }
+                }
+              }
+            } else if l.marker != nil {
+              Text("Drag the pointer on the timeline to change its delay.").font(.caption)
+                .foregroundStyle(Color.muted)
             }
             Slider(value: $l.x, in: 0...1) { Text("Start X") }
             Slider(value: $l.y, in: 0...1) { Text("Start Y") }

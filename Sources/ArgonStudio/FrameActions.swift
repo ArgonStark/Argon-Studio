@@ -94,7 +94,14 @@ extension Studio {
   }
   func studySamples() {
     let reviewed = reviewedFrames
-    guard let model = selectedDirector, !reviewed.items.isEmpty else { return }
+    guard !reviewed.items.isEmpty else { return }
+    let input = reviewed.prompt(study, question: sampleQuestion)
+    reviewStills(input, pictures: reviewed.pictures) { self.sampleNotes = $0 }
+  }
+  func reviewStills(
+    _ input: String, pictures: [Data], completion: @escaping @MainActor (String) -> Void
+  ) {
+    guard let model = selectedDirector, !pictures.isEmpty, !busy else { return }
     guard p.allowed.contains(model.id), keys.contains(model.id) else {
       providerChoice = model
       page = 2
@@ -110,11 +117,10 @@ extension Studio {
       error = "Enter a positive estimate within this project's remaining budget, including images."
       return
     }
-    let input = reviewed.prompt(study, question: sampleQuestion)
     do {
-      try Client.verifyStills(reviewed.pictures)
+      try Client.verifyStills(pictures)
       let ask = NSAlert()
-      ask.messageText = "Send \(reviewed.items.count) selected pictures to \(model.id)?"
+      ask.messageText = "Send \(pictures.count) selected pictures to \(model.id)?"
       let route = model == .custom ? options.endpoint : options.model
       let note =
         model == .codexCLI
@@ -126,11 +132,12 @@ extension Studio {
       guard ask.runModal() == .alertFirstButtonReturn else { return }
       let key = model == .codexCLI ? "" : try Vault.get(keyID(model))
       stagedFrames = nil
+      let project = activeID
       startJob("Reviewing frames · \(model.id)") { r in
         let result: String
         if model == .codexCLI {
           result = try await Task.detached {
-            try r.appServer(.turn, prompt: input, model: options.model, pictures: reviewed.pictures)
+            try r.appServer(.turn, prompt: input, model: options.model, pictures: pictures)
               .reply
           }.value
         } else {
@@ -138,11 +145,12 @@ extension Studio {
           result = try await self.metered(
             client, "Review frames", estimate: charge, characters: input.count
           ) { api in
-            try await api.chat(input, pictures: reviewed.pictures)
+            try await api.chat(input, pictures: pictures)
           }
         }
         try Task.checkCancellation()
-        self.sampleNotes = String(result.prefix(24000))
+        guard self.activeID == project else { return }
+        completion(String(result.prefix(24000)))
         self.status = "Review the findings before using them. No edits applied."
       }
     } catch { self.error = error.localizedDescription }

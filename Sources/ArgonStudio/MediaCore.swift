@@ -80,6 +80,22 @@ enum MediaCore {
         red: out[i + 8], green: out[i + 9], blue: out[i + 10])
     }
   }
+  static func presence(_ rgb: Data, swatches: [String]) throws -> [Double] {
+    guard !rgb.isEmpty, (1...12).contains(swatches.count) else { throw Problem.malformedFrames }
+    let palette = try swatches.flatMap { code -> [UInt8] in
+      guard code.utf8.count == 6, let n = UInt32(code, radix: 16) else {
+        throw Problem.malformedFrames
+      }
+      return [UInt8(n >> 16), UInt8((n >> 8) & 255), UInt8(n & 255)]
+    }
+    var shares = [Double](repeating: 0, count: swatches.count)
+    let result = rgb.withUnsafeBytes { raw in
+      argon_swatch_coverage(
+        raw.bindMemory(to: UInt8.self).baseAddress, raw.count, palette, swatches.count, &shares)
+    }
+    guard result == 0 else { throw Problem.malformedFrames }
+    return shares
+  }
   static func palette(_ rgba: inout Data, colors: [UInt8], strength: Double) throws {
     guard !rgba.isEmpty, colors.count == 15 else { throw Problem.malformedFrames }
     let result = rgba.withUnsafeMutableBytes { bytes in

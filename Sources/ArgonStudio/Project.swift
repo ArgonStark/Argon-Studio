@@ -342,6 +342,10 @@ struct DetailMarker: Equatable, Codable {
   var delay: Double
   var valid: Bool { point.valid && (0...86400).contains(delay) }
 }
+struct ArtworkLink: Codable, Equatable, Hashable {
+  var character: UUID
+  var shot: UUID
+}
 struct Layer: Identifiable, Codable, Equatable {
   var id = UUID()
   var asset: Asset?
@@ -350,6 +354,7 @@ struct Layer: Identifiable, Codable, Equatable {
     opacity = 1.0
   var visible = true, fade = true
   var marker: DetailMarker?
+  var artwork: ArtworkLink?
   var keys: [LayerKey]?
   var smooth: Bool?
   var chroma: Bool?
@@ -419,10 +424,18 @@ struct Commitment: Codable, Equatable, Identifiable {
   var destination = ""
   var done = false
 }
+struct CastPose: Codable, Equatable, Identifiable {
+  var title: String
+  var id: UUID
+}
 struct Persona: Codable, Equatable, Identifiable {
   var id = UUID()
   var name = "", silhouette = "", wardrobe = "", voice = "", avoid = ""
   var reference: UUID?
+  var poses: [CastPose]?
+  var references: Set<UUID> {
+    Set((poses ?? []).map(\.id) + [reference].compactMap { $0 })
+  }
   var direction: String {
     [name, silhouette, wardrobe, voice, avoid.isEmpty ? "" : "Avoid " + avoid].filter {
       !$0.isEmpty
@@ -554,6 +567,11 @@ struct Project: Codable, Equatable {
       }),
       Set(languages.map(\.id)).count == languages.count, languages.allSatisfy(\.valid),
       Set(tasks.map(\.id)).count == tasks.count, Set(cast.map(\.id)).count == cast.count,
+      cast.allSatisfy({ person in
+        let variants = person.poses ?? []
+        return variants.count <= 1000 && Set(variants.map(\.id)).count == variants.count
+          && variants.allSatisfy { !$0.title.isEmpty && $0.title.count <= 200 }
+      }),
       tasks.allSatisfy({ abs($0.due.timeIntervalSince1970) < 1e12 }),
       storyboard?.valid != false, ratios.contains(ratio), rates.contains(fps), duration < 86400,
       (0.5...2).contains(subtitleSize),
@@ -570,7 +588,8 @@ struct Project: Codable, Equatable {
       Set(cues.map(\.id)).count == cues.count,
       Set(layers.map(\.id)).count == layers.count,
       layers.allSatisfy({
-        $0.marker?.valid != false && $0.validKeys && (0...86400).contains($0.timeOrigin ?? 0)
+        ($0.artwork == nil || ($0.asset?.kind == "image" && $0.marker == nil))
+          && $0.marker?.valid != false && $0.validKeys && (0...86400).contains($0.timeOrigin ?? 0)
           && (0.001...86400).contains($0.originalDuration ?? $0.duration) && $0.duration > 0
           && $0.duration < 86400 && $0.start >= 0
           && $0.start < 86400

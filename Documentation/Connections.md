@@ -24,7 +24,7 @@ Choose an image-capable model. Codex receives temporary local inputs through [Ap
 | [Anthropic](https://docs.anthropic.com/) and [Google AI](https://ai.google.dev/gemini-api/docs) | Text planning, writing and model discovery | Choose a compatible model. Large structured plans can exceed output limits. |
 | [ElevenLabs](https://elevenlabs.io/docs) and [Fish Audio](https://docs.fish.audio/) | Speech, plus non-musical effects with ElevenLabs | Use a permitted voice. See [sound setup](Audio.md). |
 | [fal](https://fal.ai/models) | FLUX image and Kling video tasks | The current client has fixed queue routes for these two operations. |
-| [Runway](https://docs.dev.runwayml.com/guides/using-the-api/) | Text-to-video and image-to-video | Choose a supported model. Image-to-video sends a prepared JPEG of the selected visual after review. |
+| [Runway](https://docs.dev.runwayml.com/guides/using-the-api/) | Text-to-video and image-to-video | Choose a supported model. Image-to-video sends a cropped JPEG of a selected timeline still or the fitted [character pose](Continuity.md) prepared in Continuity. Check the prompt and selected input before approving. |
 | Custom API | OpenAI-compatible chat | Supply an exact HTTPS chat endpoint, its own key and a compatible model identifier. The Keychain entry is tied to the endpoint. |
 | ComfyUI | Local API workflow | Start your trusted server at `127.0.0.1:8188`. Select a reviewed API-format workflow in the engine tools. Installed nodes can have their own file and network access. |
 

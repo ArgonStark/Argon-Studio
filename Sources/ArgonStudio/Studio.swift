@@ -23,6 +23,7 @@ import UniformTypeIdentifiers
   @Published var planMusic = false
   @Published var monitorAudio: AVPlayer?
   var drawing = InkSession()
+  @Published var castEdit = CastSession()
   @Published var animation = MotionRecipe()
   @Published var animationLabel = ""
   @Published var selection = 2
@@ -51,7 +52,10 @@ import UniformTypeIdentifiers
   @Published var draft = ""
   @Published var result = ""
   @Published var plan: Plan?
-  @Published var task = "Plan edit"
+  @Published var artworkInput: ArtworkInput?
+  @Published var task = "Plan edit" {
+    didSet { if oldValue != task { artworkInput = nil } }
+  }
   @Published var provider = Provider.codexCLI
   @Published var providerChoice = Provider.eleven
   @Published var apiKey = ""
@@ -115,6 +119,7 @@ import UniformTypeIdentifiers
       }
       if !restoring
         && (oldValue.soundDraft != p.soundDraft || oldValue.cues != p.cues
+          || oldValue.cast != p.cast
           || oldValue.layers != p.layers || oldValue.clips != p.clips
           || oldValue.media != p.media || oldValue.sounds != p.sounds || oldValue.ratio != p.ratio
           || oldValue.destination != p.destination || oldValue.burn != p.burn
@@ -141,6 +146,9 @@ import UniformTypeIdentifiers
         comparisons = []
         testFrames = [:]
       }
+      if oldValue.cast != p.cast || oldValue.palette != p.palette || oldValue.media != p.media {
+        castEdit.resetProof()
+      }
       if oldValue.clips != p.clips || oldValue.sounds != p.sounds || oldValue.cues != p.cues
         || oldValue.layers != p.layers || oldValue.ratio != p.ratio || oldValue.fit != p.fit
         || oldValue.burn != p.burn || oldValue.duck != p.duck || oldValue.backdrop != p.backdrop
@@ -150,6 +158,7 @@ import UniformTypeIdentifiers
         || oldValue.subtitleX != p.subtitleX
         || oldValue.subtitleSize != p.subtitleSize
       {
+        castEdit.resetProof()
         invalidate()
       }
       if !test { scheduleSave() }
@@ -387,6 +396,7 @@ import UniformTypeIdentifiers
     next.cues = q.cues
     next.soundDraft = q.soundDraft
     next.layers = q.layers
+    next.characters = q.characters
     next.clips = q.clips
     next.media = q.media
     next.sounds = q.sounds
@@ -432,6 +442,8 @@ import UniformTypeIdentifiers
     proposals = []
     clearFrames()
     drawing = InkSession()
+    castEdit = CastSession()
+    artworkInput = nil
     languageSelection = nil
     stagedID = nil
     liveAudio = false
@@ -525,6 +537,7 @@ import UniformTypeIdentifiers
     c.id = UUID()
     var next = p
     next.clips.insert(c, at: selection + 1)
+    next.copyArtwork([p.clips[selection].id: [c.id]])
     next.alignGeneratedSound()
     p = next
     choose(selection + 1)
@@ -760,6 +773,7 @@ import UniformTypeIdentifiers
     }
   }
   func route(_ a: Provider, _ action: String, _ text: String) {
+    artworkInput = nil
     stagedID = nil
     targetBoardShot = nil
     placeVoiceHere = false
@@ -799,7 +813,13 @@ import UniformTypeIdentifiers
       return
     }
     let animated = action == "Image to video"
-    if animated && source?.asset.kind != "image" {
+    let prepared = animated && a == .runway ? artworkInput : nil
+    if let prepared, !p.media.contains(prepared.source) || prepared.portrait != (p.ratio == "9:16")
+    {
+      error = "The artwork or frame shape changed. Prepare a fresh input in Characters."
+      return
+    }
+    if animated && prepared == nil && source?.asset.kind != "image" {
       error = "Select a still image on the timeline to animate."
       return
     }
@@ -830,7 +850,8 @@ import UniformTypeIdentifiers
       bridge != nil
       ? "Brand, prompt, timed captions and enabled service names. Providers run only after a separate approval."
       : animated
-        ? "Prompt and a cropped JPEG of \(source?.asset.name ?? "")"
+        ? (prepared.map { "Prompt and the displayed JPEG · " + $0.caption }
+          ?? "Prompt and a cropped JPEG of \(source?.asset.name ?? "")")
         : timed
           ? "Selected segment of source audio of \(source?.asset.name ?? "")"
           : action == "Plan edit"
@@ -841,6 +862,18 @@ import UniformTypeIdentifiers
       + (a == .codexCLI
         ? "Uses Codex App Server in read-only mode. \(group && bridge == nil ? "Specialist delegation enabled.":"") \(research && bridge == nil ? "Web research enabled.":"") Account limits may apply."
         : "Reserve $\(number(amount)) from your local budget. Actual charges may differ. Failed or interrupted calls keep this reservation.")
+    if let prepared {
+      let preview = NSImageView(
+        frame: NSRect(x: 0, y: 0, width: 300, height: prepared.portrait ? 320 : 169))
+      guard let image = NSImage(data: prepared.bytes) else {
+        error = "Prepare the artwork again to review its image before sharing."
+        return
+      }
+      preview.image = image
+      preview.imageScaling = .scaleProportionallyUpOrDown
+      preview.setAccessibilityLabel(prepared.caption)
+      alert.accessoryView = preview
+    }
     alert.addButton(withTitle: "Send")
     alert.addButton(withTitle: "Cancel")
     guard alert.runModal() == .alertFirstButtonReturn else { return }
@@ -894,7 +927,9 @@ import UniformTypeIdentifiers
         answer = .text(text)
       } else {
         var image: Data?
-        if animated, let source {
+        if let prepared {
+          image = prepared.bytes
+        } else if animated, let source {
           image = try await Task.detached { try r.inputFrame(source.asset, portrait: portrait) }
             .value
         }
@@ -958,6 +993,7 @@ import UniformTypeIdentifiers
       if let requestID { self.proposals.removeAll { $0.id == requestID } }
       self.stagedID = nil
       self.targetBoardShot = nil
+      self.artworkInput = nil
       self.status = "\(a.id) · Done"
     }
   }

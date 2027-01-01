@@ -2,7 +2,7 @@
 
 ## Creative material
 
-The prompt text and Studio examples were prepared for this project. The illustrated study plates and the space demo include AI-generated concept art. The interface screenshots use sample projects. The gallery generator draws its own diagrams and layouts. Many references link to an external work and demonstrate the technique with a separate study.
+The prompt text and Studio examples were prepared for this project. Sprig and its alternate poses are original programmatic illustrations in GuideArtwork.swift and are included under the repository MIT license. The illustrated study plates and the space demo include AI-generated concept art. The interface screenshots use sample projects. The gallery generator draws its own diagrams and layouts. Many references link to an external work and demonstrate the technique with a separate study.
 
 Five reference plates use resized versions of the following collection images.
 

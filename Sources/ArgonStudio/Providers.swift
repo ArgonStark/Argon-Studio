@@ -110,6 +110,7 @@ struct Plan: Codable {
     }
     if let showCaptions { output.burn = showCaptions }
     var seen = Set<Int>()
+    var duplicates = [UUID: [UUID]]()
     output.clips = try shots.map { s in
       guard p.clips.indices.contains(s.source),
         (0.15...600).contains(s.seconds) || s.seconds == p.clips[s.source].seconds,
@@ -117,7 +118,11 @@ struct Plan: Codable {
         cuts.contains(s.transition)
       else { throw Failure("Plan contains invalid edits. Nothing changed.") }
       var c = p.clips[s.source]
-      if !seen.insert(s.source).inserted { c.id = UUID() }
+      if !seen.insert(s.source).inserted {
+        let original = c.id
+        c.id = UUID()
+        duplicates[original, default: []].append(c.id)
+      }
       if let volume = s.sourceGain {
         guard (0...3).contains(volume) else { throw Failure("Source volume out of range.") }
         c.gain = volume
@@ -147,6 +152,7 @@ struct Plan: Codable {
       output.textCenter = 0.435
       output.subtitleSize = 0.84
     }
+    output.copyArtwork(duplicates)
     output.reconcileCut(replacing: p.clips)
     return try output.checked()
   }

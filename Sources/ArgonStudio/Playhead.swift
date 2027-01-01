@@ -200,7 +200,28 @@ struct TrackBlock: View {
         }.onEnded { _ in
           if let shift {
             if sound == nil, let index = s.p.layers.firstIndex(where: { $0.id == id }) {
-              s.p.layers[index].start = shift
+              if s.p.layers[index].artwork != nil {
+                self.shift = nil
+                s.status =
+                  "Linked to a shot · detach the artwork in Layers to move it independently"
+                return
+              }
+              var q = s.p
+              if var pin = q.layers[index].marker {
+                let n = q.shotAt(shift)
+                guard q.clips.indices.contains(n), q.clips[n].detail != nil else {
+                  self.shift = nil
+                  s.status = "Move a click marker inside a shot with screen detail"
+                  return
+                }
+                pin.shot = q.clips[n].id
+                pin.delay = max(0, shift - q.clips.prefix(n).reduce(0) { $0 + $1.seconds })
+                q.layers[index].marker = pin
+                q.alignGeneratedSound()
+              } else {
+                q.layers[index].start = shift
+              }
+              s.p = q
             } else if let index = s.p.sounds.firstIndex(where: { $0.id == id }) {
               var q = s.p
               q.sounds[index].offset = shift
