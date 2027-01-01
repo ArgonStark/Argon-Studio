@@ -1,5 +1,6 @@
 """Portable project and Rust integration checks. Uses no network or credentials."""
 
+import faulthandler
 import json
 import sys
 from pathlib import Path
@@ -10,6 +11,7 @@ from engine import (
     Core,
     animate,
     demo,
+    executable,
     export,
     probe,
     project,
@@ -21,6 +23,9 @@ from engine import (
 
 
 def test(tmp):
+    print(
+        "Encoder", executable("ffmpeg"), "Inspector", executable("ffprobe"), flush=True
+    )
     core = Core()
     p = demo()
     p["clips"] = p["clips"][:3]
@@ -32,6 +37,7 @@ def test(tmp):
     p["clips"][1]["transition"] = "Fade"
     assert round(core.boundaries(p["clips"])[-1], 2) == 2.4
     assert len(core.paint(320, 180, 0.3, 1)) == 320 * 180 * 4
+    print("FFmpeg and Rust raw frame streaming", flush=True)
     generated = animate(core, tmp, 1, 1, "16:9", 24, 270)
     p["media"].append(generated)
     p["clips"].append(shot(generated, "Kinetic", 0.75))
@@ -57,7 +63,7 @@ def test(tmp):
     dest = save_portable(p, tmp / "Moving")
     saved = project(dest)
     assert saved["clips"][1]["caption"] == p["clips"][1]["caption"]
-    rendered = export(core, saved, tmp / "Output", 270)
+    rendered = export(core, saved, tmp / "Output", 270, notify=print)
     assert not probe(rendered)["audio"]
     assert "زمین" in (rendered.parent / "Captions.srt").read_text(encoding="utf-8")
     clock = tmp / "Pulse.wav"
@@ -94,7 +100,7 @@ def test(tmp):
             "bpm": bpm,
         }
     ]
-    assert probe(export(core, p, tmp / "Mixed", 270))["audio"]
+    assert probe(export(core, p, tmp / "Mixed", 270, notify=print))["audio"]
     source = json.loads(dest.read_text(encoding="utf-8"))
     source["clips"][0]["asset"]["path"] = "Media/../../escape.jpg"
     dest.write_text(json.dumps(source), encoding="utf-8")
@@ -124,5 +130,6 @@ def test(tmp):
 
 
 if __name__ == "__main__":
+    faulthandler.dump_traceback_later(120, exit=True)
     with TemporaryDirectory(prefix="argon-tests-") as t:
         test(Path(t))

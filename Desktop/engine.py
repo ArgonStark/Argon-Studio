@@ -317,6 +317,18 @@ def executable(name):
     path = shutil.which(name)
     if not path:
         raise ValueError(f"Install {name} and put it on PATH")
+    # A package-manager shim can keep a raw frame pipe open even after the
+    # Python writer closes it. Resolve the paired binaries from this install.
+    if sys.platform == "win32" and name in {"ffmpeg", "ffprobe"}:
+        base = Path(path).resolve().parent
+        if base.name.lower() == "bin" and base.parent.name.lower() == "chocolatey":
+            real = base.parent / "lib" / "ffmpeg" / "tools"
+            if real.is_dir():
+                for binary in sorted(real.rglob(name + ".exe")):
+                    if binary.is_file() and binary.resolve().is_relative_to(
+                        real.resolve()
+                    ):
+                        return str(binary)
     return path
 
 
@@ -526,6 +538,8 @@ def animate(
         str(fps),
         "-i",
         "-",
+        "-frames:v",
+        str(frames),
         "-an",
         *codec,
         str(target),
@@ -537,7 +551,7 @@ def animate(
                 if i % fps == 0:
                     notify(f"Drawing frame {i + 1} of {frames}")
             proc.stdin.close()
-            if proc.wait():
+            if proc.wait(timeout=90):
                 raise ValueError("Could not encode motion scene")
         finally:
             if proc.poll() is None:

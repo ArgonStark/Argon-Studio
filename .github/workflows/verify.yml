@@ -71,8 +71,11 @@ jobs:
       - name: Install dependencies
         run: |
           choco install ffmpeg -y --no-progress
+          $tools = Join-Path $env:ChocolateyInstall 'lib/ffmpeg/tools'
+          $encoder = Get-ChildItem $tools -Recurse -Filter ffmpeg.exe | Select-Object -First 1
+          if ($encoder) { $encoder.Directory.FullName >> $env:GITHUB_PATH }
           python -m pip install -r Desktop/requirements.txt
       - run: cargo test --locked --offline
       - run: cargo build --release --locked --offline
-      - run: python Desktop/check.py
+      - run: python -u Desktop/check.py
       - run: python Desktop/studio.py --check
