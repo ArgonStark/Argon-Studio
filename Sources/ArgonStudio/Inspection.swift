@@ -8,7 +8,7 @@ struct VideoInspection {
   var peak: Double?
   var rms: Double?
   var cuts: [Double] = []
-  var captionBand = [Frame]()
+  var proxyRGB: Data?
   func mean(_ key: KeyPath<Frame, Double>) -> Double {
     frames.reduce(0) { $0 + $1[keyPath: key] } / Double(max(1, frames.count))
   }
@@ -83,7 +83,7 @@ struct VideoInspection {
 extension Runner {
   func statistics(
     _ asset: Asset, start: Double = 0, length: Double? = nil, budget: Int = 480,
-    captionY: Double? = nil
+    retainRGB: Bool = false
   )
     throws -> VideoInspection
   {
@@ -106,27 +106,13 @@ extension Runner {
       ])
     let rgb = try MediaCore.frames(bytes, width: 160, height: 90)
     var inspection = VideoInspection(source: asset, frames: rgb, step: step)
-    if let y = captionY {
-      // Reuse the decoded frames. Measure the strip behind the text in 5
-      // adjacent cells so a bright feature is visible even against a dark sky.
-      let upper = min(82, max(0, Int(y * 90) - 4))
-      var strip = Data(capacity: rgb.count * 100 * 8 * 3)
-      for i in rgb.indices {
-        for col in 0..<5 {
-          for row in upper..<(upper + 8) {
-            let j = ((i * 90 + row) * 160 + 30 + col * 20) * 3
-            strip.append(bytes[j..<(j + 60)])
-          }
-        }
-      }
-      inspection.captionBand = try MediaCore.frames(strip, width: 20, height: 8)
-    }
+    if retainRGB { inspection.proxyRGB = bytes }
     return inspection
   }
-  func inspect(_ asset: Asset, cutAnalysis: Bool = true, captionY: Double? = nil) throws
+  func inspect(_ asset: Asset, cutAnalysis: Bool = true, retainRGB: Bool = false) throws
     -> VideoInspection
   {
-    var report = try statistics(asset, captionY: captionY)
+    var report = try statistics(asset, retainRGB: retainRGB)
     if cutAnalysis && asset.kind == "video" {
       let data = try exec(
         ff,
@@ -168,7 +154,7 @@ extension Runner {
   }
   func review(_ a: Asset, project: Project) throws -> String {
     let report = try inspect(
-      a, cutAnalysis: false, captionY: project.burn && !project.backdrop ? project.position : nil)
+      a, cutAnalysis: false, retainRGB: project.burn && !project.backdrop)
     let offsets = MediaCore.offsets(project.clips.map(\.seconds))
     var msg = [
       "Argon Studio · Output review", a.name,
@@ -182,20 +168,16 @@ extension Runner {
       msg.append(a.audio ? "Audio levels unavailable." : "No audio track.")
     }
     var notes = report.findings + project.captionNotes + project.musicIssues
-    if !report.captionBand.isEmpty {
-      for (i, cue) in project.visibleCaptions.enumerated() {
-        let lo = max(0, Int(cue.start / report.step))
-        let hi = min(report.frames.count, Int(ceil(cue.end / report.step)))
-        guard lo < hi else { continue }
-        let bright = (lo..<hi).filter { frame in
-          report.captionBand[frame * 5..<(frame * 5 + 5)].contains {
-            $0.mean > 0.57 || $0.highlights > 0.27
-          }
-        }
-        if bright.count * 4 >= hi - lo {
-          notes.append(
-            "Caption \(i+1) · bright pixels near text. Check contrast or use a solid backing.")
-        }
+    let captions = project.accessibility(inspection: report)
+    notes += captions.issues
+    msg.append(captions.summary)
+    if a.kind == "video" {
+      do {
+        let temporal = try rapidReview(a, fps: project.fps)
+        msg.append(temporal.summary)
+        notes += temporal.issues
+      } catch is CancellationError { throw CancellationError() } catch {
+        notes.append("Rapid change scan unavailable. Review the full output manually.")
       }
     }
     if abs(a.length - project.duration) > 1 / Double(project.fps) + 0.03 {
@@ -219,7 +201,7 @@ extension Runner {
     msg += ["", "Review notes"] + (notes.isEmpty ? ["No warnings from sampled checks."] : notes)
     msg += [
       "",
-      "Visual checks sample frames. Level checks use decoded samples rather than inter-sample true peaks. Review edits, intentional flashes and platform controls before posting.",
+      "Visual checks use SDR thumbnails and estimates. Small regions or short events can be missed. These checks cannot certify accessibility or flash safety. Audio levels use decoded samples. Check true peaks and platform controls before posting.",
     ]
     return msg.joined(separator: "\n")
   }

@@ -27,37 +27,6 @@ struct StudioPlayer: NSViewRepresentable {
   }
 }
 
-struct PlatformGuide: Identifiable {
-  var name: String
-  var ratio: String
-  var upper: CGFloat
-  var lower: CGFloat
-  var trailing: CGFloat
-  var icons: [String]
-  var id: String { name }
-  static let all = [
-    PlatformGuide(
-      name: "Instagram Reels", ratio: "9:16", upper: 0.12, lower: 0.23, trailing: 0.18,
-      icons: ["heart", "bubble.right", "paperplane", "ellipsis"]),
-    PlatformGuide(
-      name: "TikTok", ratio: "9:16", upper: 0.12, lower: 0.25, trailing: 0.17,
-      icons: [
-        "person.crop.circle", "heart.fill", "bubble.right.fill", "bookmark.fill",
-        "arrowshape.turn.up.right.fill",
-      ]),
-    PlatformGuide(
-      name: "YouTube Shorts", ratio: "9:16", upper: 0.11, lower: 0.22, trailing: 0.17,
-      icons: [
-        "hand.thumbsup.fill", "hand.thumbsdown.fill", "bubble.right.fill",
-        "arrowshape.turn.up.right.fill",
-      ]),
-    PlatformGuide(
-      name: "Instagram feed", ratio: "4:5", upper: 0.09, lower: 0.15, trailing: 0.06, icons: []),
-    PlatformGuide(
-      name: "YouTube", ratio: "16:9", upper: 0.08, lower: 0.15, trailing: 0.07, icons: []),
-    PlatformGuide(name: "X", ratio: "16:9", upper: 0.07, lower: 0.17, trailing: 0.08, icons: []),
-  ]
-}
 struct PlatformOverlay: View {
   var guide: PlatformGuide
   var title: String
@@ -255,11 +224,15 @@ struct GuideMenu: View {
         Button(guide.name + " · " + guide.ratio) {
           s.guide = guide
           s.overlayGuide = true
-          s.p.ratio = guide.ratio
+          var next = s.p
+          next.ratio = guide.ratio
+          next.destination = guide.name
+          s.p = next
         }
       }
       Divider()
       Button("Fit captions inside guide") { s.fitCaptions() }
+      Button("Fit and add a dark backing") { s.protectCaptions() }
     } label: {
       Image(systemName: "viewfinder").foregroundStyle(s.overlayGuide ? Color.minty : Color.muted)
     }.menuStyle(.borderlessButton).fixedSize().help(
@@ -268,11 +241,19 @@ struct GuideMenu: View {
 }
 
 extension Studio {
+  func protectCaptions() {
+    let suggested = PlatformGuide.forOutput(p)
+    var next = p
+    next.fitCaptions(suggested)
+    p = next
+    guide = suggested
+    overlayGuide = true
+    status = "Captions adjusted for " + guide.name + " · Review the full cut"
+  }
   func fitCaptions() {
     var q = p
-    q.position = min(q.position, Double(1 - guide.lower) - 0.075)
-    q.textWidth = Double(1 - guide.trailing) - 0.12
-    q.textCenter = Double(1 - guide.trailing + 0.06) / 2
+    if !overlayGuide || q.ratio != guide.ratio { guide = PlatformGuide.forOutput(q) }
+    q.fitCaptions(guide, addBacking: false)
     p = q
     status = "Caption area adjusted for " + guide.name
   }

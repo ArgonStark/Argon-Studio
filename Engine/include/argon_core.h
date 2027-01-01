@@ -12,4 +12,5 @@ int32_t argon_measure(const uint8_t *pixels,size_t len,size_t width,size_t heigh
 int32_t argon_palette_rgba(uint8_t *pixels,size_t len,const uint8_t *palette,double strength);
 int32_t argon_paint(size_t width, size_t height, double phase, uint32_t style, const uint8_t *colors, const double *samples, size_t count, uint8_t *pixels, size_t len);
 int32_t argon_foley(uint32_t preset, uint32_t seed, int16_t *samples, size_t count);
+int32_t argon_rapid_changes(const uint8_t *rgb, size_t len, size_t cells, size_t fps, uint8_t *out, size_t count);
 #endif

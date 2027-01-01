@@ -4,6 +4,7 @@
 use std::slice;
 
 pub mod audio;
+pub mod changes;
 pub mod timeline;
 pub mod vision;
 
@@ -206,6 +207,30 @@ pub unsafe extern "C" fn argon_foley(
     }
     let out = unsafe { slice::from_raw_parts_mut(samples, count) };
     if foley::synthesize(preset, seed, out) {
+        0
+    } else {
+        1
+    }
+}
+
+/// Find large repeated temporal changes in a sequence of RGB thumbnails.
+/// # Safety
+/// rgb must hold len bytes. out must hold count non-overlapping writable bytes.
+#[no_mangle]
+pub unsafe extern "C" fn argon_rapid_changes(
+    rgb: *const u8,
+    len: usize,
+    cells: usize,
+    fps: usize,
+    out: *mut u8,
+    count: usize,
+) -> i32 {
+    if rgb.is_null() || out.is_null() || len > 128 * 1024 * 1024 || count > 100_000 || count == 0 {
+        return -1;
+    }
+    let frames = unsafe { slice::from_raw_parts(rgb, len) };
+    let flags = unsafe { slice::from_raw_parts_mut(out, count) };
+    if changes::rapid(frames, cells, fps, flags) {
         0
     } else {
         1

@@ -255,10 +255,19 @@ struct Desk: View {
       Text(
         "Checks assets, caption speed, margins, audio timing and recorded license notes. Review the rendered video before posting."
       )
-      if s.quality().isEmpty { Text("No warnings from local checks.").foregroundStyle(Color.minty) }
-      ForEach(Array(s.quality().enumerated()), id: \.offset) { _, message in
+      let issues = s.quality()
+      if issues.isEmpty { Text("No warnings from local checks.").foregroundStyle(Color.minty) }
+      if !s.p.visibleCaptions.isEmpty {
+        Button("Fit captions to " + PlatformGuide.forOutput(s.p).name + " and add a dark backing") {
+          s.protectCaptions()
+        }
+      }
+      ForEach(Array(issues.enumerated()), id: \.offset) { _, message in
         Label(message, systemImage: "exclamationmark.triangle").foregroundStyle(.orange)
       }
+      Text(
+        "Check estimated contrast and repeated light or red changes. These local checks can miss events and cannot certify accessibility."
+      ).font(.caption).foregroundStyle(Color.muted)
       Button("Render preview and check for picture and audio issues") { s.inspectRender() }
         .disabled(s.busy || s.p.clips.isEmpty)
       Button("Open platform rules") {

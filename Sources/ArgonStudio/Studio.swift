@@ -106,7 +106,8 @@ import UniformTypeIdentifiers
         && (oldValue.soundDraft != p.soundDraft || oldValue.cues != p.cues
           || oldValue.layers != p.layers || oldValue.clips != p.clips
           || oldValue.media != p.media || oldValue.sounds != p.sounds || oldValue.ratio != p.ratio
-          || oldValue.burn != p.burn || oldValue.font != p.font || oldValue.fit != p.fit
+          || oldValue.destination != p.destination || oldValue.burn != p.burn
+          || oldValue.font != p.font || oldValue.fit != p.fit
           || oldValue.position != p.position || oldValue.subtitleWidth != p.subtitleWidth
           || oldValue.subtitleX != p.subtitleX || oldValue.subtitleSize != p.subtitleSize
           || oldValue.fps != p.fps || oldValue.duck != p.duck || oldValue.backdrop != p.backdrop
@@ -115,6 +116,9 @@ import UniformTypeIdentifiers
         undoStack.append(oldValue)
         if undoStack.count > 80 { undoStack.removeFirst() }
         redoStack = []
+      }
+      if oldValue.ratio != p.ratio || oldValue.destination != p.destination {
+        guide = PlatformGuide.forOutput(p)
       }
       if oldValue.clips != p.clips {
         if oldValue.clips.map(\.id) != p.clips.map(\.id)
@@ -373,6 +377,7 @@ import UniformTypeIdentifiers
     next.media = q.media
     next.sounds = q.sounds
     next.ratio = q.ratio
+    next.destination = q.destination
     next.burn = q.burn
     next.font = q.font
     next.fit = q.fit
@@ -387,6 +392,7 @@ import UniformTypeIdentifiers
     restoring = true
     p = next
     restoring = false
+    if overlayGuide { guide = PlatformGuide.forOutput(next) }
     choose(selection)
   }
   func undo() {
@@ -417,6 +423,8 @@ import UniformTypeIdentifiers
     liveAudio = false
     live = false
     liveScope = .shot
+    overlayGuide = false
+    guide = PlatformGuide.forOutput(project)
     voiceOptions.externalEffects = false
     voiceOptions.price = 0
     voiceOptions.effectPrice = 0

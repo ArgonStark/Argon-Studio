@@ -161,7 +161,7 @@ The main application is the native Mac editor. Read each row for the actual scop
 | 109 | Multilingual Translation | Connected | Translate ordered caption tracks, review the result and retain the source text. Use a writing task for scripts. |
 | 110 | AI Dubbing | Connected | Translate and voice selected lines with a compatible speech engine. User-provided translated lines can also be synthesized offline. |
 | 111 | RTL Language Support | Local | Render Persian and Arabic text using native text shaping. Check mixed-direction names, punctuation and the chosen font. |
-| 112 | Accessibility Checker | Partial | Flag reading speed, layout and sampled brightness risks around captions. The final accessibility review is manual. |
+| 112 | Accessibility Checker | Local | Check timing, measured placement, estimated contrast and repeated light or red changes. Fit captions to platform guides. Human review remains essential. |
 
 ## 10. Projects & Brand Management
 

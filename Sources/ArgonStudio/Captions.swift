@@ -92,20 +92,26 @@ private func tint(_ rgb: Int) -> NSColor {
     blue: CGFloat(rgb & 255) / 255, alpha: 1)
 }
 
-func overlay(
-  _ text: String, _ project: Project, _ w: Int, _ h: Int, to url: URL,
-  highlight: NSRange? = nil, index: Int = 0
-) throws {
-  guard
-    let rep = NSBitmapImageRep(
-      bitmapDataPlanes: nil, pixelsWide: w, pixelsHigh: h, bitsPerSample: 8, samplesPerPixel: 4,
-      hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0),
-    let ctx = NSGraphicsContext(bitmapImageRep: rep)
-  else { throw Failure("Could not allocate caption frame.") }
-  NSGraphicsContext.saveGraphicsState()
-  NSGraphicsContext.current = ctx
-  defer { NSGraphicsContext.restoreGraphicsState() }
-  ctx.cgContext.clear(CGRect(x: 0, y: 0, width: w, height: h))
+/// The output painter and accessibility review share one text layout.
+/// Coordinates inside this layout use the native bottom-left origin.
+struct CaptionLayout {
+  let text: NSAttributedString
+  let size: CGFloat
+  let box, measured, bg: NSRect
+  let background, accent: NSColor
+  let left, ribbon: Bool
+  func normalized(width: Int, height: Int) -> CGRect {
+    let w = Double(width)
+    let h = Double(height)
+    return CGRect(
+      x: measured.minX / w, y: 1 - measured.maxY / h, width: measured.width / w,
+      height: measured.height / h)
+  }
+}
+
+func measureCaption(
+  _ text: String, _ project: Project, _ w: Int, _ h: Int, highlight: NSRange? = nil, index: Int = 0
+) throws -> CaptionLayout {
   let design = project.captionDesign ?? ""
   let style = NSMutableParagraphStyle()
   style.alignment = .center
@@ -188,20 +194,76 @@ func overlay(
   let box = NSRect(x: center - width / 2, y: y, width: width, height: bh)
   let measured = left ? box : NSRect(x: center - bw / 2, y: y, width: bw, height: bh)
   let bg = measured.insetBy(dx: -size * 0.25, dy: -size * 0.11)
+  let ribbon = [
+    "mg-lower", "mg-ribbon", "lower-third", "cap-label", "mg-quote", "quote", "cap-inset",
+  ].contains(design)
+  return CaptionLayout(
+    text: str, size: size, box: box, measured: measured, bg: bg, background: background,
+    accent: accent, left: left, ribbon: ribbon)
+}
+
+func overlay(
+  _ text: String, _ project: Project, _ w: Int, _ h: Int, to url: URL,
+  highlight: NSRange? = nil, index: Int = 0
+) throws {
+  guard
+    let rep = NSBitmapImageRep(
+      bitmapDataPlanes: nil, pixelsWide: w, pixelsHigh: h, bitsPerSample: 8, samplesPerPixel: 4,
+      hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0),
+    let ctx = NSGraphicsContext(bitmapImageRep: rep)
+  else { throw Failure("Could not allocate caption frame.") }
+  NSGraphicsContext.saveGraphicsState()
+  NSGraphicsContext.current = ctx
+  defer { NSGraphicsContext.restoreGraphicsState() }
+  ctx.cgContext.clear(CGRect(x: 0, y: 0, width: w, height: h))
+  let metric = try measureCaption(text, project, w, h, highlight: highlight, index: index)
+  let bg = metric.bg
+  let size = metric.size
+  let background = metric.background
   if project.backdrop {
     background.setFill()
-    let round = left ? 0.0 : size * 0.14
+    let round = metric.left ? 0.0 : size * 0.14
     NSBezierPath(roundedRect: bg, xRadius: round, yRadius: round).fill()
   }
-  if ["mg-lower", "mg-ribbon", "lower-third", "cap-label", "mg-quote", "quote", "cap-inset"]
-    .contains(design)
-  {
-    accent.setFill()
+  if metric.ribbon {
+    metric.accent.setFill()
     NSRect(x: bg.minX, y: bg.minY, width: max(2, size * 0.1), height: bg.height).fill()
   }
-  str.draw(with: box, options: [.usesLineFragmentOrigin, .usesFontLeading])
+  metric.text.draw(with: metric.box, options: [.usesLineFragmentOrigin, .usesFontLeading])
   guard let png = rep.representation(using: .png, properties: [:]) else {
     throw Failure("Could not draw subtitle.")
   }
   try png.write(to: url)
+}
+
+struct PlatformGuide: Identifiable {
+  var name: String
+  var ratio: String
+  var upper: CGFloat
+  var lower: CGFloat
+  var trailing: CGFloat
+  var icons: [String]
+  var id: String { name }
+  static let all = [
+    PlatformGuide(
+      name: "Instagram Reels", ratio: "9:16", upper: 0.12, lower: 0.23, trailing: 0.18,
+      icons: ["heart", "bubble.right", "paperplane", "ellipsis"]),
+    PlatformGuide(
+      name: "TikTok", ratio: "9:16", upper: 0.12, lower: 0.25, trailing: 0.17,
+      icons: [
+        "person.crop.circle", "heart.fill", "bubble.right.fill", "bookmark.fill",
+        "arrowshape.turn.up.right.fill",
+      ]),
+    PlatformGuide(
+      name: "YouTube Shorts", ratio: "9:16", upper: 0.11, lower: 0.22, trailing: 0.17,
+      icons: [
+        "hand.thumbsup.fill", "hand.thumbsdown.fill", "bubble.right.fill",
+        "arrowshape.turn.up.right.fill",
+      ]),
+    PlatformGuide(
+      name: "Instagram feed", ratio: "4:5", upper: 0.09, lower: 0.15, trailing: 0.06, icons: []),
+    PlatformGuide(
+      name: "YouTube", ratio: "16:9", upper: 0.08, lower: 0.15, trailing: 0.07, icons: []),
+    PlatformGuide(name: "X", ratio: "16:9", upper: 0.07, lower: 0.17, trailing: 0.08, icons: []),
+  ]
 }

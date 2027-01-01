@@ -113,6 +113,7 @@ struct DeliveryRecipe: Codable, Equatable {
         p.position = min(p.position, tall ? 0.665 : 0.76)
         p.textWidth = tall ? 0.7 : 0.83
         p.textCenter = tall ? 0.44 : 0.5
+        p.fitCaptions(PlatformGuide.forOutput(p), addBacking: false)
       case .brand:
         guard let logo = p.logoAsset else {
           throw Failure("Choose a logo in Brand kits or remove Place logo.")
@@ -132,6 +133,7 @@ struct DeliveryRecipe: Codable, Equatable {
       case .pace: p = try p.rhythmic(interval)
       }
     }
+    if steps.contains(.beats) || steps.contains(.pace) { p.alignGeneratedSound() }
     if loop != nil && p.duration < 0.6 {
       throw Failure("A loop needs at least 0.6 seconds of picture.")
     }

@@ -183,6 +183,37 @@ do {
   precondition(
     report.peak != nil && report.rms != nil && !report.frames.isEmpty
       && review.contains("Sample peak"))
+  precondition(review.contains("Rapid change screen") && review.contains("Caption layout"))
+  let testChanges = Data(
+    (0..<24).flatMap { n in Array(repeating: UInt8(n % 4 < 2 ? 255 : 0), count: 12) })
+  let changes = try MediaCore.rapidChanges(testChanges, cells: 4, fps: 24)
+  precondition(
+    changes.contains(1) && (try? MediaCore.rapidChanges(Data([45]), cells: 100, fps: 60)) == nil)
+  var captionsQC = Project.demo()
+  captionsQC.clips = [captionsQC.clips[2]]
+  captionsQC.clips[0].caption = "مراحل ساخت ویدیو"
+  captionsQC.clips[0].seconds = 1.5
+  captionsQC.captionDesign = "cap-fa"
+  captionsQC.ratio = "9:16"
+  captionsQC.destination = "Instagram Reels"
+  captionsQC.position = 0.96
+  captionsQC.backdrop = false
+  let strip = Data(repeating: 255, count: 160 * 90 * 3)
+  let sampled = VideoInspection(
+    source: ramps, frames: try MediaCore.frames(strip, width: 160, height: 90), step: 1.5,
+    proxyRGB: strip)
+  let beforeFix = captionsQC.accessibility(inspection: sampled)
+  precondition(
+    beforeFix.issues.contains { $0.contains("contrast") }
+      && beforeFix.issues.contains { $0.contains("controls") })
+  captionsQC.fitCaptions(PlatformGuide.forOutput(captionsQC))
+  let afterFix = captionsQC.accessibility(inspection: sampled)
+  precondition(
+    afterFix.issues.isEmpty && afterFix.summary.contains("contrast")
+      && captionsQC.clips[0].caption == "مراحل ساخت ویدیو")
+  precondition(TextContrast.ratio(1, 0) == 21 && TextContrast.ratio(0, 0) == 1)
+  print(
+    "SDR temporal flags, captions over a white background, measured RTL bounds and platform fit OK")
   let still = try r.statistics(p.media[0])
   precondition(still.frames.count == 1 && (0...1).contains(still.center(\.focusX)))
   print("Rust image analysis, crop center and peak level QC OK")

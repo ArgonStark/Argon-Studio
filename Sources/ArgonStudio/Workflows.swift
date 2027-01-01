@@ -107,10 +107,10 @@ extension Studio {
         problems.append("Missing layer " + a.name)
       }
     }
-    if p.burn && !p.backdrop { problems.append("Check caption contrast on light footage.") }
-    if p.position > 0.82 {
-      problems.append("Check bottom caption clearance against platform controls.")
+    if p.burn && !p.backdrop && !p.visibleCaptions.isEmpty {
+      problems.append("Run the picture and sound check for an estimate of contrast on the footage.")
     }
+    problems += p.accessibility(limit: 250).issues
     if p.sounds.isEmpty && !p.clips.contains(where: { $0.asset.audio }) {
       problems.append("This timeline exports without audio.")
     }
