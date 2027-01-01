@@ -1,0 +1,78 @@
+name: Verify Studio
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: verify-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  catalog:
+    name: Prompt catalog and sample media
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install media tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+      - run: python3 Tools/features.py --check
+      - run: python3 Tools/community.py --check --media
+      - run: python3 Tests/check_gallery.py
+        env:
+          ARGON_DECODE: "1"
+      - name: Rust checks
+        run: |
+          cargo fmt --all --check
+          cargo test --locked --offline
+  mac:
+    name: Native Mac app and exports
+    runs-on: macos-26
+    timeout-minutes: 30
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
+      MACOSX_DEPLOYMENT_TARGET: "14.0"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check build tools
+        run: |
+          swiftc --version
+          cargo --version
+          if ! command -v ffmpeg >/dev/null; then brew install ffmpeg; fi
+          ffmpeg -version
+      - name: Test native editing and mock integrations
+        run: zsh Tests/run.sh
+      - name: Build local release
+        run: |
+          ARGON_RELEASE=1 zsh build.sh
+          codesign --verify --deep --strict 'outputs/Argon Studio.app'
+  portable:
+    name: Windows companion and project exchange
+    runs-on: windows-2025
+    env:
+      PYTHONUTF8: "1"
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          choco install ffmpeg -y --no-progress
+          python -m pip install -r Desktop/requirements.txt
+      - run: cargo test --locked --offline
+      - run: cargo build --release --locked --offline
+      - run: python Desktop/check.py
+      - run: python Desktop/studio.py --check

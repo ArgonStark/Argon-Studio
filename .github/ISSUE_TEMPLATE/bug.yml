@@ -1,0 +1,32 @@
+name: Report an editing issue
+description: Help reproduce a problem with synthetic files and no secrets.
+title: "[Studio] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Remove credentials, private paths and project data. Use the [security guide](https://github.com/ArgonStark/Argon-Studio/blob/main/SECURITY.md) for sensitive reports.
+  - type: input
+    id: build
+    attributes:
+      label: Studio version, OS and chip
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What were you making and how can we reproduce it?
+      description: Try the demo project or fresh sample files. Include the duration, format and tools used.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual result
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Additional context
+      description: Include sanitized errors or a public-safe screenshot.

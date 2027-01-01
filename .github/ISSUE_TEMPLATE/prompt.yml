@@ -1,0 +1,45 @@
+name: Propose an editing prompt
+description: Share a reusable editing prompt with an example, without building the app.
+title: "[Prompt] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing your edit. Please use a made-up project name, generic facts and original material.
+        See the [contribution guide](https://github.com/ArgonStark/Argon-Studio/blob/main/Prompts/CONTRIBUTING.md).
+  - type: input
+    id: title
+    attributes:
+      label: Prompt title and category
+      placeholder: Six screens, one product story · Product
+    validations:
+      required: true
+  - type: textarea
+    id: template
+    attributes:
+      label: Reusable prompt
+      description: Include {{subject}} and describe the first shot, timing, edit and any constraints.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Worked example and preview
+      description: Give one example subject and an existing technique ID or explain your own silent example and its license.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Review and limitations
+      description: What should the viewer see, what did you test, and where might it fall short?
+    validations:
+      required: true
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: Contribution
+      options:
+        - label: I can contribute this prompt under MIT and have excluded secrets, private files and music.
+          required: true
