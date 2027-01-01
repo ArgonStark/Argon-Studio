@@ -158,11 +158,12 @@ class Core:
             sys.platform, "libargon_core.so"
         )
         self.dll = ffi.CDLL(str(ROOT / "target" / "release" / lib))
-        if self.dll.argon_core_abi() != 2:
+        if self.dll.argon_core_abi() != 3:
             raise ValueError("Rebuild the media engine")
         sz = ffi.c_size_t
         d = ffi.c_double
         ptr = ffi.POINTER
+        self.dll.argon_screen_layout.argtypes = [sz, sz, d, d, d, ptr(d), sz]
         self.dll.argon_offsets.argtypes = [ptr(d), sz, ptr(d)]
         self.dll.argon_paint.argtypes = [
             sz,
@@ -193,6 +194,20 @@ class Core:
             sz,
         ]
         self.dll.argon_snap.argtypes = [ptr(d), ptr(d), sz, ptr(d), sz, d, ptr(d)]
+
+    def stage(self, w, h, clip):
+        d = clip["detail"]
+        aspect = num(clip["asset"].get("displayAspect", 16 / 9), 0.001, 1000)
+        if clip.get("adjustment", {}).get("quarterTurns", 0) in [1, 3]:
+            aspect = 1 / aspect
+        out = (ffi.c_double * 10)()
+        if self.dll.argon_screen_layout(
+            w, h, aspect, num(d["x"], 0, 1), num(d["y"], 0, 1), out, 10
+        ):
+            raise ValueError(
+                "Invalid screen geometry. Check the source and focus point."
+            )
+        return tuple(map(int, out[:4])), tuple(map(int, out[4:8])), tuple(out[8:])
 
     def boundaries(self, clips):
         if not clips:
@@ -385,12 +400,32 @@ def probe(path):
     seconds = float(streams["format"].get("duration", 0)) if not still else 5
     if not (video or audio) or not 0.04 <= seconds < 86400:
         raise ValueError("Review media format and duration")
-    return visual(
+    result = visual(
         path.resolve(),
         "image" if still else "video" if video else "audio",
         seconds,
         audio,
     )
+    if video:
+        track = next(
+            i
+            for i in streams["streams"]
+            if i["codec_type"] == "video"
+            and not i.get("disposition", {}).get("attached_pic")
+        )
+        w, h = track.get("width", 0), track.get("height", 0)
+        if w and h:
+            aspect = w / h
+            dar = track.get("display_aspect_ratio", "")
+            if re.fullmatch(r"[1-9][0-9]*:[1-9][0-9]*", dar):
+                width, height = map(int, dar.split(":"))
+                aspect = width / height
+            if any(
+                int(z.get("rotation", 0)) % 180 for z in track.get("side_data_list", [])
+            ):
+                aspect = 1 / aspect
+            result["displayAspect"] = num(aspect, 0.001, 1000)
+    return result
 
 
 def source(path):
@@ -424,7 +459,21 @@ def validate(p):
         if a["kind"] not in ("audio", "video", "image"):
             raise ValueError("Invalid asset type")
         num(a["length"], 0.001)
+    if len({c["id"] for c in p["clips"]}) != len(p["clips"]):
+        raise ValueError("Each shot needs a different ID.")
     for c in p["clips"]:
+        if d := c.get("detail"):
+            num(d["x"], 0, 1)
+            num(d["y"], 0, 1)
+            num(d["magnification"], 1, 8)
+            if (
+                not re.fullmatch(r"[0-9A-Fa-f]{6}", d["accent"])
+                or len(d["heading"]) > 160
+                or len(d["brand"]) > 90
+            ):
+                raise ValueError(
+                    "Use a brief heading, a short brand and a six-digit color."
+                )
         secs = num(c["seconds"], 1e-6)
         speed = num(c["speed"], 0.5, 3)
         start = num(c["start"])
@@ -566,11 +615,7 @@ def animate(
     return result
 
 
-def subtitle_image(p, caption, w, h, file):
-    img = Image.new("RGBA", (w, h))
-    if not caption.strip():
-        img.save(file, format="PNG")
-        return
+def bold_font():
     fonts = [
         Path(os.environ.get("WINDIR", r"C:\Windows")) / "Fonts" / "arialbd.ttf",
         Path("/System/Library/Fonts/Supplemental/Arial Bold.ttf"),
@@ -580,14 +625,24 @@ def subtitle_image(p, caption, w, h, file):
     if not chosen:
         raise ValueError("Install Arial Bold or DejaVu Sans Bold for captions")
 
-    def shape(text):
-        if re.search("[\u0590-\u08ff]", text) and not features.check("raqm"):
-            import arabic_reshaper
-            from bidi.algorithm import get_display
+    return chosen
 
-            return get_display(arabic_reshaper.reshape(text))
-        return text
 
+def shape(text):
+    if re.search("[\u0590-\u08ff]", text) and not features.check("raqm"):
+        import arabic_reshaper
+        from bidi.algorithm import get_display
+
+        return get_display(arabic_reshaper.reshape(text))
+    return text
+
+
+def subtitle_image(p, caption, w, h, file):
+    img = Image.new("RGBA", (w, h))
+    if not caption.strip():
+        img.save(file, format="PNG")
+        return
+    chosen = bold_font()
     draw = ImageDraw.Draw(img)
     px = max(11, min(300, int(min(w, h) * 0.058 * float(p.get("subtitleSize", 1)))))
     width = w * min(0.94, max(0.3, float(p.get("subtitleWidth", 0.82))))
@@ -651,6 +706,148 @@ def srt(cues):
     )
 
 
+def screen_plate(core, c, w, h, i, count, path):
+    screen, inset, pointer = core.stage(w, h, c)
+    sx, _, sw, _ = screen
+    dx, dy, dw, _ = inset
+    detail = c["detail"]
+    accent = detail["accent"]
+    if not re.fullmatch(r"[A-Fa-f0-9]{6}", accent):
+        raise ValueError("Check the screen accent.")
+    rgb = bytes.fromhex(accent)
+    base = (12, 16, 21)
+    top = tuple(round(b * 0.84 + x * 0.16) for b, x in zip(base, rgb))
+    plate = Image.linear_gradient("L").resize((w, h))
+    plate = plate.convert("P")
+    plate.putpalette(
+        [round(a + (b - a) * n / 255) for n in range(256) for a, b in zip(top, base)]
+    )
+    plate = plate.convert("RGB")
+    pen = ImageDraw.Draw(plate)
+    unit = min(w, h)
+    pad = max(2, round(unit * 0.01))
+    for n, (x, y, a, b) in enumerate((screen, inset)):
+        pen.rounded_rectangle(
+            (x - pad, y - pad, x + a + pad, y + b + pad),
+            radius=pad,
+            fill=base,
+            outline=tuple(rgb) if n else (80, 88, 94),
+            width=max(1, unit // 440),
+        )
+
+    def label(s, x, y, a, b, px, tone):
+        if not isinstance(s, str) or len(s) > 180:
+            raise ValueError("Use shorter screen labels.")
+        px = max(6, round(px))
+        while True:
+            font = ImageFont.truetype(str(bold_font()), px)
+            lines = []
+            for word in s.split():
+                if lines and font.getlength(shape(lines[-1] + " " + word)) <= a:
+                    lines[-1] += " " + word
+                else:
+                    lines.append(word)
+            if px <= 6 or (
+                len(lines) * px * 1.2 <= b
+                and all(font.getlength(shape(l)) <= a for l in lines)
+            ):
+                break
+            px -= 1
+        for j, line in enumerate(lines[: max(1, int(b / (1.2 * px)))]):
+            pen.text(
+                (round(x), round(y + px * j * 1.2)),
+                shape(line),
+                fill=tone,
+                font=font,
+                anchor="lt",
+            )
+
+    wide = w > h
+    tall = h / w > 1.5
+    left = w * 0.054 if wide else sx
+    upper = h * (0.08 if wide else 0.12 if tall else 0.05)
+    extent = w * 0.891 if wide else sw
+    label(
+        detail.get("brand") or "Feature walkthrough",
+        left,
+        upper,
+        extent * 0.77,
+        unit * 0.049,
+        unit * 0.026,
+        tuple(rgb),
+    )
+    label(
+        f"{i + 1:02}  /  {count:02}",
+        left + extent * 0.82,
+        upper,
+        extent * 0.2,
+        unit * 0.049,
+        unit * 0.022,
+        (220, 227, 231),
+    )
+    if wide:
+        label(
+            detail["heading"], left, h * 0.18, w * 0.30, h * 0.23, unit * 0.074, "white"
+        )
+    else:
+        label(
+            detail["heading"],
+            left,
+            h * (0.159 if tall else 0.096),
+            extent,
+            h * (0.069 if tall else 0.112),
+            unit * (0.072 if tall else 0.055),
+            "white",
+        )
+    zoom = num(detail["magnification"], 1, 8)
+    label(
+        f"DETAIL   /   {zoom:.1f}×",
+        dx,
+        dy - unit * (0.077 if tall else 0.048),
+        dw,
+        unit * 0.04,
+        unit * 0.021,
+        tuple(rgb),
+    )
+    plate.save(path, "PNG")
+    return pointer
+
+
+def upright(c):
+    style = c.get("adjustment") or {}
+    turns = style.get("quarterTurns", 0)
+    if not isinstance(turns, int) or turns not in range(4):
+        raise ValueError("Check rotation.")
+    return ("", "transpose=clock,", "hflip,vflip,", "transpose=cclock,")[turns] + (
+        "hflip," if style.get("mirrored") else ""
+    )
+
+
+def screen_graph(core, c, w, h, n, fps, i, k, plate):
+    screen, inset, _ = core.stage(w, h, c)
+    sx, sy, sw, sh = screen
+    dx, dy, dw, dh = inset
+    d = c["detail"]
+    mag = num(d["magnification"], 1, 8)
+    a = f"min(iw,ih*{dw / dh:.9f})/{mag}"
+    b = f"min(ih,iw/{dw / dh:.9f})/{mag}"
+    x = f"max(0,min(iw-({a}),iw*{num(d['x'], 0, 1)}-({a})/2))"
+    y = f"max(0,min(ih-({b}),ih*{num(d['y'], 0, 1)}-({b})/2))"
+    border = ""
+    if d["outline"]:
+        border = f"drawbox=x='{x}':y='{y}':w='{a}':h='{b}':t='max(2,min(iw,ih)*0.005)':color=0x{d['accent']},"
+    speed = num(c["speed"], 0.5, 3)
+    base = f"[{k}:v:0]{upright(c)}setpts=(PTS-STARTPTS)/{speed},fps={fps},format=yuv444p,split=2[full{i}][focus{i}];"
+    return base + (
+        f"[full{i}]{border}scale={sw}:{sh}:force_original_aspect_ratio=decrease:flags=lanczos,pad={sw}:{sh}:(ow-iw)/2:(oh-ih)/2:0x0c1015,setsar=1[panel{i}];"
+        f"[focus{i}]crop=w='{a}':h='{b}':x='{x}':y='{y}':exact=1,scale={dw}:{dh}:flags=lanczos,setsar=1[detail{i}];"
+        f"[{plate}:v:0][panel{i}]overlay=x={sx}:y={sy}:shortest=1[desk{i}];"
+        f"[desk{i}][detail{i}]overlay=x={dx}:y={dy}:shortest=1,setsar=1"
+        + finish_shot(c, n, fps)
+        + f"[v{i}]"
+    )
+
+
 def shot_filter(c, w, h, n, fps, fit):
     scale = f"scale={w}:{h}:force_original_aspect_ratio="
     result = (
@@ -674,6 +871,11 @@ def shot_filter(c, w, h, n, fps, fit):
         result += (
             f",zoompan=z='{zoom}':x='{x}':y='(ih-ih/zoom)/2':d=1:s={w}x{h}:fps={fps}"
         )
+    return upright(c) + result + finish_shot(c, n, fps)
+
+
+def finish_shot(c, n, fps):
+    result = ""
     if grade := GRADES.get(c["grade"]):
         result += "," + grade
     if c["transition"] in TRANSITIONS[1:]:
@@ -762,6 +964,7 @@ def export(core, p, dest, edge=720, notify=lambda _: None):
             )
             audio.append(f"[a{k}]")
 
+        targets = {}
         for i, c in enumerate(clips):
             a = c["asset"]
             n = durations[i + 1] - durations[i]
@@ -770,9 +973,19 @@ def export(core, p, dest, edge=720, notify=lambda _: None):
             notify(f"Preparing shot {i + 1} of {len(clips)}")
             rate = num(c["speed"], 0.5, 3)
             k = read(a, c["start"], (n / fps + 0.05) * rate, True)
-            graph.append(
-                f"[{k}:v:0]" + shot_filter(c, w, h, n, fps, p["fit"]) + f"[v{i}]"
-            )
+            if c.get("detail"):
+                background = scratch / f"stage-{i}.png"
+                targets[c["id"]] = screen_plate(
+                    core, c, w, h, i, len(clips), background
+                )
+                plate = read(
+                    visual(background, "image", n / fps), 0, n / fps + 0.05, True
+                )
+                graph.append(screen_graph(core, c, w, h, n, fps, i, k, plate))
+            else:
+                graph.append(
+                    f"[{k}:v:0]" + shot_filter(c, w, h, n, fps, p["fit"]) + f"[v{i}]"
+                )
             if a["audio"] and c["gain"] > 0:
                 mix(a, c["start"], n / fps * rate, c["gain"], durations[i] / fps, rate)
         graph.append(
@@ -786,9 +999,18 @@ def export(core, p, dest, edge=720, notify=lambda _: None):
             start = num(layer["start"])
             length = num(layer["duration"], 0.001)
             asset = layer.get("asset")
+            marker = layer.get("marker")
+            if marker and marker["shot"] not in targets:
+                continue
             if asset:
                 k = read(asset, 0, length, True)
-                width = max(2, round(num(layer["size"], 0.01, 1) * w / 2) * 2)
+                base_width = min(w, h) if marker else w
+                if layer.get("artwork"):
+                    base_width = int(
+                        min(w, h)
+                        * min(1, num(asset.get("displayAspect", 1), 0.001, 1000))
+                    )
+                width = max(2, int(num(layer["size"], 0.01, 1) * base_width / 2) * 2)
             else:
                 file = scratch / f"label{index}.png"
                 subtitle_image(
@@ -812,8 +1034,14 @@ def export(core, p, dest, edge=720, notify=lambda _: None):
             graph.append(
                 f"[{k}:v:0]scale={width}:-2,format=rgba,colorchannelmixer=aa={alpha},setpts=PTS-STARTPTS+{start}/TB[fg{k}]"
             )
+            px = f"W*({x}+{dx}*(t-{start})/{length})-w/2"
+            py = f"H*({y}+{dy}*(t-{start})/{length})-h/2"
+            if marker:
+                tx, ty = targets[marker["shot"]]
+                px += f"+W*({tx - 0.5})-w*({num(marker['point']['x'], 0, 1) - 0.5})"
+                py += f"+H*({ty - 0.5})-h*({num(marker['point']['y'], 0, 1) - 0.5})"
             graph.append(
-                f"[{last}][fg{k}]overlay=x='W*({x}+{dx}*(t-{start})/{length})-w/2':y='H*({y}+{dy}*(t-{start})/{length})-h/2':enable='between(t,{start},{start + length})':eof_action=pass:repeatlast=0[layer{k}]"
+                f"[{last}][fg{k}]overlay=x='{px}':y='{py}':enable='gte(t,{start})*lt(t,{start + length})':eof_action=pass:repeatlast=0[layer{k}]"
             )
             last = f"layer{k}"
         if p["burn"] and cues:
@@ -981,12 +1209,24 @@ def draft(p, script, seconds=3.0):
 
     result = copy.deepcopy(p)
     lines = [s.strip() for s in script.splitlines() if s.strip()]
-    images = [a for a in result["media"] if a["kind"] in ("video", "image")]
+    extras = {a.get("asset", {}).get("id") for a in result["layers"] if a.get("asset")}
+    extras.add(result.get("logo"))
+    for cast in result.get("characters") or []:
+        extras.add(cast.get("reference"))
+        extras.update(z["id"] for z in cast.get("poses") or [])
+    extras.difference_update(c["asset"]["id"] for c in result["clips"])
+    images = [
+        a
+        for a in result["media"]
+        if a["kind"] in ("video", "image") and a["id"] not in extras
+    ]
     if not lines or not images:
         raise ValueError("Enter a line of script and add a picture or clip first.")
     if len(lines) > 300:
         raise ValueError("Split the script into sections of up to 300 shots.")
     result.update(clips=[], cues=[], layers=[], brief=script)
+    result.pop("soundDraft", None)
+    result["sounds"] = [a for a in result["sounds"] if not a.get("generatedCue")]
     for i, line in enumerate(lines):
         asset = images[i % len(images)]
         item = shot(asset, line, num(seconds, 0.25, 600))
@@ -998,31 +1238,31 @@ def draft(p, script, seconds=3.0):
     return result
 
 
-def thumb(p, clip, edge=270):
-    """Return the first composited frame of a shot for the portable inspector."""
+def focus_source(clip):
     from io import BytesIO
 
     path = source(clip["asset"]["path"])
-    w, h = size(p["ratio"], edge)
-    fps = p.get("rate", 24)
-    if fps not in RATES:
-        raise ValueError("Unknown rate")
-    vf = shot_filter(
-        {**clip, "transition": "Cut"}, w, h, round(fps * clip["seconds"]), fps, p["fit"]
+    filters = (
+        upright(clip) + "scale=792:435:force_original_aspect_ratio=decrease,setsar=1"
     )
     data = run(
         "ffmpeg",
         [
             "-v",
             "error",
-            "-ss",
-            str(num(clip["start"])),
+            *(
+                ["-ss", str(num(clip["start"]))]
+                if clip["asset"]["kind"] == "video"
+                else []
+            ),
             *args_for(path),
+            "-map",
+            "0:V:0",
             "-an",
             "-frames:v",
             "1",
             "-vf",
-            vf,
+            filters,
             "-f",
             "image2pipe",
             "-vcodec",
@@ -1031,6 +1271,68 @@ def thumb(p, clip, edge=270):
         ],
         20,
     )
+    return Image.open(BytesIO(data)).convert("RGB")
+
+
+def thumb(p, clip, edge=270, core=None):
+    """Return the first composited frame of a shot for the portable inspector."""
+    from io import BytesIO
+
+    path = source(clip["asset"]["path"])
+    w, h = size(p["ratio"], edge)
+    fps = p.get("rate", 24)
+    if fps not in RATES:
+        raise ValueError("Unknown rate")
+    view = {**clip, "transition": "Cut"}
+    inputs = (
+        ["-ss", str(num(clip["start"]))]
+        if clip["asset"]["kind"] == "video"
+        else ["-loop", "1", "-framerate", str(fps), "-t", "0.4"]
+    ) + args_for(path)
+    with tempfile.TemporaryDirectory(prefix="argon-preview-") as temp:
+        if clip.get("detail"):
+            core = core or Core()
+            panel = Path(temp) / "plate.png"
+            i = next((i for i, c in enumerate(p["clips"]) if c["id"] == clip["id"]), 0)
+            screen_plate(core, view, w, h, i, len(p["clips"]), panel)
+            inputs += [
+                "-loop",
+                "1",
+                "-framerate",
+                str(fps),
+                "-t",
+                "0.4",
+                *args_for(panel),
+            ]
+            chain = [
+                "-filter_complex",
+                screen_graph(core, view, w, h, 1, fps, 0, 0, 1),
+                "-map",
+                "[v0]",
+            ]
+        else:
+            chain = [
+                "-vf",
+                shot_filter(view, w, h, round(fps * clip["seconds"]), fps, p["fit"]),
+            ]
+        data = run(
+            "ffmpeg",
+            [
+                "-v",
+                "error",
+                *inputs,
+                "-an",
+                "-frames:v",
+                "1",
+                *chain,
+                "-f",
+                "image2pipe",
+                "-vcodec",
+                "png",
+                "-",
+            ],
+            20,
+        )
     plate = Image.open(BytesIO(data)).convert("RGBA")
     if p.get("burn") and clip["caption"] and not p["cues"]:
         label = BytesIO()

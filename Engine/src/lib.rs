@@ -5,12 +5,13 @@ use std::slice;
 
 pub mod audio;
 pub mod changes;
+pub mod layout;
 pub mod timeline;
 pub mod vision;
 
 #[no_mangle]
 pub extern "C" fn argon_core_abi() -> u32 {
-    2
+    3
 }
 
 /// Analyze native-endian mono 8 kHz PCM in 20 ms windows.
@@ -264,4 +265,30 @@ pub unsafe extern "C" fn argon_swatch_coverage(
     } else {
         1
     }
+}
+
+/// Compute two even-pixel product panels and a normalized pointer position.
+/// # Safety
+/// The caller must supply an aligned output buffer for ten doubles.
+#[no_mangle]
+pub unsafe extern "C" fn argon_screen_layout(
+    width: usize,
+    height: usize,
+    aspect: f64,
+    x: f64,
+    y: f64,
+    out: *mut f64,
+    count: usize,
+) -> i32 {
+    if out.is_null() || count != 10 {
+        return -1;
+    }
+    let Some(stage) = layout::stage(width, height, aspect, x, y) else {
+        return -2;
+    };
+    let dest = unsafe { slice::from_raw_parts_mut(out, 10) };
+    dest[0..4].copy_from_slice(&stage.screen);
+    dest[4..8].copy_from_slice(&stage.inset);
+    dest[8..10].copy_from_slice(&stage.point);
+    0
 }

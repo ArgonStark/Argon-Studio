@@ -90,7 +90,7 @@ ARGON_RELEASE=1 zsh build.sh
 open "outputs/Argon Studio.app"
 ```
 
-The build produces a locally ad-hoc signed bundle. Public distribution with a verified developer identity and notarization requires separate release work. Keep FFmpeg and FFprobe installed. Set tool paths in the app if they are outside the usual locations. A smaller [desktop companion](Desktop/README.md) supports editing portable projects on Windows and shares the Rust engine.
+The build produces a locally ad-hoc signed bundle. Public distribution with a verified developer identity and notarization requires separate release work. Keep FFmpeg and FFprobe installed. Set tool paths in the app if they are outside the usual locations. A smaller [desktop companion](Desktop/README.md) supports editing portable projects on Windows and shares the Rust engine for timing, screen geometry, analysis, animation and effects.
 
 ## Connect tools when you need them
 

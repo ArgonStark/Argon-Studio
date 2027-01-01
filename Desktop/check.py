@@ -3,8 +3,11 @@
 import faulthandler
 import json
 import sys
+from copy import deepcopy
 from pathlib import Path
 from tempfile import TemporaryDirectory
+
+from links import align, limitations, split_linked
 
 from engine import (
     ROOT,
@@ -13,13 +16,137 @@ from engine import (
     demo,
     executable,
     export,
+    focus_source,
     probe,
     project,
     run,
     save_portable,
     shot,
+    thumb,
     uid,
 )
+
+
+def check_screen_exchange(core, tmp, sound, alpha):
+    original = probe(ROOT / "Documentation" / "Images" / "guide.jpg")
+    first = shot(original, "یک راهنمای تازه", 1.2)
+    first["detail"] = {
+        "heading": "Pick a color",
+        "brand": "Argon Studio",
+        "accent": "83F0C6",
+        "x": 0.249,
+        "y": 0.371,
+        "magnification": 4.8,
+        "outline": True,
+    }
+    screen, detail, target = core.stage(1080, 1920, first)
+    assert screen == (68, 470, 804, 454) and detail == (68, 1060, 804, 216)
+    assert 0.20 < target[0] < 0.28 and 0.29 < target[1] < 0.36
+    assert focus_source(first).width > 600
+    label = "C69EE7B9-CBB0-4CF2-BA20-C7A590E0FE74"
+    p = demo()
+    p["ratio"] = "9:16"
+    p["media"] = [original, alpha["asset"], sound["asset"]]
+    p["clips"] = [first, shot(original, "Another control", 1)]
+    p["characters"] = [
+        {
+            "id": label,
+            "name": "Sprig",
+            "silhouette": "",
+            "wardrobe": "",
+            "voice": "",
+            "avoid": "",
+            "reference": original["id"],
+        }
+    ]
+    base = {
+        **alpha,
+        "id": uid(),
+        "asset": original,
+        "size": 0.12,
+        "duration": 1.2,
+        "artwork": {"shot": first["id"], "character": label},
+    }
+    tip = {
+        **alpha,
+        "id": uid(),
+        "start": 0.85,
+        "duration": 0.35,
+        "marker": {
+            "shot": first["id"],
+            "point": {"x": target[0], "y": target[1]},
+            "delay": 0.85,
+        },
+    }
+    p["layers"] = [base, tip]
+    cue = {
+        "id": uid(),
+        "kind": "Effect",
+        "effect": "Soft tap",
+        "duration": 0.2,
+        "text": "Soft tap",
+        "gain": 0.2,
+        "delay": 0.7,
+        "shot": first["id"],
+        "enabled": True,
+    }
+    p["soundDraft"] = [cue]
+    p["sounds"] = [
+        {
+            **sound,
+            "id": uid(),
+            "offset": 0.7,
+            "playFor": 0.2,
+            "generatedCue": cue["id"],
+        },
+        sound,
+    ]
+    assert limitations(p)
+    initial = deepcopy(p["clips"])
+    p["clips"].reverse()
+    align(core, p, initial)
+    assert p["layers"][0]["start"] == 1 and p["layers"][1]["start"] == 1.85
+    assert (
+        p["sounds"][0]["offset"] == 1.7 and p["sounds"][1]["offset"] == sound["offset"]
+    )
+    earlier = deepcopy(p["clips"])
+    first["seconds"] = 0.6
+    second = deepcopy(first)
+    second.update(id=uid(), transition="Cut")
+    p["clips"].append(second)
+    split_linked(p, first["id"], second["id"], 0.6)
+    align(core, p, earlier)
+    assert (
+        p["layers"][1]["artwork"]["shot"] == second["id"]
+        and p["layers"][1]["start"] == 1.6
+    )
+    assert p["layers"][2]["marker"]["shot"] == second["id"]
+    assert abs(p["layers"][2]["start"] - 1.85) < 1e-6
+    assert abs(p["sounds"][0]["offset"] - 1.7) < 1e-6
+    assert p["soundDraft"][0]["shot"] == second["id"]
+    incoming = project(save_portable(p, tmp / "Screen"))
+    assert (
+        incoming["clips"][2]["detail"] == first["detail"]
+        and len(incoming["layers"]) == 3
+    )
+    preview = thumb(incoming, incoming["clips"][1], 270, core)
+    assert preview.size == (270, 480)
+    # The exposed button is mint in the inset. A plain letterboxed image has
+    # no matching rectangle near this position.
+    pixels = [
+        preview.getpixel((x, y))[:3] for y in range(270, 315) for x in range(34, 184)
+    ]
+    assert sum(1 for r, g, b in pixels if g > 166 and g > r + 23 and b > 120) > 125
+    movie = export(core, incoming, tmp / "DesktopWalkthrough", 270, notify=print)
+    result = probe(movie)
+    assert result["audio"] and abs(result["length"] - 2.2) < 0.08
+    previous = deepcopy(p["clips"])
+    p["clips"].pop()
+    align(core, p, previous)
+    assert not p["soundDraft"] and len(p["sounds"]) == 1 and len(p["layers"]) == 1
+    print(
+        "Desktop product inset, portable round trip, reordered sound and split artwork OK"
+    )
 
 
 def test(tmp):
@@ -100,6 +227,7 @@ def test(tmp):
             "bpm": bpm,
         }
     ]
+    check_screen_exchange(core, tmp, deepcopy(p["sounds"][0]), deepcopy(p["layers"][0]))
     mixed = export(core, p, tmp / "Mixed", 270, notify=print)
     assert probe(mixed)["audio"]
     # Decode the track to verify that the offset is audible, not just metadata.

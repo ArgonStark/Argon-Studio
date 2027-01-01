@@ -16,7 +16,7 @@ enum MediaCore {
     }
   }
   static func audio(_ pcm: Data) throws -> ([Double], [Double], Double) {
-    guard abi == 2 else { throw Problem.incompatible }
+    guard abi == 3 else { throw Problem.incompatible }
     guard pcm.count >= 1602, pcm.count % 2 == 0, pcm.count <= 28_800_000 else {
       throw Problem.invalidAudio
     }
@@ -37,6 +37,17 @@ enum MediaCore {
     wave.removeLast(peakCapacity - used)
     beats.removeLast(beatCapacity - count)
     return (wave, beats, tempo)
+  }
+  static func screenLayout(
+    _ width: Int, _ height: Int, aspect: Double = 1, x: Double = 0.5, y: Double = 0.5
+  ) -> [Double] {
+    var buffer = [Double](repeating: 0, count: 10)
+    // Geometry is validated when media enters the project. Invalid dimensions
+    // still get a finite tiny fallback before an export reports the problem.
+    if argon_screen_layout(width, height, aspect, x, y, &buffer, 10) != 0 {
+      return [0, 0, 2, 2, 0, 0, 2, 2, 0.5, 0.5]
+    }
+    return buffer
   }
   static func offsets(_ seconds: [Double]) -> [Double] {
     if seconds.isEmpty { return [0] }

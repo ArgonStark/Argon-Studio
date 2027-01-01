@@ -4,6 +4,7 @@
 #include <stddef.h>
 
 uint32_t argon_core_abi(void);
+int32_t argon_screen_layout(size_t width, size_t height, double aspect, double x, double y, double *out, size_t count);
 int32_t argon_audio_analyze(const int16_t *samples, size_t count, double *wave, size_t wave_capacity,
                             double *markers, size_t marker_capacity, size_t *wave_len, size_t *marker_len, double *bpm);
 int32_t argon_offsets(const double *seconds, size_t count, double *positions);

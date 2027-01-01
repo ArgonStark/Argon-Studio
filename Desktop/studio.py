@@ -16,6 +16,7 @@ from tkinter import filedialog as fd
 from tkinter import messagebox as msg
 from tkinter import ttk
 
+from links import align, limitations, split_linked
 from PIL import Image, ImageTk
 
 import engine as e
@@ -314,7 +315,7 @@ class Studio:
         title(b, "Local first cut")
         label(
             b,
-            "Write a caption per line. Your visuals are used in bin order. This replaces the picture edit, layers and timed captions.",
+            "Write a caption per line. Your visuals are used in bin order. This replaces the picture edit, layers, generated sound and timed captions.",
             wraplength=245,
             justify="left",
             tone=DIM,
@@ -428,6 +429,40 @@ class Studio:
             tone=DIM,
         ).pack(anchor="w", pady=6)
         f = panel(notes, padx=7)
+        notes.add(f, text="Focus")
+        title(f, "Screen detail")
+        label(f, "Heading", tone=DIM).pack(anchor="w")
+        self.step_name = field(f, width=18)
+        label(f, "Brand", tone=DIM).pack(anchor="w")
+        self.step_brand = field(f, width=18)
+        self.positions = {}
+        for name, keyname in [
+            ("Left %", "x"),
+            ("Top %", "y"),
+            ("Zoom", "magnification"),
+            ("Color", "accent"),
+        ]:
+            q = row(f)
+            label(q, name, tone=DIM).pack(side="left")
+            box = panel(q)
+            box.pack(side="right")
+            self.positions[keyname] = field(box, width=10)
+        self.outline = tk.BooleanVar(value=True)
+        ttk.Checkbutton(f, text="Outline", variable=self.outline).pack(
+            anchor="w", pady=6
+        )
+        button(row(f), "Pick on source…", self.point_to)
+        controls = row(f)
+        button(controls, "Apply focus", self.apply_focus, True)
+        button(controls, "Remove", lambda: self.apply_focus(clear=True))
+        label(
+            f,
+            "Select the center of the control. The same spot appears in the close-up.",
+            tone=DIM,
+            wraplength=203,
+            justify="left",
+        ).pack(anchor="w", pady=8)
+        f = panel(notes, padx=7)
         notes.add(f, text="Audio")
         title(f, "Tracks")
         self.mixer = scrolling(f, 4)
@@ -482,6 +517,9 @@ class Studio:
     def mutate(self, p, k=None):
         if self.busy:
             raise ValueError("Wait for the current task.")
+        if p["clips"] != self.p["clips"]:
+            p = deepcopy(p)
+            align(self.core, p, self.p["clips"])
         e.validate(p)
         self.history = (self.history + [(self.p, self.k)])[-45:]
         self.redo = []
@@ -606,6 +644,16 @@ class Studio:
         self.k = k
         c = self.p["clips"][k]
         write(self.caption, c["caption"])
+        d = c.get("detail") or {}
+        self.step_name.set(d.get("heading", f"Step {k + 1}"))
+        self.step_brand.set(d.get("brand", self.p.get("brandName") or ""))
+        self.outline.set(d.get("outline", True))
+        for axis in ("x", "y"):
+            self.positions[axis].set(
+                f"{100 * d.get(axis, 0.5):.5f}".rstrip("0").rstrip(".")
+            )
+        self.positions["magnification"].set(d.get("magnification", 2.8))
+        self.positions["accent"].set(d.get("accent", "83F0C6"))
         for name, v in self.fields.items():
             v.set(c[name])
         self.revision += 1
@@ -614,7 +662,7 @@ class Studio:
 
         def frame():
             try:
-                self.queue.put(("frame", n, e.thumb(p, c)))
+                self.queue.put(("frame", n, e.thumb(p, c, core=self.core)))
             except (
                 ValueError,
                 KeyError,
@@ -680,6 +728,56 @@ class Studio:
             )
         self.mutate(p)
 
+    def point_to(self):
+        self.require()
+        selected = self.p["clips"][self.k]
+
+        def choose(img):
+            if self.k < 0 or selected != self.p["clips"][self.k]:
+                return
+            modal = tk.Toplevel(self.window)
+            modal.title("Click the control to magnify")
+            modal.configure(bg=PANEL)
+            preview = ImageTk.PhotoImage(img)
+            canvas = tk.Canvas(
+                modal, width=img.width, height=img.height, highlightthickness=0
+            )
+            canvas.preview = preview
+            canvas.create_image(0, 0, anchor="nw", image=preview)
+            canvas.pack()
+
+            def pick(event):
+                self.positions["x"].set(f"{event.x / img.width * 100:.4f}")
+                self.positions["y"].set(f"{event.y / img.height * 100:.4f}")
+                modal.destroy()
+
+            canvas.bind("<Button-1>", pick)
+            modal.bind("<Escape>", lambda _evt: modal.destroy())
+            modal.transient(self.window)
+            modal.grab_set()
+
+        self.async_task(
+            "Loading source frame", lambda: e.focus_source(selected), choose
+        )
+
+    def apply_focus(self, clear=False):
+        self.require()
+        p = deepcopy(self.p)
+        c = p["clips"][self.k]
+        if clear:
+            c.pop("detail", None)
+        else:
+            c["detail"] = {
+                "heading": self.step_name.get().strip(),
+                "brand": self.step_brand.get().strip(),
+                "x": e.num(self.positions["x"].get(), 0, 100) / 100,
+                "y": e.num(self.positions["y"].get(), 0, 100) / 100,
+                "magnification": e.num(self.positions["magnification"].get(), 1, 8),
+                "accent": self.positions["accent"].get().strip().lstrip("#"),
+                "outline": self.outline.get(),
+            }
+        self.mutate(p)
+
     def settings(self):
         p = deepcopy(self.p)
         p.update(
@@ -717,6 +815,7 @@ class Studio:
         if c["asset"]["kind"] == "video":
             second["start"] += c["seconds"] * c["speed"]
         p["clips"].insert(self.k + 1, second)
+        split_linked(p, c["id"], second["id"], c["seconds"])
         self.mutate(p, self.k + 1)
 
     def remove(self):
@@ -1056,6 +1155,13 @@ class Studio:
     def export(self):
         if not self.p["clips"]:
             raise ValueError("Add your first shot.")
+        notes = limitations(self.p)
+        if notes and not msg.askokcancel(
+            "Review portable render",
+            "\n".join(notes)
+            + "\n\nThe portable project retains the original settings. Export a desktop preview?",
+        ):
+            return
         folder = self.new_folder("Argon Output")
         if folder:
             p = self.p
@@ -1097,6 +1203,12 @@ def check(studio):
     write(studio.script, "First light\nسلام دنیا")
     studio.cut()
     assert len(studio.p["clips"]) == 2
+    studio.step_name.set("Select a title")
+    studio.positions["x"].set("33")
+    studio.apply_focus()
+    assert studio.p["clips"][studio.k]["detail"]["x"] == 0.33
+    studio.apply_focus(clear=True)
+    assert "detail" not in studio.p["clips"][studio.k]
     studio.split()
     assert len(studio.p["clips"]) == 3
     studio.undo()

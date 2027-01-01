@@ -198,7 +198,7 @@ The main application is the native Mac editor. Read each row for the actual scop
 
 | # | Capability | Path | What to expect |
 | --- | --- | --- | --- |
-| 134 | Cross-Platform Desktop Application | Partial | The native Mac editor and Windows companion share Rust and the project format. Advanced tools and render fidelity differ. |
+| 134 | Cross-Platform Desktop Application | Partial | The Mac editor and Windows companion share Rust, editable screen insets, linked artwork, timing and the project format. Advanced panels and render fidelity differ. |
 | 135 | Dependency Manager | Local | Find locally installed media and AI tools and configure executable paths. Dependencies are installed separately. |
 | 136 | API Provider Manager | Local | Store API keys in the macOS Keychain, select project permissions and review each operation. |
 | 137 | Usage Monitor | Connected | Review per-project request status, reservations, reported tokens and OpenRouter credits. Refresh available Codex, OpenRouter key and ElevenLabs plan counters. CSV export stays local. |

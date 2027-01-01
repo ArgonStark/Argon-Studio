@@ -15,33 +15,14 @@ struct ProductStage {
     height = h
     wide = w > h
     tall = Double(h) / Double(w) > 1.50
-    func pane(_ x: Double, _ y: Double, _ a: Double, _ b: Double) -> Panel {
-      func even(_ n: Double) -> Int { 2 * Int((n / 2).rounded()) }
-      return Panel(
-        x: even(Double(w) * x), y: even(Double(h) * y), w: max(2, even(Double(w) * a)),
-        h: max(2, even(Double(h) * b)))
-    }
-    if w > h {
-      screen = pane(0.391, 0.196, 0.553, 0.553)
-      detail = pane(0.054, 0.52, 0.299, 0.229)
-    } else if Double(h) / Double(w) > 1.5 {
-      screen = pane(0.063, 0.245, 0.745, 0.236)
-      detail = pane(0.063, 0.552, 0.745, 0.113)
-    } else {
-      let r = Double(w) / Double(h)
-      let a = min(0.80, 0.352 * 16 / 9 / r)
-      screen = pane((1 - a) / 2, 0.233, a, a * 9 / 16 * r)
-      detail = pane((1 - a) / 2, 0.655, a, 0.132)
-    }
+    let values = MediaCore.screenLayout(w, h)
+    screen = Panel(x: Int(values[0]), y: Int(values[1]), w: Int(values[2]), h: Int(values[3]))
+    detail = Panel(x: Int(values[4]), y: Int(values[5]), w: Int(values[6]), h: Int(values[7]))
   }
   func point(for clip: Clip) -> InkPoint {
-    let aspect = clip.pictureAspect
-    let region = screen.bounds
-    let fitWidth = min(region.width, region.height * aspect)
-    let fitHeight = min(region.height, region.width / aspect)
-    return InkPoint(
-      (region.midX + ((clip.detail?.x ?? 0.5) - 0.5) * fitWidth) / Double(width),
-      (region.midY + ((clip.detail?.y ?? 0.5) - 0.5) * fitHeight) / Double(height))
+    let layout = MediaCore.screenLayout(
+      width, height, aspect: clip.pictureAspect, x: clip.detail?.x ?? 0.5, y: clip.detail?.y ?? 0.5)
+    return InkPoint(layout[8], layout[9])
   }
   func plate(_ style: ScreenDetail, index: Int, count: Int, to file: URL) throws {
     let w = CGFloat(width)
