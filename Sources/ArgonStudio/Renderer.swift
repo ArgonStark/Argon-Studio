@@ -114,14 +114,6 @@ final class Runner: @unchecked Sendable {
       ])
   }
 }
-func dimensions(_ ratio: String, _ edge: Int) -> (Int, Int) {
-  switch ratio {
-  case "1:1": return (edge, edge)
-  case "4:5": return (edge, edge * 5 / 8 * 2)
-  case "9:16": return (edge, edge * 8 / 9 * 2)
-  default: return (edge * 8 / 9 * 2, edge)
-  }
-}
 extension Runner {
   func render(
     _ project: Project, to url: URL, edge: Int = 720, previewSource: Project? = nil,

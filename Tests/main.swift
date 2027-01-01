@@ -197,6 +197,51 @@ do {
   animated.ratio = "16:9"
   animated.rate = 24
   animated.clips = [Clip(asset: try r.probe(darkURL), seconds: 2)]
+  for preset in InkPreset.allCases {
+    let drawing = DrawingRecipe.example(preset, ratio: "9:16", fps: 30)
+    precondition(drawing.valid && drawing.index(at: drawing.frames - 1) == drawing.cels.count - 1)
+    let item = try r.renderDrawing(drawing, edge: 180, folder: home)
+    precondition(item.drawing == drawing && item.kind == "video" && !item.audio)
+  }
+  var boxes = DrawingRecipe()
+  let rectangle = InkStroke(
+    tool: .fill, points: [InkPoint(0.05, 0.05), InkPoint(0.25, 0.25)], color: "FFFFFF")
+  boxes.cels = [
+    DrawingCel(hold: 6, strokes: [rectangle]),
+    DrawingCel(hold: 18, strokes: [rectangle.shifted(x: 0.65, y: 0.6)]),
+  ]
+  let animBox = try r.renderDrawing(boxes, edge: 180, folder: home)
+  var testDrawing = animated
+  testDrawing.layers = [Layer(asset: animBox, start: 0.25, duration: 1, size: 1, fade: false)]
+  let draftPath = home.appendingPathComponent("Overlay.mp4")
+  try r.render(testDrawing, to: draftPath, edge: 180)
+  let samples = try r.exec(
+    ff, ["-v", "error", "-i", draftPath.path, "-pix_fmt", "gray", "-f", "rawvideo", "-"])
+  func marked(_ f: Int, _ x: Int, _ y: Int) -> Bool { samples[(f * 180 + y) * 320 + x] > 210 }
+  precondition(
+    samples.count == 48 * 320 * 180 && !marked(5, 40, 22) && marked(6, 40, 22) && marked(11, 40, 22)
+  )
+  precondition(!marked(12, 40, 22) && marked(12, 252, 135) && !marked(31, 252, 135))
+  precondition(!marked(8, 240, 90))
+  let guideFrame = try r.drawingGuide(testDrawing, at: 0.37, excluding: nil)
+  precondition(guideFrame.count > 100)
+  let drawingFolder = home.appendingPathComponent("Drawing project")
+  try testDrawing.package(at: drawingFolder)
+  let (roundTrip, _) = try Project.loadFile(drawingFolder.appendingPathComponent("Project.argon"))
+  precondition(roundTrip.layers[0].asset?.drawing == boxes)
+  boxes.cels.removeLast()
+  for (n, tool) in MarkTool.allCases.enumerated() {
+    let x = Double(n + 1) / 11.0
+    boxes.cels[0].strokes.append(
+      InkStroke(tool: tool, points: [InkPoint(x, 0.4), InkPoint(x + 0.08, 0.6)]))
+  }
+  let staticBox = try r.renderDrawing(boxes, edge: 180, folder: home)
+  precondition(staticBox.kind == "image" && staticBox.drawing?.containsBox == true)
+  boxes.cels[0].hold = -1
+  precondition(!boxes.valid)
+  print(
+    "Vector drawing presets, cel timing, vertical coordinates, clean transparency and portable re-edit OK"
+  )
   let high = LayerTransform(zoom: 1.5, angle: 90, alpha: 1)
   let low = LayerTransform(zoom: 0.3, angle: 0, alpha: 0)
   var badge = Layer(

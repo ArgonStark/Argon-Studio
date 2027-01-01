@@ -28,6 +28,12 @@ Open **Create → Review frames**. Sample a recording and search for on-screen l
 
 ![Review frames sampled from a product tour](Documentation/Images/frames.jpg)
 
+### Show where to click
+
+Choose **Editor → Layers → Add → Drawing** for a [vector animation](Documentation/Drawing.md). Park on the right frame, place a click pulse, draw an arrow or build a frame-by-frame animation. Keep the graphic editable and check it in every delivery format.
+
+![Editing an arrow over a recorded tutorial in Drawing](Documentation/Images/drawing.jpg)
+
 ## What is in the Mac app
 
 - **Director** builds a timed, editable shot list. Codex uses the local App Server for ChatGPT sign-in, model selection, optional research, specialist delegation and reviewable requests to other providers. A local planner works from supplied material without a model.

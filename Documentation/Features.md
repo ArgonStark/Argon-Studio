@@ -87,7 +87,7 @@ The main application is the native Mac editor. Read each row for the actual scop
 | 55 | Programmatic Video Generation | Local | Generate and edit an independent Remotion project or make procedural scenes and overlays in Rust. |
 | 56 | AI Video Generation | Connected | Use fal or Runway to submit supported video jobs, track a task ID and import eligible results. |
 | 57 | AI Image Generation | Connected | Submit an image description to the fal image route or run a selected local ComfyUI workflow. |
-| 58 | 2D Animation Generation | Partial | Create animated layers, charts, keyframed graphics and Remotion scenes. Hand-drawn frame editing requires another tool. |
+| 58 | 2D Animation Generation | Local | Draw with nine vector tools, duplicate cels, set frame holds, review onion skins and render transparent animation or a complete shot. Save and reopen editable drawings. |
 | 59 | 3D Animation Generation | Local | Export an editable Blender scene or render a trusted Blender project. The editor imports a flattened movie. |
 | 60 | Hybrid Video Generation | Local | Combine real sources, rendered graphics, imported clips, captions and audio on one timeline. |
 | 61 | Text-to-Video | Connected | Send text to a supported video service for a short shot. Local scripting can also assemble an edit from supplied assets. |

@@ -19,7 +19,7 @@ swiftc "${compile_flags[@]}" -swift-version 5 -module-cache-path work/build/modu
 cp work/build/ArgonStudio "$dir/MacOS/"
 cp Info.plist "$dir/"
 res="Sources/ArgonStudio/Resources"
-cp "$res"/*.{png,json,icns} Documentation/{LibrarySources,Attribution,Connections,Audio,UseCases,UsingFootage}.md Documentation/Feature-Status.html LICENSE "$dir/Resources/"
+cp "$res"/*.{png,json,icns} Documentation/{LibrarySources,Attribution,Connections,Audio,UseCases,UsingFootage,Drawing}.md Documentation/Feature-Status.html LICENSE "$dir/Resources/"
 for name in Posters Previews Providers Stills; do
   mkdir -p "$dir/Resources/$name"
   cp "$res/$name/"* "$dir/Resources/$name/"

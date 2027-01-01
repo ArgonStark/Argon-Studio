@@ -100,7 +100,7 @@ import SwiftUI
       else { throw Failure("Missing creative library") }
       let dir = URL(fileURLWithPath: CommandLine.arguments.last!)
       studio.checkFolder = dir
-      for i in 0...23 {
+      for i in 0...24 {
         if i == 6 {
           studio.setBoard(
             Storyboard.local("یک ریلز ۱۵ ثانیه‌ای فارسی از غروب با رنگ گرم بساز", project: studio.p))
@@ -156,6 +156,25 @@ import SwiftUI
           studio.creativeModel = "Codex"
           studio.sampleQuestion = "Which frame makes the result clear first?"
           print("Explicit attachments, sample scoping and visual review OK")
+        } else if i == 24 {
+          let screen = studio.p.media.first { $0.name.hasSuffix("studio-feature-demo.mp4") }!
+          studio.p.clips[0].asset = screen
+          studio.p.clips[0].caption = ""
+          studio.p.clips[0].start = 5
+          studio.choose(0)
+          studio.p.burn = false
+          studio.openDrawing()
+          while studio.busy { try await Task.sleep(nanoseconds: 50_000_000) }
+          guard studio.drawing.guide != nil else {
+            throw Failure("Guide unavailable · " + (studio.error ?? ""))
+          }
+          studio.drawing.apply(.guide, at: InkPoint(0.54, 0.45))
+          studio.drawing.index = 8
+          studio.drawing.add(copy: true)
+          precondition(studio.drawing.book.cels.count == 13)
+          studio.drawing.undo(false)
+          precondition(studio.drawing.book.cels.count == 12)
+          studio.drawing.index = 9
         } else if i >= 18 {
           studio.page = 9
           studio.community.load()
@@ -249,6 +268,20 @@ import SwiftUI
         try rep.representation(using: .png, properties: [:])!.write(
           to: dir.appendingPathComponent("Native-\(i).png"))
       }
+      studio.commitDrawing(asCopy: false, edge: 270)
+      while studio.busy { try await Task.sleep(nanoseconds: 50_000_000) }
+      guard let layer = studio.p.layers.last, layer.asset?.drawing?.name == "Draw an arrow" else {
+        throw Failure(studio.error ?? "Drawing missing.")
+      }
+      studio.openDrawing(layer: layer)
+      while studio.busy { try await Task.sleep(nanoseconds: 50_000_000) }
+      studio.drawing.apply(.click, at: InkPoint(0.45, 0.32))
+      studio.commitDrawing(asCopy: false, edge: 270)
+      while studio.busy { try await Task.sleep(nanoseconds: 50_000_000) }
+      precondition(
+        studio.p.layers.last?.id == layer.id
+          && studio.p.layers.last?.asset?.drawing?.name == "Click pulse")
+      print("Drawing editor, transparency guide, undo and replacing one layer OK")
       let localFX = studio.cueList.filter { $0.kind == .effect }
       studio.submitSounds(localFX, options: studio.voiceOptions, requests: [:])
       while studio.busy { try await Task.sleep(nanoseconds: 50_000_000) }

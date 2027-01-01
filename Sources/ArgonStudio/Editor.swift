@@ -115,6 +115,7 @@ struct Root: View {
         case 10: SoundRoom()
         case 11: ContentRoom()
         case 12: FrameRoom()
+        case 13: DrawingRoom(session: s.drawing)
         default: Editor()
         }
       }.disabled(s.busy)
@@ -179,6 +180,7 @@ struct Root: View {
         Button("Versions, workflows and results") { s.manage("Delivery") }
         Button("Translation and dubbing") { s.openLanguages() }
         Button("Motion studio") { s.openMotion() }
+        Button("Drawing") { s.openDrawing() }
         Button("Save version…") { s.capture(.version) }
         Divider()
         Button("New project") {

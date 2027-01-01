@@ -126,6 +126,7 @@ struct Asset: Identifiable, Codable, Equatable {
   var audio = false
   var credit: MediaCredit?
   var animation: MotionRecipe?
+  var drawing: DrawingRecipe?
   var bundled: Bool {
     path.range(
       of: #"^(sample:[0-6]|plate:[a-z0-9-]{1,90}|preview:[a-zA-Z0-9_-]{1,128})$"#,
@@ -147,6 +148,7 @@ struct Asset: Identifiable, Codable, Equatable {
   }
   var name: String {
     if let credit { return credit.title }
+    if let drawing { return drawing.name }
     if let animation { return animation.name }
     if path.hasPrefix("sample:"), let n = Int(path.dropFirst(7)), demoNames.indices.contains(n) {
       return demoNames[n]
@@ -561,7 +563,7 @@ struct Project: Codable, Equatable {
         $0.offset >= 0 && $0.offset < 86400 && (0...3).contains($0.gain) && $0.trim >= 0
       }),
       (media + clips.map(\.asset) + sounds.map(\.asset) + layers.compactMap(\.asset)).allSatisfy({
-        $0.length > 0 && $0.animation?.valid != false
+        $0.length > 0 && $0.animation?.valid != false && $0.drawing?.valid != false
           && ($0.path.hasPrefix("/") || $0.bundled)
       })
     else { throw Failure("This project contains invalid media, timing or settings.") }
@@ -600,6 +602,15 @@ struct Project: Codable, Equatable {
     return result
   }
 }
+func dimensions(_ ratio: String, _ edge: Int) -> (Int, Int) {
+  switch ratio {
+  case "1:1": return (edge, edge)
+  case "4:5": return (edge, edge * 5 / 8 * 2)
+  case "9:16": return (edge, edge * 8 / 9 * 2)
+  default: return (edge * 8 / 9 * 2, edge)
+  }
+}
+
 func clock(_ t: Double, _ full: Bool = false) -> String {
   let ms = Int((max(0, t) * 1000).rounded())
   let s = ms / 1000

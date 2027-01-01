@@ -87,6 +87,17 @@ extension Studio {
   /// Checks never modify the open project. The user can remove separate music stems only from the queued copies.
   func reviewedOutput(_ jobs: [OutputJob]) -> [OutputJob]? {
     guard !test else { return jobs }
+    if jobs.contains(where: { job in
+      job.project.layers.contains { $0.asset?.drawing?.containsBox == true }
+    }) {
+      let check = NSAlert()
+      check.messageText = "Check overlays in every version"
+      check.informativeText =
+        "A solid box only covers the picture where and when it is visible. Review every frame, crop, alternate format, thumbnail and source recording for private details. Portable projects include original media."
+      check.addButton(withTitle: "Review after export")
+      check.addButton(withTitle: "Cancel")
+      guard check.runModal() == .alertFirstButtonReturn else { return nil }
+    }
     var seen = Set<String>()
     let notes = jobs.flatMap { job in
       job.project.musicIssues.map {

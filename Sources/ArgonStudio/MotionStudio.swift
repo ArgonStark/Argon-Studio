@@ -81,6 +81,11 @@ struct MotionStudio: View {
       ScrollView {
         VStack(alignment: .leading, spacing: 11) {
           Text("Motion studio").font(.title2.bold())
+          Button {
+            s.openDrawing()
+          } label: {
+            Label("Drawing", systemImage: "pencil.and.outline")
+          }.buttonStyle(ActionStyle())
           ForEach(MotionRecipe.names.indices, id: \.self) { i in
             if i == 0 || i == 4 {
               Text(i == 0 ? "Scenes" : "Transparent layers").kicker().padding(.top, 9)

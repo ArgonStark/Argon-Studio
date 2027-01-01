@@ -16,6 +16,7 @@ struct Inspector: View {
       if let c = s.current {
         VStack(alignment: .leading, spacing: 13) {
           Text(c.asset.name).font(.headline)
+          if c.asset.drawing != nil { Button("Edit drawing") { s.openDrawing(shot: c) } }
           if let recipe = c.asset.animation {
             Button("Reopen motion recipe") { s.openMotion(text: c.caption, recipe: recipe) }
           }
@@ -502,6 +503,7 @@ struct LayerPanel: View {
           Text("Visual layers").font(.headline)
           Spacer()
           Menu("Add") {
+            Button("Drawing…") { s.openDrawing() }
             Button("Motion studio…") { s.openMotion(4) }
             Button("Title") {
               s.p.layers.append(Layer(text: "New title", start: s.start, size: 0.25))
@@ -519,6 +521,7 @@ struct LayerPanel: View {
         ForEach($s.p.layers) { $l in
           VStack(alignment: .leading, spacing: 10) {
             Toggle(l.asset?.name ?? "Title", isOn: $l.visible)
+            if l.asset?.drawing != nil { Button("Edit drawing") { s.openDrawing(layer: l) } }
             if let recipe = l.asset?.animation {
               Button("Reopen motion recipe") { s.openMotion(recipe: recipe) }
             }

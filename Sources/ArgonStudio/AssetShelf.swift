@@ -90,7 +90,8 @@ struct AssetShelf: View {
       case "Missing": return !fm.fileExists(atPath: item.url.path)
       case "Effects": return s.p.sounds.contains { $0.role == "Effect" && $0.asset.id == item.id }
       case "Graphics":
-        return item.animation != nil || s.p.layers.contains { $0.asset?.id == item.id }
+        return item.animation != nil || item.drawing != nil
+          || s.p.layers.contains { $0.asset?.id == item.id }
       case "Unused": return s.p.uses(item) == 0
       case "Images": return item.kind == "image"
       case "Video", "Audio": return item.kind == group.lowercased()

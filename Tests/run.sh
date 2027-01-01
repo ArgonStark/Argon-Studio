@@ -7,11 +7,11 @@ cargo test --locked --offline
 cargo build --locked --release --offline
 engine=(-I Engine/include target/release/libargon_core.a Sources/ArgonStudio/MediaCore.swift)
 cp Sources/ArgonStudio/Resources/*.{png,json} work/testsuite/
-swiftc "${engine[@]}" -swift-version 5 -module-cache-path work/build/modules -target "$(uname -m)-apple-macosx14.0" Sources/ArgonStudio/{Project,Content,SoundPlan,Localization,MotionRecipe,TrackRecord,Storyboard,Renderer,ImagePipeline,FrameWriter,Captions,Inspection,Providers,Runtime,ToolBridge,WorkspaceStore,PreviewSlice,Experiments,Delivery,AssetBook,Portable,AudioAnalysis}.swift Tests/main.swift -o work/testsuite/tests
+swiftc "${engine[@]}" -swift-version 5 -module-cache-path work/build/modules -target "$(uname -m)-apple-macosx14.0" Sources/ArgonStudio/{Project,Content,SoundPlan,Localization,MotionRecipe,Drawing,TrackRecord,Storyboard,Renderer,ImagePipeline,FrameWriter,DrawingRender,Captions,Inspection,Providers,Runtime,ToolBridge,WorkspaceStore,PreviewSlice,Experiments,Delivery,AssetBook,Portable,AudioAnalysis}.swift Tests/main.swift -o work/testsuite/tests
 work/testsuite/tests
-swiftc "${engine[@]}" -swift-version 5 -module-cache-path work/build/modules -target "$(uname -m)-apple-macosx14.0" Sources/ArgonStudio/{Project,Content,SoundPlan,Localization,MotionRecipe,TrackRecord,Storyboard,Directory,Providers,VoiceService}.swift Tests/ClientCheck.swift -o work/clientcheck
+swiftc "${engine[@]}" -swift-version 5 -module-cache-path work/build/modules -target "$(uname -m)-apple-macosx14.0" Sources/ArgonStudio/{Project,Content,SoundPlan,Localization,MotionRecipe,Drawing,TrackRecord,Storyboard,Directory,Providers,VoiceService}.swift Tests/ClientCheck.swift -o work/clientcheck
 work/clientcheck
-swiftc "${engine[@]}" -swift-version 5 -module-cache-path work/build/modules Sources/ArgonStudio/{Project,Content,SoundPlan,Localization,MotionRecipe,TrackRecord,Storyboard,Providers,Renderer,ImagePipeline,FrameWriter,Captions,Inspection,Footage}.swift Tests/FootageCheck.swift -o work/testsuite/footage
+swiftc "${engine[@]}" -swift-version 5 -module-cache-path work/build/modules Sources/ArgonStudio/{Project,Content,SoundPlan,Localization,MotionRecipe,Drawing,TrackRecord,Storyboard,Providers,Renderer,ImagePipeline,FrameWriter,Captions,Inspection,Footage}.swift Tests/FootageCheck.swift -o work/testsuite/footage
 work/testsuite/footage
 
 zsh Tests/protocol.sh

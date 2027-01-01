@@ -20,6 +20,7 @@ import UniformTypeIdentifiers
   @Published var planEffects = false
   @Published var planMusic = false
   @Published var monitorAudio: AVPlayer?
+  var drawing = InkSession()
   @Published var animation = MotionRecipe()
   @Published var animationLabel = ""
   @Published var selection = 2
@@ -415,6 +416,7 @@ import UniformTypeIdentifiers
     invalidate()
     proposals = []
     clearFrames()
+    drawing = InkSession()
     languageSelection = nil
     stagedID = nil
     liveAudio = false
