@@ -1,0 +1,156 @@
+Feature List
+1. AI Core & Agent System
+- Codex App Server Integration — Use the official Codex agent runtime as the application's AI core.
+- ChatGPT Authentication — Sign in with a ChatGPT account and use eligible subscription capabilities.
+- Model Selection — Switch between available AI models based on task requirements.
+- AI Director — Plan, direct, generate, and edit videos through natural-language conversations.
+- Conversation History — Save, search, resume, and manage creative conversations.
+- Multi-Agent System — Delegate specialized tasks to research, writing, animation, editing, and quality-control agents.
+- MCP Integration — Connect external tools and services to the AI agent.
+- Custom AI Instructions — Define permanent creative preferences and production rules.
+- Agent Activity Monitor — Monitor AI operations, tool execution, progress, and errors in real time.
+- Permission Management — Control which files, tools, and operations the AI can access.
+2. Creative Intelligence Library
+- Editing Style Library — Explore video editing styles with visual examples and implementation guidelines.
+- Art Style Library — Discover artistic aesthetics from photorealism to abstract and experimental art.
+- Animation Style Library — Explore traditional 2D, anime, 3D CGI, claymation, stop-motion, rotoscoping, and hybrid animation styles.
+- Motion Graphics Library — Browse reusable animated graphics and visual compositions.
+- Character Design Library — Explore character designs, proportions, expressions, and visual identities.
+- Environment Design Library — Discover background, world-building, and environmental design styles.
+- Cinematography Library — Explore shot types, framing, composition, and cinematic techniques.
+- Camera Movement Library — Preview different camera movements and their storytelling applications.
+- Lighting Library — Explore lighting setups and their emotional and visual effects.
+- Color Grading Library — Browse color palettes, cinematic looks, and grading presets.
+- Typography Library — Discover typography styles for various content formats.
+- Caption Style Library — Preview customizable animated subtitle and caption designs.
+- Transition Library — Browse and preview scene transition techniques.
+- Visual Effects Library — Explore particles, simulations, compositing, and other visual effects.
+- Storytelling Library — Discover narrative structures and storytelling techniques.
+- Content Format Library — Explore advertisements, explainers, documentaries, tutorials, product demos, and social media formats.
+- Composition Library — Discover visual hierarchy, layout, balance, and framing techniques.
+- Visual Reference Gallery — Browse curated creative references with source information.
+- Creative Preset System — Save and reuse combinations of creative styles and production settings.
+- Semantic Library Search — Find relevant creative techniques using natural language.
+3. Creative Decision-Making
+- Creative Brief Generator — Transform an initial idea into a structured production brief.
+- Creative Direction Generator — Generate multiple creative directions for a video concept.
+- Moodboard Builder — Collect and organize visual references, colors, textures, and aesthetics.
+- Style Mixer — Combine multiple artistic and editing styles into unique creative directions.
+- Style Comparison — Compare different visual interpretations of the same scene.
+- Reference Analyzer — Analyze imported reference videos for editing, animation, lighting, pacing, and storytelling techniques.
+- Creative Recommendation Engine — Recommend suitable techniques based on the video's purpose, audience, and platform.
+- Visual Experimentation Lab — Generate alternative visual approaches before committing to production.
+- Creative Consistency Checker — Identify inconsistencies in characters, colors, lighting, and visual direction.
+- Audience Targeting — Adapt creative decisions to the intended audience.
+- Emotional Direction — Select the intended emotional experience of a video.
+- Platform Simulator — Preview how content appears on different social media platforms.
+- Creative Cost Estimator — Estimate generation costs, rendering time, and production requirements.
+4. Pre-Production
+- Idea Generator — Generate content ideas tailored to specific brands, audiences, and objectives.
+- Content Research — Research topics, competitors, trends, and relevant creative references.
+- Script Writer — Generate and revise professional video scripts.
+- Storyboard Generator — Convert scripts into visual scene-by-scene storyboards.
+- Animatic Generator — Create timed storyboard previews before full production.
+- Shot List Generator — Define the camera, composition, movement, and content of each shot.
+- Scene Planner — Organize scenes, durations, assets, and production requirements.
+- Character Creator — Design original characters with reusable visual references.
+- Character Consistency System — Maintain consistent character appearance across scenes.
+- Asset Requirement Planner — Identify the images, footage, audio, and graphics needed for production.
+- Production Plan Generator — Create a structured workflow from concept to final delivery.
+5. Video Generation
+- Programmatic Video Generation — Create editable videos using Remotion and code-based compositions.
+- AI Video Generation — Connect external video-generation models for cinematic and animated footage.
+- AI Image Generation — Generate illustrations, backgrounds, characters, and visual assets.
+- 2D Animation Generation — Produce illustrated, vector-based, and frame-by-frame animations.
+- 3D Animation Generation — Create and render three-dimensional scenes using Blender and other compatible tools.
+- Hybrid Video Generation — Combine generated footage, real footage, animation, and motion graphics.
+- Text-to-Video — Generate video content from textual descriptions.
+- Image-to-Video — Transform static images into animated sequences.
+- Scene Regeneration — Regenerate individual scenes without rebuilding the entire video.
+- Model Manager — Configure different AI providers and select models for specific production tasks.
+- Local Model Integration — Connect locally hosted generation tools such as ComfyUI.
+6. Video Editor
+- Multi-Track Timeline — Organize video, audio, graphics, captions, and animation layers.
+- AI-Powered Editing — Modify video elements through natural-language commands.
+- Manual Editing Controls — Trim, split, arrange, resize, and transform video elements.
+- Live Preview — Preview video compositions before final rendering.
+- Scene Editor — Edit individual scenes independently.
+- Layer Management — Control visibility, position, ordering, and properties of visual elements.
+- Keyframe Editor — Animate element properties over time.
+- Speed Control — Adjust playback speed and create speed-ramping effects.
+- Automatic Reframing — Adapt compositions to different aspect ratios.
+- Non-Destructive Editing — Preserve original assets while applying reversible changes.
+- Undo and Redo — Reverse or restore editing operations.
+- Version History — Save and compare different versions of a video.
+- Code Editor — Inspect and modify generated video composition code.
+- Reusable Components — Create reusable scenes, animations, and visual elements.
+7. Music & Audio
+- Music Library — Browse and manage licensed, original, and imported music.
+- Trending Music Discovery — Discover trending audio through supported public sources.
+- Music Recommendation Engine — Recommend music based on mood, pacing, and creative direction.
+- Beat Detection — Identify beats, tempo, and rhythmic changes in audio tracks.
+- Beat Synchronization — Synchronize video cuts and animations with music.
+- Sound Effects Library — Browse reusable sound effects for different production styles.
+- AI Sound Effect Generation — Generate original sound effects from text descriptions.
+- AI Music Generation — Generate original background music through supported providers.
+- ElevenLabs Integration — Generate narration using supported voices and authorized voice clones.
+- Voiceover Editor — Organize, regenerate, and synchronize narration.
+- Automatic Audio Ducking — Reduce background music volume during speech.
+- Audio Mixing — Adjust dialogue, music, and sound effect levels.
+- Noise Reduction — Reduce unwanted background noise.
+- Audio Waveform Visualization — Display audio waveforms and beat markers.
+- Music Licensing Management — Track music permissions and platform-specific usage restrictions.
+8. Viral Content & Trend Intelligence
+- Trend Radar — Discover emerging content trends across supported social platforms.
+- Hook Library — Explore verbal, visual, and auditory audience-engagement techniques.
+- Hook Generator — Generate alternative opening sequences for a video.
+- Retention Editing — Apply pacing and storytelling techniques designed to maintain audience attention.
+- Pattern Interrupt Library — Discover techniques for breaking visual and narrative repetition.
+- CTA Generator — Generate calls to action aligned with content objectives.
+- Seamless Loop Creator — Create videos with smooth transitions between their endings and beginnings.
+- Competitor Content Analyzer — Analyze accessible reference content and identify creative patterns.
+- A/B Variant Generator — Produce alternative hooks, scenes, thumbnails, and video versions for testing.
+- Trend Research History — Store historical trend discoveries and their sources.
+- Performance Analytics — Track imported or connected publishing metrics and identify effective creative patterns.
+9. Captions & Localization
+- Automatic Transcription — Convert spoken audio into editable text.
+- Automatic Subtitles — Generate time-synchronized subtitles.
+- Word-Level Captions — Highlight individual spoken words in real time.
+- Multilingual Translation — Translate scripts, captions, and on-screen text.
+- AI Dubbing — Generate voiceovers in different languages.
+- RTL Language Support — Support right-to-left languages such as Persian and Arabic.
+- Accessibility Checker — Evaluate caption readability, contrast, and visual accessibility.
+10. Projects & Brand Management
+- Project Manager — Create, organize, duplicate, and archive video projects.
+- Brand Kits — Store brand colors, fonts, logos, voices, and creative guidelines.
+- Brand Memory — Maintain project-specific creative preferences and production context.
+- Asset Manager — Organize footage, images, audio, fonts, and graphics.
+- Template Manager — Create and reuse complete video production templates.
+- Content Calendar — Organize upcoming content and production schedules.
+- Project Dashboard — Monitor production status and outstanding tasks.
+- Project Import and Export — Transfer portable project files between computers.
+- Local Storage — Store projects and assets locally without requiring cloud infrastructure.
+- Automatic Saving and Recovery — Protect work against unexpected application shutdowns.
+11. Rendering & Export
+- Remotion Integration — Render programmatically generated video compositions.
+- FFmpeg Integration — Process, encode, convert, and optimize media files.
+- Blender Integration — Render three-dimensional animations and cinematic scenes.
+- Render Queue — Manage multiple rendering jobs and their priorities.
+- Background Rendering — Render videos while continuing other production tasks.
+- Hardware Acceleration — Utilize supported GPU and hardware encoding capabilities.
+- Batch Export — Export multiple videos or variants automatically.
+- Platform Export Presets — Optimize video settings for Instagram, TikTok, YouTube, and X.
+- Multi-Resolution Export — Export videos in different resolutions and aspect ratios.
+- Thumbnail Generator — Generate and compare video cover images.
+- Quality Control — Detect rendering errors, missing assets, audio clipping, and layout problems.
+12. Desktop & System
+- Cross-Platform Desktop Application — Support macOS and Windows through a shared desktop architecture.
+- Dependency Manager — Detect and configure required production tools.
+- API Provider Manager — Manage external AI services and credentials securely.
+- Usage Monitor — Track supported subscription limits and external API consumption.
+- Resource Monitor — Monitor CPU, GPU, memory, and storage usage.
+- Local Database — Store structured project metadata, creative knowledge, and preferences using SQLite.
+- Plugin System — Extend the application with additional tools, engines, and integrations.
+- Keyboard Shortcuts — Accelerate common production and editing operations.
+- Customizable Workspace — Rearrange panels according to the current creative workflow.
+- Automation Workflows — Build repeatable pipelines for recurring video production tasks.

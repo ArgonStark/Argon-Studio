@@ -1,0 +1,40 @@
+# Connections and project data
+
+Studio starts with local tools. The Mac app has separate controls for service credentials, permission in each project and review of specific requests.
+
+## Build a project brief
+
+Use **Create → Project content → From notes** to select a UTF-8 README, Markdown file or plain text file up to 2 MB. Pick individual lines in the local preview and edit the excerpt. The picker skips common sensitive patterns, fenced code and front matter. Inspect the words yourself. No automatic filter finds every private detail. Only the excerpt is added to the brief.
+
+For a project with several assets, choose the permitted visuals in source order. With no explicit selection, the brief uses imported visuals other than the logo. New episode briefs describe them by number, type and length. Enable **Include filenames in AI briefs** if the names are informative and safe. A general Create request outside a project brief includes media names. **Review director request** shows the full storyboard prompt, including the project directions, selected references and any draft being revised.
+
+## Pick a route
+
+| Service | Supported use in the Mac client | Setup and scope |
+| --- | --- | --- |
+| [Codex App Server](https://developers.openai.com/codex/app-server/) | Direct, draft, plan edits, research, propose provider work | Select the installed Codex binary and sign in. The CLI handles the account. Account capacity depends on access. |
+| [OpenRouter](https://openrouter.ai/docs/api_reference/models) | Text planning and writing, model discovery, speech | Enter a key and text model. Select a separate speech model and voice in Sound studio. |
+| [OpenAI](https://developers.openai.com/api/) | Text planning, writing, transcription, word timings, Realtime narration | This API connection is separate from the Codex account. Transcription sends the chosen audio segment. |
+| [Anthropic](https://docs.anthropic.com/) and [Google AI](https://ai.google.dev/gemini-api/docs) | Text planning, writing and model discovery | Choose a compatible model. Large structured plans can exceed output limits. |
+| [ElevenLabs](https://elevenlabs.io/docs) and [Fish Audio](https://docs.fish.audio/) | Speech, plus non-musical effects with ElevenLabs | Use a permitted voice. See [sound setup](Audio.md). |
+| [fal](https://fal.ai/models) | FLUX image and Kling video tasks | The current client has fixed queue routes for these two operations. |
+| [Runway](https://docs.dev.runwayml.com/guides/using-the-api/) | Text-to-video and image-to-video | Choose a supported model. Image-to-video sends a prepared JPEG of the selected visual after review. |
+| Custom API | OpenAI-compatible chat | Supply an exact HTTPS chat endpoint, its own key and a compatible model identifier. The Keychain entry is tied to the endpoint. |
+| ComfyUI | Local API workflow | Start your trusted server at `127.0.0.1:8188`. Select a reviewed API-format workflow in the engine tools. Installed nodes can have their own file and network access. |
+
+A model directory lists possibilities. Confirm that a model supports the task, expected parameters and selected output type. A saved key indicates local storage. A service test or directory request, where supported, checks access but does not validate a complete generation.
+
+## Review and execution
+
+- **Codex.** The app uses a temporary working directory and requests read-only ephemeral threads. Normal and production turns use an isolated set of tools. Optional research and team requests depend on the installed runtime and settings. History stores text locally. Continuing an exchange supplies its context to a new turn.
+- **Provider handoff.** Enable the target services in the current project and use **Plan production**. Codex can stage a prompt, service, action and target shot. Select **Prepare**, review it, then explicitly run the operation. No service key is included in the staged request.
+- **MCP.** Tool availability comes from your Codex environment. The manual panel filters for tools declaring read-only use and no destructive hint. These are server declarations. Trust the server, review the argument object and choose which results to copy.
+- **Costs.** Record a project budget and estimate each request. Available token rates can suggest a text estimate. Charges in Studio are reservations and can differ from provider billing. Stopping local polling can leave an active remote job. Keep the service task ID and check before resubmitting.
+- **Footage.** Choose **Use my media**, **Find footage** to review candidates or **Find & import** to download eligible matches. Search terms go to Wikimedia Commons. Automatic imports are limited to 64 MB per clip and 240 MB per run. Inspect the license, actual content and credit on each source page. A search may find nothing.
+- **Prompts.** Sync reads a selected public GitHub repository, resolves its revision and validates sample checksums. It downloads examples on demand. The included catalog works offline. Contributions are saved as local files until you choose to share them.
+
+## Storage and cleanup
+
+Local projects, history, recovery, generated media, caches and optional voice tools use `~/Library/Application Support/Argon Studio`. Settings use macOS preferences. Provider secrets entered through the key field use Keychain. Project text, job details and imported filenames can be sensitive. Never put secrets in a prompt. Back up originals before moving media. Check the entire **Media** folder and project JSON before sending a portable project to anyone.
+
+The default test suite uses mocked provider responses and the App Server fixture. Optional network tests are described in [Contributing](../CONTRIBUTING.md). Validate paid endpoints with a short authorized request before a large production run.
