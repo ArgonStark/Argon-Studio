@@ -101,28 +101,47 @@ extension Project {
     var high = clips.count
     while low < high {
       let index = (low + high) / 2
-      if seconds >= times[index + 1] { low = index + 1 } else { high = index }
+      // Times from decimal cues and the cumulative shot grid can differ by a few ulps.
+      if seconds + 1e-9 >= times[index + 1] { low = index + 1 } else { high = index }
     }
     return max(0, min(low, clips.count - 1))
+  }
+  /// Each entry maps an original shot to the start times and IDs of its
+  /// additional segments. The first segment keeps the original ID.
+  mutating func transferAnchors(_ splits: [UUID: [(start: Double, id: UUID)]]) {
+    guard !splits.isEmpty else { return }
+    func destination(_ id: UUID, _ delay: Double) -> (start: Double, id: UUID)? {
+      guard let segments = splits[id] else { return nil }
+      var low = 0
+      var high = segments.count
+      while low < high {
+        let mid = (low + high) / 2
+        if segments[mid].start <= delay + 1e-9 { low = mid + 1 } else { high = mid }
+      }
+      return low == 0 ? nil : segments[low - 1]
+    }
+    if var plan = soundDraft {
+      for i in plan.indices {
+        guard let part = destination(plan[i].shot, plan[i].delay) else { continue }
+        plan[i].shot = part.id
+        plan[i].delay = max(0, plan[i].delay - part.start)
+      }
+      soundDraft = plan
+    }
+    for i in layers.indices {
+      guard var pin = layers[i].marker, let part = destination(pin.shot, pin.delay) else {
+        continue
+      }
+      pin.shot = part.id
+      pin.delay = max(0, pin.delay - part.start)
+      layers[i].marker = pin
+    }
   }
   mutating func splitShot(_ index: Int, at t: Double) -> Bool {
     guard clips.indices.contains(index) else { return false }
     let parts = split(clips[index], at: t)
     guard parts.count == 2 else { return false }
-    if var plan = soundDraft {
-      for i in plan.indices where plan[i].shot == parts[0].id && plan[i].delay >= t {
-        plan[i].shot = parts[1].id
-        plan[i].delay -= t
-      }
-      soundDraft = plan
-    }
-    for i in layers.indices {
-      if var pin = layers[i].marker, pin.shot == parts[0].id, pin.delay >= t {
-        pin.shot = parts[1].id
-        pin.delay -= t
-        layers[i].marker = pin
-      }
-    }
+    transferAnchors([parts[0].id: [(t, parts[1].id)]])
     clips.replaceSubrange(index...index, with: parts)
     alignGeneratedSound()
     return true

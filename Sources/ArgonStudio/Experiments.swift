@@ -124,6 +124,7 @@ extension Project {
     }
     var out = self
     out.clips = []
+    var splits = [UUID: [(start: Double, id: UUID)]]()
     for original in clips {
       var clip = original
       var step = 0
@@ -133,12 +134,15 @@ extension Project {
         out.clips.append(pair[0])
         clip = pair[1]
         step += 1
+        splits[original.id, default: []].append((Double(step) * interval, clip.id))
         clip.tone.zoom =
           step.isMultiple(of: 2) ? original.tone.zoom : min(4, original.tone.zoom * 1.13)
         clip.motion = step.isMultiple(of: 2) ? original.motion : "Slow push"
       }
       out.clips.append(clip)
     }
+    out.transferAnchors(splits)
+    out.alignGeneratedSound()
     if !visibleCaptions.isEmpty { out.cues = visibleCaptions }
     return try out.checked()
   }

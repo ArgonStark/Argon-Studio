@@ -490,7 +490,30 @@ do {
   precondition(precise.splitShot(2, at: 1.25))
   precondition(precise.soundDraft?[0].shot == precise.clips[3].id)
   precondition(abs(precise.soundDraft![0].start(precise)! - 8.7) < 0.0001)
-  print("Seek and sound placement survive a split")
+  var segmented = Project.demo()
+  let pin = DetailMarker(shot: segmented.clips[2].id, point: InkPoint(0.5, 0.4), delay: 2.5)
+  let lastBeat = SoundCue(kind: .effect, shot: pin.shot, delay: 2.7, duration: 0.2)
+  let boundary = SoundCue(kind: .effect, shot: pin.shot, delay: 1.8, duration: 0.2)
+  segmented.soundDraft = [lastBeat, boundary]
+  segmented.sounds = [
+    Sound(asset: testAudio, role: "Effect", offset: 8.7, generatedCue: lastBeat.id)
+  ]
+  segmented.layers = [Layer(text: "Focus", start: 8.5, duration: 0.15, marker: pin)]
+  let paced = try DeliveryRecipe(steps: [.pace], interval: 0.9).make(
+    segmented, target: .init(outlet: .shorts))
+  let finalShot = paced.clips[paced.shotAt(8.7)]
+  let markerShot = paced.clips[paced.shotAt(8.5)]
+  precondition(
+    paced.soundDraft![0].shot == finalShot.id
+      && abs(paced.soundDraft![0].start(paced)! - 8.7) < 1e-8)
+  precondition(paced.soundDraft![1].shot == markerShot.id && abs(paced.soundDraft![1].delay) < 1e-8)
+  precondition(abs(paced.sounds[0].offset - 8.7) < 1e-8 && abs(paced.layers[0].start - 8.5) < 1e-8)
+  precondition(
+    paced.layers[0].marker?.shot == markerShot.id && abs(paced.layers[0].marker!.delay - 0.7) < 1e-8
+  )
+  precondition(
+    segmented.soundDraft!.first?.delay == 2.7 && segmented.layers[0].marker?.delay == 2.5)
+  print("Seek, cues, generated sound and click anchors survive manual and rhythmic splits")
   let sequence = proxyTest.shotProxy(1, scope: .sequence, audio: true)
   precondition(sequence.sounds.count == 2 && sequence.clips.count == 3 && sequence.duration == 15)
   precondition(sequence.cues.first?.start == 0 && sequence.cues.first?.end == 2)
