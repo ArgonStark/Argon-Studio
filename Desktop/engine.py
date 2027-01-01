@@ -720,6 +720,8 @@ def export(core, p, dest, edge=720, notify=lambda _: None):
         inputs = []
         graph = []
         audio = []
+        audio_graph = []
+        audio_inputs = []
         log = []
         index = 0
 
@@ -739,11 +741,23 @@ def export(core, p, dest, edge=720, notify=lambda _: None):
             index += 1
             return index - 1
 
-        def mix(k, gain, offset, rate=1, fx=""):
+        # Decode each audio stream into its own finite mix. Keeping audio out
+        # of the picture filter graph avoids scheduler stalls on Windows.
+        def mix(asset, start, length, gain, offset, rate=1, fx=""):
+            k = len(audio)
+            audio_inputs.extend(
+                [
+                    "-ss",
+                    str(num(start)),
+                    "-t",
+                    str(num(length, 0, 260000)),
+                    *args_for(source(asset["path"])),
+                ]
+            )
             if not 0.5 <= rate <= 3:
                 raise ValueError("Invalid playback speed")
             tempo = f"atempo={rate}" if rate <= 2 else f"atempo=2,atempo={rate / 2}"
-            graph.append(
+            audio_graph.append(
                 f"[{k}:a:0]aresample=48000,asetpts=PTS-STARTPTS,{tempo},{fx}volume={num(gain, 0, 3)},adelay={round(num(offset) * 1000)}:all=1[a{k}]"
             )
             audio.append(f"[a{k}]")
@@ -760,7 +774,7 @@ def export(core, p, dest, edge=720, notify=lambda _: None):
                 f"[{k}:v:0]" + shot_filter(c, w, h, n, fps, p["fit"]) + f"[v{i}]"
             )
             if a["audio"] and c["gain"] > 0:
-                mix(k, c["gain"], durations[i] / fps, rate)
+                mix(a, c["start"], n / fps * rate, c["gain"], durations[i] / fps, rate)
         graph.append(
             "".join(f"[v{i}]" for i in range(len(clips)))
             + f"concat=n={len(clips)}:v=1:a=0[base]"
@@ -846,7 +860,6 @@ def export(core, p, dest, edge=720, notify=lambda _: None):
             )
             if length < 0.01:
                 continue
-            k = read(track["asset"], track["trim"], length)
             fx = "afftdn=nr=12:nf=-40," if track.get("denoise") else ""
             for key, op in (("fadeIn", "in"), ("fadeOut", "out")):
                 d = min(length, num(track.get(key, 0), 0, 120))
@@ -863,14 +876,42 @@ def export(core, p, dest, edge=720, notify=lambda _: None):
                         windows.append(f"between(t,{begin},{end})")
                 if windows:
                     fx += "volume=0.28:enable='" + "+".join(windows) + "',"
-            mix(k, track["gain"], offset, fx=fx)
+            mix(track["asset"], track["trim"], length, track["gain"], offset, fx=fx)
         maps = ["-map", f"[{last}]"]
         if audio:
-            graph.append(
+            audio_graph.append(
                 "".join(audio)
-                + f"amix=inputs={len(audio)}:normalize=0,alimiter=limit=0.94,apad,atrim=duration={duration}[mix]"
+                + f"amix=inputs={len(audio)}:duration=longest:normalize=0,alimiter=limit=0.94:latency=1,apad=whole_dur={duration},atrim=duration={duration}[mix]"
             )
-            maps += ["-map", "[mix]", "-c:a", "aac", "-b:a", "192k"]
+            audio_file = scratch / "mix.m4a"
+            audio_path = scratch / "audio.txt"
+            audio_path.write_text(";\n".join(audio_graph) + "\n", encoding="utf-8")
+            notify("Mixing narration and effects")
+            run(
+                "ffmpeg",
+                [
+                    "-v",
+                    "error",
+                    "-nostdin",
+                    "-filter_complex_threads",
+                    "2",
+                    *audio_inputs,
+                    "-/filter_complex",
+                    str(audio_path),
+                    "-map",
+                    "[mix]",
+                    "-vn",
+                    "-t",
+                    str(duration),
+                    "-c:a",
+                    "aac",
+                    "-b:a",
+                    "192k",
+                    str(audio_file),
+                ],
+            )
+            inputs.extend(args_for(audio_file))
+            maps += ["-map", f"{index}:a:0", "-c:a", "copy"]
         path = scratch / "filters.txt"
         path.write_text(";\n".join(graph) + "\n", encoding="utf-8")
         notify(f"Rendering {w} × {h}")

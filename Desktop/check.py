@@ -100,7 +100,43 @@ def test(tmp):
             "bpm": bpm,
         }
     ]
-    assert probe(export(core, p, tmp / "Mixed", 270, notify=print))["audio"]
+    mixed = export(core, p, tmp / "Mixed", 270, notify=print)
+    assert probe(mixed)["audio"]
+    # Decode the track to verify that the offset is audible, not just metadata.
+    import array
+
+    pcm = array.array(
+        "h",
+        run(
+            "ffmpeg",
+            [
+                "-v",
+                "error",
+                "-i",
+                str(mixed),
+                "-map",
+                "0:a",
+                "-ac",
+                "1",
+                "-ar",
+                "8000",
+                "-f",
+                "s16le",
+                "pipe:1",
+            ],
+        ),
+    )
+    assert (
+        len(pcm) >= 24000
+        and max(map(abs, pcm[:1000])) < 45
+        and max(map(abs, pcm[1800:2300])) > 100
+    )
+    embedded = probe(mixed)
+    q = demo()
+    q["media"] = [embedded]
+    q["clips"] = [shot(embedded, "From source audio", 1)]
+    q["clips"][0]["gain"] = 1
+    assert probe(export(core, q, tmp / "Embedded", 270, notify=print))["audio"]
     source = json.loads(dest.read_text(encoding="utf-8"))
     source["clips"][0]["asset"]["path"] = "Media/../../escape.jpg"
     dest.write_text(json.dumps(source), encoding="utf-8")
