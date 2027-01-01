@@ -26,6 +26,9 @@ import SwiftUI
     }
   }
   static func main() {
+    if CommandLine.arguments.dropFirst().first == "--studio" {
+      exit(StudioCLI.run(Array(CommandLine.arguments.dropFirst(2))))
+    }
     let app = NSApplication.shared
     app.delegate = shared
     app.setActivationPolicy(.regular)
@@ -766,6 +769,12 @@ import SwiftUI
       item.target = self
       item.tag = index + 12
     }
+    let codex = submenu("Codex")
+    for (index, title) in ["Copy project prompt", "Show Codex skill in Finder"].enumerated() {
+      let item = codex.addItem(withTitle: title, action: #selector(action(_:)), keyEquivalent: "")
+      item.target = self
+      item.tag = 18 + index
+    }
     let w = submenu("Window")
     add(w, "Minimize", "m", #selector(NSWindow.miniaturize(_:)))
     add(w, "Close", "w", #selector(NSWindow.performClose(_:)))
@@ -797,6 +806,11 @@ import SwiftUI
     case 15, 16:
       if s.page == 0 { s.choose(s.selection + (sender.tag == 15 ? -1 : 1)) }
     case 17: s.openSound()
+    case 18:
+      copyText(StudioCLI.projectPrompt)
+      s.status = "Prompt copied. Paste into Codex and add your project files."
+    case 19: NSWorkspace.shared.activateFileViewerSelecting([StudioCLI.skill])
+
     default: s.present("Desk")
     }
   }

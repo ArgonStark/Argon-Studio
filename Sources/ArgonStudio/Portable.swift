@@ -36,7 +36,7 @@ extension Project {
 }
 
 extension Project {
-  static func loadFile(_ url: URL) throws -> (Project, Bool) {
+  static func loadFile(_ url: URL, portableOnly: Bool = false) throws -> (Project, Bool) {
     let input = try url.resourceValues(forKeys: [.isRegularFileKey, .fileSizeKey])
     guard input.isRegularFile == true, let size = input.fileSize, size < 160_000_000 else {
       throw Failure("Choose an Argon project file under 160 MB.")
@@ -47,6 +47,10 @@ extension Project {
     var portable = false
     try project.remap { asset in
       if asset.bundled { return asset }
+      if portableOnly && !asset.path.hasPrefix("Media/") {
+        throw Failure(
+          "Choose File → Projects and versions → Create portable folder first.")
+      }
       var out = asset
       if asset.path.hasPrefix("Media/") {
         guard !asset.path.contains(".."), asset.path.split(separator: "/").count == 2 else {
@@ -56,6 +60,14 @@ extension Project {
           .resolvingSymlinksInPath()
         guard path.deletingLastPathComponent().path == allowed.path else {
           throw Failure("Media escapes the portable folder.")
+        }
+        if portableOnly {
+          let literal = folder.appendingPathComponent(asset.path).standardizedFileURL
+          guard literal.path == path.path,
+            try literal.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile == true
+          else {
+            throw Failure("The package must contain regular media files without symbolic links.")
+          }
         }
         out.path = path.path
         portable = true

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Argon Studio"
+  short_description: "Create and edit project videos in Argon Studio"
+  default_prompt: "Use $argon-studio to make an editable feature demo from my project screenshots."

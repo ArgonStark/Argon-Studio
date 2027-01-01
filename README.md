@@ -6,6 +6,22 @@ Make a video about something you built. Start with a short brief and your own sc
 
 ![Argon Studio on macOS with a sample sequence on the timeline](Documentation/Images/editor.jpg)
 
+## Make a cut from a Codex chat
+
+In the Mac app, choose **Codex → Copy project prompt**. Paste it into Codex, add your goal and the files you want it to use. The included [Codex skill](Skills/argon-studio/SKILL.md) guides the chat through the same local renderer, timeline, voice tools and output review. It also works with a [portable project and a short changes file](Skills/argon-studio/references/jobs.md#revise-a-portable-project). A job creates a fresh folder. Keep `Project.argon` together with `Media` to make later edits.
+
+> Use only the two redacted screenshots I attached. Make a 15-second vertical demo for first-time users. Begin with the finished view, point to the real control and show the result. Use Persian captions, leave narration as editable cues, and give me a preview, SRT and portable project.
+
+To test the [example](Examples/ScreenCut/brief.json) after building, run the following from the repository root. The CLI uses installed tools and makes no provider requests. The Codex conversation itself uses the account and access you selected.
+
+```zsh
+studio="outputs/Argon Studio.app/Contents/MacOS/ArgonStudio"
+"$studio" --studio sample "./first-job"
+"$studio" --studio create "./first-job/brief.json" "./first-cut" --edge 540
+```
+
+Read the [job format](Skills/argon-studio/references/jobs.md) for media, voice, effects, library art and project edits.
+
 ## Try a first edit
 
 For an editable example, choose **Create → Open tutorial**. Try the English or Persian script. Each screen has its own replaceable image, zoom target, animated pointer and sound cue. The optional narration uses local voices. See [six-shot tutorial and local edit examples](Documentation/UseCases.md#first-cut-with-the-built-in-tutorial).

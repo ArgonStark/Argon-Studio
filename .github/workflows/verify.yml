@@ -55,6 +55,8 @@ jobs:
         run: |
           ARGON_RELEASE=1 zsh build.sh
           codesign --verify --deep --strict 'outputs/Argon Studio.app'
+      - name: Test the bundled Codex workflow and local commands
+        run: python3 Tests/cli.py
   portable:
     name: Windows companion and project exchange
     runs-on: windows-2025

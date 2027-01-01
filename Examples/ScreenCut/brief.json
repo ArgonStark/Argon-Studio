@@ -1,0 +1,40 @@
+{
+  "name": "Make a guide in three steps",
+  "brand": "Argon Studio",
+  "brief": "Show how to make a guide character and check continuity.",
+  "ratio": "9:16",
+  "fps": 30,
+  "accent": "83F0C6",
+  "pointer": "arrow",
+  "clicks": true,
+  "keepSourceAudio": false,
+  "shots": [
+    {
+      "file": "guide.jpg",
+      "seconds": 3,
+      "heading": "Start with a character",
+      "caption": "Make three poses at once.",
+      "voiceover": "Create three poses from one drawing.",
+      "label": "Create three poses",
+      "x": 0.249, "y": 0.371, "zoom": 3.3
+    },
+    {
+      "file": "continuity.jpg",
+      "seconds": 3.5,
+      "heading": "Give each shot a pose",
+      "caption": "Link the poses to three shots.",
+      "voiceover": "Link one pose to each shot in the cut.",
+      "label": "Link to 3 shots",
+      "x": 0.093, "y": 0.578, "zoom": 3.8
+    },
+    {
+      "file": "continuity.jpg",
+      "seconds": 3.5,
+      "heading": "Check the sequence",
+      "caption": "Compare the frames side by side.",
+      "voiceover": "Render the frames to check the sequence.",
+      "label": "Render frames",
+      "x": 0.721, "y": 0.252, "zoom": 3.5
+    }
+  ]
+}
