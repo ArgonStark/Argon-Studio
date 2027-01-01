@@ -6,6 +6,7 @@ import UniformTypeIdentifiers
   lazy var community = CommunityHub(test: test)
   @Published var page = 0
   @Published var screenSession: ScreenSession?
+  @Published var maskSession: MaskSession?
   @Published var extensionID = "feature-proof"
   @Published var extensionValues = [String: [String: String]]()
   @Published var episodeForm = ContentBrief()
@@ -445,6 +446,7 @@ import UniformTypeIdentifiers
     drawing = InkSession()
     castEdit = CastSession()
     screenSession = nil
+    maskSession = nil
     artworkInput = nil
     languageSelection = nil
     stagedID = nil

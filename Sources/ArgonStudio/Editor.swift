@@ -155,6 +155,8 @@ struct Root: View {
           } else {
             CreateView()
           }
+        case 17:
+          if let state = s.maskSession { MaskRoom(state: state) } else { FrameRoom() }
         default: Editor()
         }
       }.disabled(s.busy)
@@ -201,6 +203,7 @@ struct Root: View {
       .onChange(of: s.page) { _, _ in
         s.player?.pause()
         if s.page != 16 { s.screenSession = nil }
+        if s.page != 17 { s.maskSession = nil }
         s.apiKey = ""
       }
   }

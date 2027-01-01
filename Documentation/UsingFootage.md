@@ -11,6 +11,18 @@ A product demo needs proof of the change being described. A reference review nee
 | I am working on a series | Pick a reference and samples across multiple shots. Check colors, recurring wardrobe, logo placement and visual treatment. | Ask for a continuity review. Review changes in lighting and perspective yourself. No automatic identity matching. |
 | I have no footage yet | Start with a local storyboard. Make a shot list. Capture footage or search for eligible cutaways. | A text-only brief is enough to start. Select pictures once you have evidence. |
 
+## Mask private areas
+
+![Masking two areas in a demo screenshot on the Mac](Images/masking.jpg)
+
+1. Choose **Create → Review frames**, select a screenshot or a recording range, then choose **Mask private areas**. The same button in **Inspector** uses the source segment before other editing, grading, speed or rotation changes. Opening the tool clears the temporary review frames.
+2. Drag a box over each private region. Optionally choose **Read labels locally**. Selecting a detected line adds a box. Text recognition can miss addresses and other details. Leave a margin around the text. The boxes stay fixed throughout the chosen range. Check every scroll, cut and notification, or break the recording into shorter ranges.
+3. **Add another source** includes another file from the current project. **Copy regions from previous** applies the same relative boxes. Check the placement on each file. Recording audio starts off. Keep it only after reviewing any private dialogue and sounds.
+4. **Make masked copy** writes separate PNG or H.264 files on this Mac. Opaque areas are part of the new picture. Play each encoded video and inspect stills at full size. **Show in Finder** opens the folder of derivatives.
+5. Choose **Use in new project** with the reviewed copies. Only those copies and their associated source credits are linked. Provider access starts empty. Existing original projects, source files and earlier exports remain on disk. A portable folder made from the earlier project may still include those originals.
+
+These steps cannot guarantee privacy. Review credits, filenames, post copy and the full rendered output. Use a demonstration account when recording software. If a credential was ever actually disclosed, masking a later copy cannot undo that disclosure.
+
 ## Frame review
 
 Use **Create → Review frames**. Pick a source and a range, then sample it locally. For a single moment, use the start time and one sample. Open a frame to inspect its text and position. Select the ones that are safe and relevant. The numbers in the review correspond to the source order in the brief.

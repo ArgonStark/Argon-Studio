@@ -110,7 +110,7 @@ extension Runner {
       "scale=w='min(2304,iw)':h='min(2304,ih)':force_original_aspect_ratio=decrease:force_divisible_by=2,setsar=1"
     )
     args += [
-      "-i", clip.asset.url.path, "-map_metadata", "-1", "-an", "-sn", "-dn", "-map", "0:v:0",
+      "-i", clip.asset.url.path, "-map_metadata", "-1", "-an", "-sn", "-dn", "-map", "0:V:0",
       "-frames:v", "1", "-vf", filters.joined(separator: ","), "-c:v", "mjpeg", "-q:v", "2",
       "-f", "image2pipe", "pipe:1",
     ]

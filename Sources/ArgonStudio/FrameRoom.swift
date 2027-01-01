@@ -151,6 +151,13 @@ struct FrameRoom: View {
             Slider(value: $begin, in: 0...max(0.001, item.length - 0.05)).help("First sample time")
             Stepper(count == 1 ? "Start frame only" : "\(count) samples", value: $count, in: 1...24)
           }
+          Button {
+            s.openMasks(item, start: begin, end: end)
+          } label: {
+            Label("Mask private areas…", systemImage: "rectangle.dashed")
+          }
+          .disabled(item.bundled).help(
+            "Create a separate copy before sharing. Clears the temporary frame selection.")
           Toggle("Read text locally", isOn: $ocr).toggleStyle(.checkbox)
           Button {
             s.makeSamples(item, from: begin, to: end, count: count, recognize: ocr)

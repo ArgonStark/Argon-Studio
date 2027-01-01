@@ -26,7 +26,7 @@ In **Create → Project content**, choose **Feature demo**. Import a recording o
 
 ### Turn a recording into shots
 
-Open **Create → Review frames**. Sample a recording and search for on-screen labels locally. Use the selected timestamps to set in points on a draft. You can also send just the reviewed pictures to a visual model for a storyboard or ask which shot makes the result clearest.
+Open **Create → Review frames**. If the material includes private information, [make masked copies first](Documentation/UsingFootage.md#mask-private-areas). Sample a recording and search for on-screen labels locally. Use the selected timestamps to set in points on a draft. You can also send just the reviewed pictures to a visual model for a storyboard or ask which shot makes the result clearest.
 
 ![Review frames sampled from a product tour](Documentation/Images/frames.jpg)
 

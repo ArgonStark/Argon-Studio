@@ -682,6 +682,40 @@ import SwiftUI
       studio.undo()
       precondition(studio.current?.detail == previous)
       print("Local Vision, three automatic close-ups, per-shot selection, new project and undo OK")
+      studio.page = 12
+      studio.openMasks(firstScreen)
+      while studio.busy { try await Task.sleep(nanoseconds: 50_000_000) }
+      guard let masking = studio.maskSession, masking.frame != nil, studio.page == 17 else {
+        throw Failure(studio.error ?? "Mask review could not load.")
+      }
+      studio.showMaskSource(masking, 0, recognize: true)
+      while studio.busy { try await Task.sleep(nanoseconds: 50_000_000) }
+      guard let hit = masking.candidates.first(where: { $0.text.lowercased().contains("poses") })
+      else {
+        throw Failure(studio.error ?? "Visible label was missed.")
+      }
+      masking.addLabel(hit)
+      masking.files[0].append(ScreenMask(CGRect(x: 0.41, y: 0.035, width: 0.18, height: 0.055)))
+      masking.filter = "poses"
+      try await screen(37)
+      studio.addMaskSource(masking, asset: secondScreen)
+      while studio.busy { try await Task.sleep(nanoseconds: 50_000_000) }
+      masking.copyMasks()
+      precondition(masking.ready && masking.files.count == 2)
+      studio.renderMasks(masking)
+      while studio.busy { try await Task.sleep(nanoseconds: 50_000_000) }
+      guard masking.review && !masking.canUse else {
+        throw Failure(studio.error ?? "Missing review step.")
+      }
+      try await screen(38)
+      masking.inspected = Set(masking.copies.map(\.id))
+      studio.useMasks(masking)
+      precondition(
+        studio.p.allowed.isEmpty && studio.p.clips.count == 2 && studio.p.media == masking.copies
+          && !studio.p.media.contains(firstScreen) && !studio.p.media.contains(secondScreen)
+          && studio.sourceSamples.isEmpty)
+      print(
+        "Local masks, label selection, multiple sources, encoded review and isolated project OK")
       print(
         "NATIVE CHECK PASS \(studio.library.count) entries, native screens, undo/redo and journal")
       exit(0)

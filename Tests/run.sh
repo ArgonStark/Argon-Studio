@@ -21,3 +21,4 @@ zsh Tests/community.sh
 zsh Tests/sound.sh
 zsh Tests/frames.sh
 zsh Tests/screen.sh
+zsh Tests/mask.sh

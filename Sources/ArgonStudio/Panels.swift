@@ -25,6 +25,18 @@ struct Inspector: View {
               }
             }.fixedSize()
           }
+          if !c.asset.bundled {
+            Button {
+              let start = c.asset.kind == "image" ? 0 : c.start
+              let end =
+                c.asset.kind == "image"
+                ? c.asset.length : min(c.asset.length, start + c.elapsedSource(c.seconds))
+              s.openMasks(c.asset, start: start, end: end)
+            } label: {
+              Label("Mask private areas…", systemImage: "rectangle.dashed")
+            }
+            .help("Use the source before edits. Clears any staged review frames.")
+          }
           ScreenDetailControls()
           if c.asset.drawing != nil { Button("Edit drawing") { s.openDrawing(shot: c) } }
           if let recipe = c.asset.animation {
