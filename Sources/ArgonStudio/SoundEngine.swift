@@ -53,10 +53,13 @@ extension Runner {
       throw Failure("Choose a local voice and a trusted speech engine.")
     }
   }
-  func prepareSound(_ cue: SoundCue, options v: VoiceOptions, file: AudioFile? = nil, folder: URL)
+  func prepareSound(_ cue: SoundCue, options: VoiceOptions, file: AudioFile? = nil, folder: URL)
     throws -> Sound
   {
-    guard cue.valid, cue.kind != .music else { throw Failure("Review the cue.") }
+    let v = options.resolved(cue)
+    guard cue.valid, cue.kind != .music, file == nil || cue.speaker == nil else {
+      throw Failure("Review the cue.")
+    }
     try makeDir(folder)
     let dir = try tempDir()
     defer { try? fm.removeItem(at: dir) }
@@ -83,7 +86,15 @@ extension Runner {
       try bytes.data.write(to: raw)
       source = "Argon Studio · " + cue.effect
     }
-    let stream = try probe(raw)
+    let stream: Asset
+    do { stream = try probe(raw) } catch is CancellationError { throw CancellationError() } catch {
+      if cue.kind == .speech && file == nil && v.service == .native {
+        throw Failure(
+          "Mac speech did not produce playable audio. Check the installed voice and access to the macOS speech service, or use Piper."
+        )
+      }
+      throw error
+    }
     guard stream.audio, stream.kind == "audio", stream.length <= 1800 else {
       throw Failure("Expected an audio clip of at most 30 minutes.")
     }

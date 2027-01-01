@@ -202,7 +202,7 @@ struct ScreenWorkshop: View {
             single
               ? !step.confirmed
               : cut.unresolved > 0 || (cut.speech != .off && cut.voiceCount == 0)
-                || (cut.speech == .piper && !s.voiceOptions.piperReady))
+                || cut.unclearLine != nil || (cut.needsPiper && !s.voiceOptions.piperReady))
       }.padding(.horizontal, 20).frame(height: 60).background(Color.panel)
     }
   }
@@ -331,6 +331,16 @@ struct ScreenWorkshop: View {
             : "Choose the engine and model in Sound studio first."
         )
         .foregroundStyle(s.voiceOptions.piperReady ? Color.muted : .orange)
+      case .mixed:
+        Text(
+          "Latin → Mac voice · Persian script → Piper. Check the configured language for each voice."
+        ).foregroundStyle(Color.muted)
+        if let i = cut.unclearLine {
+          Text("Select a voice on shot \(i+1).").foregroundStyle(.orange)
+        }
+        if cut.needsPiper && !s.voiceOptions.piperReady {
+          Text("Set up Piper in Sound studio.").foregroundStyle(.orange)
+        }
       case .mac: Text(s.voiceOptions.macVoice).foregroundStyle(Color.muted)
       case .plan:
         Text("Choose a provider and render these lines later in Sound studio.").foregroundStyle(
@@ -341,6 +351,15 @@ struct ScreenWorkshop: View {
       if cut.speech != .off {
         Text("Shot \(index+1) voice line").kicker()
         TextField("Leave silent", text: field.voice, axis: .vertical).lineLimit(2...5)
+        if cut.speech == .mixed || cut.speech == .plan {
+          Picker("This line", selection: field.speaker) {
+            Text(
+              cut.speech == .mixed
+                ? "Auto · " + (step.resolvedSpeaker?.title ?? "Choose") : "Default"
+            ).tag(LocalNarrator?.none)
+            ForEach(LocalNarrator.allCases) { Text($0.title).tag(Optional($0)) }
+          }
+        }
         Button("Use this caption") { session.cut.steps[index].voice = step.clip.caption }
         if cut.hasSound && cut.keepAudio && cut.speech.generates {
           Text("Check for overlapping speech.").foregroundStyle(.orange)

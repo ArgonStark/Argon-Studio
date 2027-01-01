@@ -21,9 +21,9 @@ struct StudioCLI {
       options
       sample NEW_JOB
       inspect PACKAGE/Project.argon [--text]
-      create JOB/brief.json NEW_FOLDER [--voice plan|none|mac|piper] [--edge N]
+      create JOB/brief.json NEW_FOLDER [--voice plan|none|mac|piper|mixed] [--edge N]
       edit PACKAGE/Project.argon NEW_FOLDER --changes FILE [--shot N] [--edge N]
-      render PACKAGE/Project.argon NEW_FOLDER --edge N [--voice mac|piper]
+      render PACKAGE/Project.argon NEW_FOLDER --edge N [--voice mac|piper|mixed]
     Use a new folder under an existing directory. The app never edits the input.
     Input media live in Media/ beside the JSON file. Choose an edge of 360, 540,
     720, 1080 or 2160 to include an MP4, poster and review. Voice lines stay as
@@ -58,7 +58,8 @@ struct StudioCLI {
         try json([
           "commands": ["sample", "create", "inspect", "edit", "render"], "edges": edges,
           "ratios": ratios, "fps": rates, "grades": grades, "transitions": cuts,
-          "plates": StudioBrief.plates, "motions": motions, "foley": Foley.names,
+          "plates": StudioBrief.plates, "motions": motions, "filters": effects,
+          "foley": Foley.names,
           "captions": designs, "extensions": formats,
           "local": [
             "ffmpeg": LocalTool.ffmpeg.detected != nil,
@@ -132,7 +133,8 @@ struct StudioCLI {
       throw Failure("Choose an edge of 360, 540, 720, 1080 or 2160 pixels.")
     }
     if let choice = flags["--voice"],
-      !(selected == .render ? ["mac", "piper"] : ["plan", "none", "mac", "piper"]).contains(choice)
+      !(selected == .render
+        ? ["mac", "piper", "mixed"] : ["plan", "none", "mac", "piper", "mixed"]).contains(choice)
     {
       throw Failure("Unsupported voice option. Run --studio help.")
     }
@@ -224,12 +226,26 @@ struct StudioCLI {
     options.service = voice == "piper" ? .piper : .native
     options.externalEffects = false
     let present = Set(project.sounds.compactMap(\.generatedCue))
-    let lines = (project.soundDraft ?? []).filter {
+    var lines = (project.soundDraft ?? []).filter {
       $0.enabled && $0.kind == .speech && !present.contains($0.id)
     }
     guard !lines.isEmpty else {
       throw Failure("No unvoiced speech cues. Existing audio was preserved.")
     }
+    for i in lines.indices {
+      if voice == "mixed" {
+        guard let speaker = lines[i].speaker ?? LocalNarrator.suggested(lines[i].text) else {
+          throw Failure("Voice line \(i+1) · choose Mac or Piper for mixed-script text.")
+        }
+        lines[i].speaker = speaker
+      } else {
+        lines[i].speaker = voice == "piper" ? .piper : .mac
+      }
+      if let index = project.soundDraft?.firstIndex(where: { $0.id == lines[i].id }) {
+        project.soundDraft?[index].speaker = lines[i].speaker
+      }
+    }
+    _ = try options.review(lines, in: project, connected: [])
     for (i, line) in lines.enumerated() {
       Self.log("Narration \(i+1) of \(lines.count)")
       let track = try runner.prepareSound(line, options: options, folder: folder)
@@ -249,9 +265,11 @@ struct StudioCLI {
       if includeText {
         info["caption"] = clip.caption
         info["heading"] = clip.detail?.heading
-        info["voiceover"] = (p.soundDraft ?? []).filter {
+        let speech = (p.soundDraft ?? []).filter {
           $0.shot == clip.id && $0.kind == .speech && $0.enabled
-        }.map(\.text)
+        }
+        info["speakers"] = speech.map { $0.speaker?.rawValue ?? "default" }
+        info["voiceover"] = speech.map(\.text)
       }
       return info
     }

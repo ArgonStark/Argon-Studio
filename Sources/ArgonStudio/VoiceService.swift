@@ -85,14 +85,20 @@ struct VoiceOptions {
     LocalTool.usable(piper) && modelPath.hasPrefix("/") && modelPath.hasSuffix(".onnx")
       && fm.fileExists(atPath: modelPath) && fm.fileExists(atPath: modelPath + ".json")
   }
+  func resolved(_ cue: SoundCue) -> Self {
+    guard cue.kind == .speech, let local = cue.speaker else { return self }
+    var copy = self
+    copy.service = local == .piper ? .piper : .native
+    return copy
+  }
   func cost(_ cue: SoundCue) -> Double {
-    if cue.kind == .speech && service.provider != nil { return price }
+    if cue.kind == .speech && target(cue) != nil { return price }
     if cue.kind == .effect && externalEffects { return effectPrice }
     return 0
   }
   func target(_ cue: SoundCue) -> Provider? {
     switch cue.kind {
-    case .speech: return service.provider
+    case .speech: return resolved(cue).service.provider
     case .effect: return externalEffects ? .eleven : nil
     case .music: return nil
     }
@@ -117,6 +123,7 @@ struct VoiceOptions {
         total += cost(cue)
       }
       if cue.kind == .speech {
+        let service = resolved(cue).service
         if service == .piper && !piperReady {
           throw Failure(
             "Choose a trusted Piper executable and an ONNX voice with its .json sidecar.")

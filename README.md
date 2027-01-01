@@ -31,7 +31,7 @@ In **Create → Project content**, choose **Feature demo**. Import a recording o
 > Make a 20-second feature demo for a first-time visitor. Open on the finished board. Show where to add a column, drag one card into it, then hold the result for two seconds. Keep the whole interface visible. Use only my recording. Preserve its speech and add one quiet tap.
 
 1. Inspect the shots, text and timing. Attach the right footage to every draft image. Use **Build timeline** to start editing.
-2. Open **Sound studio**. Plan voice, effects or the placement of an imported music track. Adjust a cue and regenerate that line alone.
+2. Open **Sound studio**. Try [a two-voice lesson](Documentation/Audio.md#two-local-voices-in-one-lesson) or plan voice, effects or the placement of an imported music track. Adjust a cue and regenerate that line alone.
 3. Review the cut on mute and with sound. Save a version, try a second opening and export. Reuse the identity for the next episode.
 
 [Ten production workflows](Documentation/UseCases.md) · [Review your footage](Documentation/UsingFootage.md) · [Speech and sound](Documentation/Audio.md) · [Platform and creative references](Documentation/LibrarySources.md)
@@ -129,6 +129,6 @@ zsh Tests/run.sh
 ARGON_DECODE=1 python3 Tests/check_gallery.py
 ```
 
-The default tests use local fixtures and synthetic media. Network and account checks are separate and opt-in. See [the contribution guide](CONTRIBUTING.md) to run them or rebuild examples.
+After building, run `python3 Tests/cli.py` to exercise the signed bundle, its skill, multilingual changes and the portable project handoff. The default tests use local fixtures and synthetic media. Network and account checks are separate and opt-in. See [the contribution guide](CONTRIBUTING.md) to run them or rebuild examples.
 
 Code and original prompt text are available under [MIT](LICENSE). Third-party marks, models, software and credited samples retain their own terms. Argon Studio is an independent project.

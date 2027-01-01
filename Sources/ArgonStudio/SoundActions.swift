@@ -35,10 +35,33 @@ extension Studio {
         $0.kind == n.kind && $0.shot == n.shot && $0.music == n.music
       }) {
         n.id = old[index].id
+        if n.speaker == nil && n.kind == .speech { n.speaker = old[index].speaker }
         old.remove(at: index)
       }
       return n
     }
+  }
+  func assignLocalNarrators(reset: Bool) {
+    var changes = cueList
+    var pending = 0
+    for i in changes.indices where changes[i].kind == .speech {
+      if reset {
+        changes[i].speaker = nil
+        continue
+      }
+      if changes[i].speaker != nil { continue }
+      guard let choice = LocalNarrator.suggested(changes[i].text) else {
+        pending += 1
+        changes[i].enabled = false
+        continue
+      }
+      changes[i].speaker = choice
+    }
+    cueList = changes
+    status =
+      reset
+      ? "All voice lines use the current provider."
+      : "Local voices assigned by script · \(pending) ambiguous cues deselected. Review each line before generating."
   }
   func addCue(_ kind: SoundCue.Kind, shot: Int? = nil, text: String = "", provider: Provider? = nil)
   {
@@ -200,22 +223,34 @@ extension Studio {
       let services = Set(list.compactMap { v.target($0) })
       let usesVoice = list.contains { $0.kind == .speech }
       let usesFX = list.contains { $0.kind == .effect }
-      if usesVoice && v.service == .router,
+      if services.contains(.router),
         let model = voiceDirectory.first(where: { $0.id == v.routerModel }),
         let limit = model.limit,
-        list.contains(where: { $0.kind == .speech && $0.text.count > limit })
+        list.contains(where: { v.target($0) == .router && $0.text.count > limit })
       {
         throw Failure("Shorten voice lines to the model limit of \(limit) characters.")
       }
       var note = [String]()
-      if usesVoice {
-        var name = v.service.id + " · " + v.voiceLabel
-        if let service = v.service.provider, [Provider.eleven, .fish].contains(service) {
+      var groups = [VoiceService: [Int]]()
+      for (i, line) in list.enumerated() where line.kind == .speech {
+        groups[v.resolved(line).service, default: []].append(i + 1)
+      }
+      for source in VoiceService.allCases {
+        guard let indices = groups[source] else { continue }
+        var chosen = v
+        chosen.service = source
+        var name = source.id + " · " + chosen.voiceLabel
+        if let service = source.provider, [Provider.eleven, .fish].contains(service) {
           let cfg = config(service)
           name =
             service.id + " · " + cfg.model + " · " + (cfg.voice.isEmpty ? "Default" : cfg.voice)
         }
-        note.append("Voice · " + name)
+        let lines =
+          indices.prefix(18).map(String.init).joined(separator: ", ")
+          + (indices.count > 18 ? "…" : "")
+        note.append(
+          "\(indices.count) voice cues · " + name
+            + (groups.count > 1 ? "\nSelected positions · " + lines : ""))
       }
       if usesFX {
         note.append(v.externalEffects ? "Effects · ElevenLabs" : "Effects · Rust on this Mac")

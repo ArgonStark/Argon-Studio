@@ -57,3 +57,18 @@ The checks compare your entries to the intended delivery. They do not obtain per
 - Analyze the imported track for a waveform and beat grid. Check the detected accents before snapping cuts. Use ducking to lower music during narration. Keep a version without platform-specific music when delivering to multiple platforms.
 
 [How integrations handle project data](Connections.md) · [Return to the guide](../README.md)
+
+
+## Two local voices in one lesson
+
+In Sound studio, choose **Mac voice** or **Piper** on individual lines. A local selection stays in the editable project and overrides the current provider for that line, including cost and request routing. Other lines use the provider shown in **Default**. Only a reviewed remote request can use a connected account.
+
+For an English and Persian lesson, configure an English Mac voice and a Persian Piper model. Choose **Assign local voices** to route unassigned Latin lines to Mac and Persian-script lines to Piper. This uses the alphabet, so it cannot identify a language. Check assignments, especially names. Mixed or unrecognized lines are deselected until you choose a voice and re-enable them. Screen cut has a **Mac + Piper** option with a per-line picker.
+
+Try the [coffee lesson](../Examples/CafeLesson/brief.json) in the [Codex workflow](../Skills/argon-studio/references/jobs.md). Its five voice lines leave a silent turn for the viewer. Plan the lines on any Mac and select voices later, or use both configured engines.
+
+```zsh
+studio="outputs/Argon Studio.app/Contents/MacOS/ArgonStudio"
+"$studio" --studio create Examples/CafeLesson/brief.json cafe-draft --edge 540
+"$studio" --studio render cafe-draft/Project.argon cafe-lesson --voice mixed --edge 1080
+```

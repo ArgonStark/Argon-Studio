@@ -18,6 +18,22 @@ import Foundation
     remote.price = 0.03
     let cost = try remote.review(voice, in: p, connected: ["OpenRouter"])
     precondition(abs(cost - 0.03 * Double(voice.count)) < 0.0001)
+    precondition(LocalNarrator.suggested("رضایت داری؟") == .piper)
+    precondition(LocalNarrator.suggested("I'd like a coffee.") == .mac)
+    precondition(LocalNarrator.suggested("مثال English") == nil)
+    precondition(LocalNarrator.suggested("۱۲۳") == nil && LocalNarrator.suggested("餃子") == nil)
+    var local = voice[0]
+    local.speaker = .mac
+    let retained = try JSONDecoder().decode(SoundCue.self, from: JSONEncoder().encode(local))
+    precondition(retained == local && remote.target(local) == nil && remote.cost(local) == 0)
+    let localCost = try remote.review([local], in: p, connected: [])
+    let splitCost = try remote.review([local, voice[1]], in: p, connected: ["OpenRouter"])
+    precondition(localCost == 0 && splitCost == 0.03 && remote.resolved(local).service == .native)
+    local.speaker = .piper
+    precondition(remote.target(local) == nil && remote.resolved(local).service == .piper)
+    precondition((try? remote.review([local], in: p, connected: ["OpenRouter"])) == nil)
+    local.kind = .effect
+    precondition(!local.valid)
     remote.price = 60
     precondition((try? remote.review(voice, in: p, connected: ["OpenRouter"])) == nil)
     let example =

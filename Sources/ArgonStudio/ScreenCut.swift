@@ -11,6 +11,8 @@ struct ScreenStep: Identifiable {
   var framed: Bool
   var confirmed: Bool
   var sample = 0.22
+  var speaker: LocalNarrator?
+  var resolvedSpeaker: LocalNarrator? { speaker ?? LocalNarrator.suggested(voice) }
   var id: UUID { idea.id }
   var needsPoint: Bool { framed && !confirmed }
   var time: Double {
@@ -49,8 +51,9 @@ struct ScreenCut {
     case plan = "Prepare voice cues"
     case mac = "Mac voice"
     case piper = "Piper"
+    case mixed = "Mac + Piper"
     var id: String { rawValue }
-    var generates: Bool { self == .mac || self == .piper }
+    var generates: Bool { self == .mac || self == .piper || self == .mixed }
   }
   enum Pointer: String, CaseIterable, Identifiable {
     case none = "None"
@@ -71,6 +74,17 @@ struct ScreenCut {
   var unresolved: Int { steps.filter(\.needsPoint).count }
   var voiceCount: Int {
     steps.filter { !$0.voice.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }.count
+  }
+  var needsPiper: Bool {
+    speech == .piper
+      || (speech == .mixed && steps.contains { !$0.voice.isEmpty && $0.resolvedSpeaker == .piper })
+  }
+  var unclearLine: Int? {
+    speech == .mixed
+      ? steps.firstIndex {
+        !$0.voice.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+          && $0.resolvedSpeaker == nil
+      } : nil
   }
   var hasSound: Bool { steps.contains { $0.clip.asset.audio } }
   var pending: [Int] { steps.indices.filter { steps[$0].needsPoint && !steps[$0].label.isEmpty } }
@@ -138,7 +152,10 @@ struct ScreenCut {
     else {
       throw Failure("Check the project name, focus points, headings and voice lines.")
     }
-    if speech == .piper && !voice.piperReady {
+    if let unclearLine {
+      throw Failure("Shot \(unclearLine+1) · set a speaker for mixed-script text or numbers.")
+    }
+    if needsPiper && !voice.piperReady {
       throw Failure("Choose a Piper executable and a voice model in Sound studio first.")
     }
     var settings = voice
@@ -187,7 +204,8 @@ struct ScreenCut {
         let delay = min(0.18, shot.seconds * 0.1)
         var cue = SoundCue(
           kind: .speech, shot: shot.id, delay: delay, duration: shot.seconds - delay * 2,
-          text: line, gain: 0.96, voiceLine: shot.id)
+          text: line, gain: 0.96, voiceLine: shot.id,
+          speaker: speech == .mixed ? item.resolvedSpeaker : (speech == .plan ? item.speaker : nil))
         settings.fit = voice.fit && !(stretch && shot.asset.kind == "image")
         let sound =
           speech.generates ? try runner.prepareSound(cue, options: settings, folder: folder) : nil

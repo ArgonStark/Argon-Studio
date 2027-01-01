@@ -5,10 +5,13 @@ import Foundation
 struct StudioBrief: Decodable {
   struct Scene: Decodable {
     var file, plate: String?
+    var speaker: LocalNarrator?
     var seconds: Double
     var start: Double?
     var heading, caption, voiceover, grade, motion, transition, label, effect, credit: String?
     var x, y, zoom, sample, effectDelay, effectGain: Double?
+    var cropX, cropY, cropZoom, sourceGain: Double?
+    var filter: String?
   }
   struct Track: Decodable {
     var file, role: String
@@ -18,7 +21,8 @@ struct StudioBrief: Decodable {
   var name: String
   var brand, brief, accent, ratio, pointer, design, destination: String?
   var fps: Int?
-  var clicks, keepSourceAudio, fit, burn, stretch, duck: Bool?
+  var clicks, keepSourceAudio, fit, burn, stretch, duck, backdrop: Bool?
+  var captionSize, captionX, captionY, captionWidth: Double?
   var shots: [Scene]
   var tracks: [Track]?
 
@@ -44,12 +48,12 @@ struct StudioBrief: Decodable {
     if let json = try JSONSerialization.jsonObject(with: data) as? [String: Any] {
       try verify(
         json,
-        "name brand brief accent ratio pointer design destination fps clicks keepSourceAudio fit burn stretch duck shots tracks",
+        "name brand brief accent ratio pointer design destination fps clicks keepSourceAudio fit burn stretch duck backdrop captionX captionY captionSize captionWidth shots tracks",
         "brief")
       for (i, item) in (json["shots"] as? [[String: Any]] ?? []).enumerated() {
         try verify(
           item,
-          "file plate seconds start heading caption voiceover grade motion transition label effect credit x y zoom sample effectDelay effectGain",
+          "file plate seconds start heading caption voiceover speaker grade motion transition label effect credit x y zoom sample effectDelay effectGain cropX cropY cropZoom filter sourceGain",
           "shot \(i+1)")
       }
       for (i, item) in (json["tracks"] as? [[String: Any]] ?? []).enumerated() {
@@ -64,11 +68,14 @@ struct StudioBrief: Decodable {
       DrawingRecipe.colorValid(brief.accent ?? "83F0C6"),
       ratios.contains(brief.ratio ?? "9:16"), rates.contains(brief.fps ?? 30),
       ["none", "click", "arrow"].contains(brief.pointer ?? "none"),
+      (0...1).contains(brief.captionX ?? 0.5), (0...1).contains(brief.captionY ?? 0.715),
+      (0.5...2).contains(brief.captionSize ?? 1),
+      (0.25...0.96).contains(brief.captionWidth ?? 0.745),
       StudioCLI.designs.contains(brief.design ?? "cap-quiet"),
       (1...1000).contains(brief.shots.count), (brief.tracks?.count ?? 0) <= 256
     else {
       throw Failure(
-        "Check name, brand, accent, ratio, frame rate, caption design and track counts. Run --studio options."
+        "Check name, brand, accent, ratio, frame rate, caption design, size, position and track counts. Run --studio options."
       )
     }
     return brief
@@ -154,6 +161,18 @@ struct StudioBrief: Decodable {
             + "use x and y between 0 and 1 or a unique label, zoom between 1 and 8 and Still for screen details."
         )
       }
+      guard (0...1).contains(scene.cropX ?? 0.5), (0...1).contains(scene.cropY ?? 0.5),
+        (1...4).contains(scene.cropZoom ?? 1), (0...3).contains(scene.sourceGain ?? 1),
+        effects.contains(scene.filter ?? "Clean"),
+        (scene.cropX == nil && scene.cropY == nil && scene.cropZoom == nil)
+          || (!focused && fit == false),
+        scene.sourceGain == nil || keepSourceAudio != false
+      else {
+        throw Failure(
+          prefix
+            + "check the filter and gain. Cropping requires fit set to false on a shot without a screen detail."
+        )
+      }
       if let effect = scene.effect {
         guard Foley.names.contains(effect), (0...3).contains(scene.effectGain ?? 0.16),
           (0...(scene.seconds - 0.12)).contains(scene.effectDelay ?? 0)
@@ -183,6 +202,7 @@ struct StudioBrief: Decodable {
     for (i, scene) in shots.enumerated() {
       var step = cut.steps[i]
       step.voice = scene.voiceover ?? ""
+      step.speaker = scene.speaker
       step.label = ideas[i].focusLabel ?? ""
       step.framed = false
       step.style.heading = scene.heading ?? step.label
@@ -200,6 +220,7 @@ struct StudioBrief: Decodable {
       cut.steps[i] = step
     }
     switch voice {
+    case "mixed": cut.speech = .mixed
     case "mac": cut.speech = .mac
     case "piper": cut.speech = .piper
     case "none": cut.speech = .off
@@ -218,6 +239,12 @@ struct StudioBrief: Decodable {
     result.fit = fit ?? true
     for (i, scene) in shots.enumerated() {
       result.clips[i].motion = ideas[i].camera
+      if let volume = scene.sourceGain { result.clips[i].gain = volume }
+      if scene.cropX != nil || scene.cropY != nil || scene.cropZoom != nil || scene.filter != nil {
+        result.clips[i].adjustment = Adjustment(
+          focusX: scene.cropX ?? 0.5, focusY: scene.cropY ?? 0.5, zoom: scene.cropZoom ?? 1,
+          effect: scene.filter ?? "Clean")
+      }
       result.storyboard?.shots[i].camera = ideas[i].camera
       if let effect = scene.effect {
         let delay = scene.effectDelay ?? 0
@@ -235,6 +262,11 @@ struct StudioBrief: Decodable {
       result.position = result.ratio == "9:16" ? 0.715 : 0.84
       result.textCenter = 0.5
     }
+    result.backdrop = backdrop ?? false
+    if let captionSize { result.subtitleSize = captionSize }
+    if let captionY { result.position = captionY }
+    if let captionWidth { result.textWidth = captionWidth }
+    if let captionX { result.textCenter = captionX }
     for (i, spec) in (tracks ?? []).enumerated() {
       let a = try source(mediaURL(spec.file, at: folder), credit: nil)
       let offset = spec.offset ?? 0

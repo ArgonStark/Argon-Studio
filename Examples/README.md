@@ -1,6 +1,13 @@
 # Editable projects
 
-The examples are silent. They do not require an API key or access to your own files.
+The examples work without a provider key or access to your own media. The two Mac examples use captions, local effects and optional narration. The independent renderer and engine studies are silent.
+
+## Mac app and Codex
+
+Run [the screen demo](ScreenCut/brief.json) with the built app's sample command. It copies two real screenshots into a job folder and focuses on three controls. The [coffee lesson](CafeLesson/brief.json) uses local study images and alternates English and Persian speech with a pause. See [the CLI reference](../Skills/argon-studio/references/jobs.md) and [two local voices](../Documentation/Audio.md#two-local-voices-in-one-lesson). The default plan leaves speech as timed text.
+
+## External engines
+
 Use the examples as independent projects, or open **Production desk → Engines**
 in Argon Studio to export fresh ones from the current project.
 

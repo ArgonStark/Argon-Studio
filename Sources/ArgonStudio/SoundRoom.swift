@@ -82,6 +82,16 @@ struct SoundRoom: View {
             }.buttonStyle(ActionStyle(primary: true)).disabled(s.p.clips.isEmpty)
             Button("Use caption timings") { s.openSound(captions: s.p.visibleCaptions) }.disabled(
               s.p.visibleCaptions.isEmpty)
+            if s.cueList.contains(where: { $0.kind == .speech }) {
+              Menu("Assign local voices") {
+                Button("Latin → Mac · Persian script → Piper") {
+                  s.assignLocalNarrators(reset: false)
+                }
+                Button("Reset all to current provider") { s.assignLocalNarrators(reset: true) }
+              }.help(
+                "Assign unassigned lines by script. Mixed or unrecognized lines are deselected for review. Check your installed voices."
+              )
+            }
             Divider()
             Text("Add to shot").kicker()
             Picker("Shot", selection: $s.selection) {
@@ -251,6 +261,18 @@ struct SoundLine: View {
         } label: {
           Image(systemName: "xmark")
         }.buttonStyle(.plain).help("Remove cue from this draft")
+      }
+      if item.kind == .speech {
+        HStack {
+          Picker("Voice", selection: field(\.speaker)) {
+            Text("Default · " + s.voiceOptions.service.rawValue).tag(LocalNarrator?.none)
+            ForEach(LocalNarrator.allCases) { Text($0.title).tag(Optional($0)) }
+          }.frame(maxWidth: 270)
+          if item.speaker == .piper && !s.voiceOptions.piperReady {
+            Text("Set up Piper").font(.caption).foregroundStyle(.orange)
+          }
+          Spacer()
+        }
       }
       if item.kind == .effect {
         HStack {

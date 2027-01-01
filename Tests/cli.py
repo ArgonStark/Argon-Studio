@@ -137,6 +137,31 @@ def run(folder):
     export = command("render", source, folder / "render", "--edge", "360")
     assert export["movie"]["width"] == 640 and export["movie"]["audio"]
     assert abs(export["movie"]["seconds"] - 2.5) < 0.05
+    # Retain explicit local speaker choices with no engine or model installed.
+    lesson = ROOT / "Examples" / "CafeLesson" / "brief.json"
+    mix = command("create", lesson, folder / "lesson")
+    assert mix["voice"] == 0 and mix["pendingSpeech"] == 5
+    plan = command("inspect", folder / "lesson/Project.argon", "--text")
+    assert [row["speakers"] for row in plan["shots"]] == [
+        ["piper"],
+        ["mac"],
+        ["piper"],
+        ["mac"],
+        [],
+        ["mac"],
+    ]
+    for line in ("۱۲۳", "word کلمه"):
+        write_json(
+            input_file,
+            {
+                "name": "Ambiguous",
+                "shots": [{"plate": "art-01", "seconds": 2, "voiceover": line}],
+            },
+        )
+        note = command(
+            "create", input_file, folder / "bad", "--voice", "mixed", fail=True
+        )
+        assert "speaker" in note and not (folder / "bad").exists()
     # Invalid specifications must not silently omit a requested effect or option.
     for update in [
         {"file": "../input.png"},

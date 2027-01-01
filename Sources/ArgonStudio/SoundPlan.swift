@@ -23,6 +23,31 @@ enum Foley {
   }
   static func length(_ name: String) -> Double { lengths[names.firstIndex(of: name) ?? 0] }
 }
+/// Only local engine choices travel with the project. Cloud destinations
+/// remain under the user's control in the current session.
+enum LocalNarrator: String, Codable, CaseIterable, Identifiable {
+  case mac, piper
+  var id: String { rawValue }
+  var title: String { self == .mac ? "Mac voice" : "Piper" }
+
+  /// Opt-in script split for a configured two-language pair. This tests
+  /// alphabets only, not a speaker's language or the installed voice model.
+  static func suggested(_ line: String) -> Self? {
+    var mac = false
+    var piper = false
+    for scalar in line.unicodeScalars where scalar.properties.isAlphabetic {
+      switch scalar.value {
+      case 0x41...0x5a, 0x61...0x7a, 0xc0...0x24f: mac = true
+      case 0x600...0x6ff, 0x750...0x77f, 0x8a0...0x8ff: piper = true
+      case 0x300...0x36f: continue
+      default: return nil
+      }
+    }
+    if mac == piper { return nil }
+    return piper ? .piper : .mac
+  }
+}
+
 struct SoundCue: Codable, Identifiable, Equatable {
   enum Kind: String, Codable, CaseIterable, Identifiable {
     case speech = "Voice"
@@ -41,8 +66,10 @@ struct SoundCue: Codable, Identifiable, Equatable {
   var enabled = true
   var music: UUID?
   var voiceLine: UUID?
+  var speaker: LocalNarrator?
   var valid: Bool {
-    delay.isFinite && (0...86400).contains(delay) && duration.isFinite
+    (kind == .speech || speaker == nil) && delay.isFinite && (0...86400).contains(delay)
+      && duration.isFinite
       && (0.01...86400).contains(duration)
       && (0...3).contains(gain) && text.count <= 4000 && Foley.names.contains(effect)
   }

@@ -1,0 +1,47 @@
+{
+  "name": "Coffee to go",
+  "brand": "Everyday English",
+  "brief": "One coffee shop exchange. Teach the difference between here and to go, then pause for the viewer.",
+  "ratio": "9:16",
+  "fps": 30,
+  "fit": false,
+  "backdrop": true, "captionSize": 1.17, "captionY": 0.69, "captionX": 0.455,
+  "design": "fa-learning",
+  "shots": [
+    {
+      "plate": "story-01", "seconds": 3.5, "motion": "Slow push",
+      "caption": "قهوه‌ت رو می‌خوای ببری؟",
+      "voiceover": "توی کافه، چطوری می‌گی قهوه رو می‌بری؟",
+      "speaker": "piper"
+    },
+    {
+      "plate": "art-23", "seconds": 3, "motion": "Pull out", "transition": "Dissolve",
+      "caption": "For here or to go?",
+      "voiceover": "For here, or to go?",
+      "speaker": "mac"
+    },
+    {
+      "plate": "story-08", "cropX": 0.22, "seconds": 3.5, "motion": "Slow push",
+      "caption": "اینجا می‌خوری یا می‌بری؟",
+      "voiceover": "اینجا می‌خوری، یا می‌بَری؟",
+      "speaker": "piper"
+    },
+    {
+      "plate": "art-23", "seconds": 2.5, "motion": "Slow push",
+      "caption": "For here or to go?",
+      "voiceover": "For here, or to go?",
+      "speaker": "mac"
+    },
+    {
+      "plate": "story-01", "seconds": 2.5, "motion": "Still",
+      "caption": "حالا تو جواب بده…",
+      "effect": "Water drop", "effectGain": 0.1
+    },
+    {
+      "plate": "story-01", "seconds": 3, "motion": "Slow push",
+      "caption": "To go, please.\nمی‌برم، ممنون.",
+      "voiceover": "To go, please.",
+      "speaker": "mac", "effect": "Soft tap", "effectGain": 0.1
+    }
+  ]
+}
