@@ -99,6 +99,11 @@ import UniformTypeIdentifiers
         redoStack = []
       }
       if oldValue.clips != p.clips {
+        if oldValue.clips.map(\.id) != p.clips.map(\.id)
+          || oldValue.clips.map(\.seconds) != p.clips.map(\.seconds)
+        {
+          playhead = nil
+        }
         plan = nil
         comparisons = []
         testFrames = [:]
@@ -123,11 +128,19 @@ import UniformTypeIdentifiers
   @Published var session = SessionInfo()
   @Published var comparisons = [NSImage]()
   @Published var alternative = "Glacial blue"
+  @Published var workspaceLayout = EditingLayout()
+  @Published var customLayouts = [EditingLayout]()
+  @Published var playhead: Double?
+  weak var livePlayer: AVPlayer?
+  var pendingSeek: UUID?
+  var liveStart = 0.0
   @Published var hideMedia = false
   @Published var hideInspector = false
   @Published var overlayGuide = false
   @Published var guide = PlatformGuide.all[0]
   @Published var live = false
+  @Published var liveScope = PreviewScope.shot
+  @Published var liveAudio = false
   @Published var previewRevision: UInt64 = 0
   @Published var activeDepartment = "Brief"
   @Published var notes = ""
@@ -189,7 +202,10 @@ import UniformTypeIdentifiers
   }
   init(test: Bool = false) {
     self.test = test
-    if !test { voiceOptions = VoiceOptions.saved() }
+    if !test {
+      voiceOptions = VoiceOptions.saved()
+      loadLayouts()
+    }
     do {
       library = try loadLibrary()
       if !test { loadPacks() }
@@ -313,6 +329,7 @@ import UniformTypeIdentifiers
   }
   func invalidate() {
     previewRevision &+= 1
+    pendingSeek = nil
     player?.pause()
     player = nil
     if let u = previewURL {
@@ -326,11 +343,13 @@ import UniformTypeIdentifiers
     status = "Stopping…"
   }
   func choose(_ i: Int) {
+    playhead = nil
     selection = max(0, min(i, p.clips.count - 1))
-    player?.pause()
-    player?.seek(
-      to: CMTime(seconds: start, preferredTimescale: 600), toleranceBefore: .zero,
-      toleranceAfter: .zero)
+    if let player {
+      jump(player, to: start)
+    } else if live, liveScope == .full, let livePlayer {
+      jump(livePlayer, to: start)
+    }
   }
   func restore(_ q: Project) {
     var next = p
@@ -380,6 +399,9 @@ import UniformTypeIdentifiers
     proposals = []
     languageSelection = nil
     stagedID = nil
+    liveAudio = false
+    live = false
+    liveScope = .shot
     voiceOptions.externalEffects = false
     voiceOptions.price = 0
     voiceOptions.effectPrice = 0
@@ -463,10 +485,22 @@ import UniformTypeIdentifiers
   }
   func splitHere() {
     guard let c = current else { return }
-    let t = player.map { CMTimeGetSeconds($0.currentTime()) - start } ?? 0
-    let a = split(c, at: t.isFinite && t > 0.1 && t < c.seconds - 0.1 ? t : c.seconds / 2)
-    p.clips.replaceSubrange(selection...selection, with: a)
-    choose(selection + a.count - 1)
+    let moment = currentTime
+    let index = moment.map { p.shotAt($0) } ?? selection
+    let shot = p.clips.indices.contains(index) ? p.clips[index] : c
+    let begin = p.clips.prefix(index).reduce(0.0) { $0 + $1.seconds }
+    let t = moment.map { $0 - begin } ?? shot.seconds / 2
+    if moment != nil && (t < 0.1 || t > shot.seconds - 0.1) {
+      status = "Choose a split at least 0.1 seconds from either edge."
+      return
+    }
+    var next = p
+    guard next.splitShot(index, at: t) else {
+      status = "The shot is too short to split here."
+      return
+    }
+    p = next
+    choose(index + 1)
   }
   func removeClip() {
     if current != nil {
@@ -530,6 +564,8 @@ import UniformTypeIdentifiers
     }
   }
   func preview() {
+    playhead = nil
+    pendingSeek = nil
     if let pl = player {
       pl.seek(to: .zero)
       pl.play()
@@ -555,10 +591,11 @@ import UniformTypeIdentifiers
     showing = false
     let name = p.name.replacingOccurrences(of: "/", with: "-").prefix(80)
     let folder = dir.appendingPathComponent("\(name) – \(UUID().uuidString.prefix(6))")
-    queue.append(
-      OutputJob(
-        project: p, folder: folder, all: batch ? ratios : [p.ratio], size: edge,
-        loopSeconds: addLoop && p.duration >= 0.6 ? loopSpan : nil))
+    let job = OutputJob(
+      project: p, folder: folder, all: batch ? ratios : [p.ratio], size: edge,
+      loopSeconds: addLoop && p.duration >= 0.6 ? loopSpan : nil)
+    guard let reviewed = reviewedOutput([job]) else { return }
+    queue += reviewed
     processQueue()
   }
   func processQueue() {

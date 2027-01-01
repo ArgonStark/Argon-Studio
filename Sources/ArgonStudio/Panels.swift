@@ -117,6 +117,7 @@ struct Mixer: View {
           "Import audio you have permission to use. Tracks mix with the clip audio and stop at the end of the picture."
         ).font(.caption).foregroundStyle(Color.muted)
         Toggle("Duck music under voice tracks", isOn: $s.p.duck)
+        if !s.musicBeds.isEmpty { MusicPlacement() }
         Button("Translate and dub…") { s.openLanguages() }
         Button("Voice & effects…") { s.openSound() }.buttonStyle(ActionStyle(primary: true))
         if !s.p.soundWarnings.isEmpty {
@@ -171,7 +172,8 @@ struct Mixer: View {
               Button("Use remaining audio") { a.playFor = nil }
             }
             Toggle("Reduce noise", isOn: $a.denoise)
-            TextField("License, source, platforms", text: $a.license)
+            TextField("Source or usage notes for credits", text: $a.license)
+            if a.role == "Music" { MusicUsage(terms: $a.terms) }
             if !a.peaks.isEmpty {
               Wave(sound: a).frame(height: 55)
               Text("\(Int(a.bpm)) BPM estimate · \(a.beats.count) onsets").font(.caption)
@@ -512,7 +514,7 @@ struct LayerPanel: View {
           }
         }
         Text(
-          "Layers stack from back to front. Set positions and add keyframes between them. Render preview to review the result."
+          "Layers stack from back to front. Keyframe position, scale, rotation and opacity. Use Live to review the result."
         ).font(.caption).foregroundStyle(Color.muted)
         ForEach($s.p.layers) { $l in
           VStack(alignment: .leading, spacing: 10) {

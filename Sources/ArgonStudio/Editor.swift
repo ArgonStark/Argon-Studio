@@ -36,7 +36,12 @@ extension View {
 struct Art: View {
   let a: Asset
   @State var frame: NSImage?
-  init(_ asset: Asset) { a = asset }
+  var time = 0.0
+  var cacheID: String { a.path + (a.kind == "video" ? "@" + number(time) : "") }
+  init(_ asset: Asset, time: Double = 0) {
+    a = asset
+    self.time = time
+  }
   init(_ n: Int) { a = Asset(path: "sample:\(n)", kind: "image", length: 5) }
   var body: some View {
     GeometryReader { g in
@@ -49,9 +54,9 @@ struct Art: View {
           Image(systemName: a.kind == "audio" ? "waveform" : "photo").foregroundStyle(.secondary)
         }
       }.frame(width: g.size.width, height: g.size.height).clipped()
-    }.task(id: a.path) {
+    }.task(id: cacheID) {
       frame = nil
-      if let img = Self.cache.object(forKey: a.path as NSString) {
+      if let img = Self.cache.object(forKey: cacheID as NSString) {
         frame = img
         return
       }
@@ -60,7 +65,13 @@ struct Art: View {
         let gen = AVAssetImageGenerator(asset: AVURLAsset(url: path))
         gen.appliesPreferredTrackTransform = true
         gen.maximumSize = CGSize(width: 1400, height: 900)
-        if let image = try? await gen.image(at: .zero), !Task.isCancelled {
+        if time > 0 {
+          gen.requestedTimeToleranceBefore = CMTime(seconds: 1.0 / 60, preferredTimescale: 600)
+          gen.requestedTimeToleranceAfter = CMTime(seconds: 1.0 / 60, preferredTimescale: 600)
+        }
+        if let image = try? await gen.image(at: CMTime(seconds: time, preferredTimescale: 60000)),
+          !Task.isCancelled
+        {
           frame = NSImage(cgImage: image.image, size: .zero)
         }
       } else if a.kind == "image", let src = CGImageSourceCreateWithURL(path as CFURL, nil),
@@ -76,7 +87,7 @@ struct Art: View {
       }
       if let frame {
         Self.cache.countLimit = 40
-        Self.cache.setObject(frame, forKey: a.path as NSString)
+        Self.cache.setObject(frame, forKey: cacheID as NSString)
       }
     }
   }
@@ -225,39 +236,57 @@ struct Root: View {
 }
 struct Editor: View {
   @EnvironmentObject var s: Studio
+  @ViewBuilder func side(
+    _ media: Bool, _ sizes: (media: CGFloat, inspector: CGFloat, track: CGFloat)
+  ) -> some View {
+    if media {
+      Media().frame(width: sizes.media).background(Color.panel)
+    } else {
+      VStack(spacing: 12) {
+        Picker("", selection: $s.inspector) {
+          Text("Codex").tag(0)
+          Text("Inspector").tag(1)
+          Text("Audio").tag(2)
+          Text("Layers").tag(3)
+        }.labelsHidden().pickerStyle(.segmented)
+        if s.inspector == 0 {
+          AssistantPanel()
+        } else if s.inspector == 1 {
+          Inspector()
+        } else if s.inspector == 2 {
+          Mixer()
+        } else {
+          LayerPanel()
+        }
+      }.padding(15).frame(width: sizes.inspector).background(Color.panel)
+    }
+  }
   var body: some View {
     GeometryReader { g in
+      let layout = s.workspaceLayout
+      let sizes = layout.sizes(
+        g.size.width, height: g.size.height, mediaHidden: s.hideMedia,
+        inspectorHidden: s.hideInspector)
       VStack(spacing: 0) {
+        if layout.timelineFirst {
+          TimelineView().frame(height: sizes.track)
+          Divider()
+        }
         HStack(spacing: 0) {
-          if !s.hideMedia {
-            Media().frame(width: max(220, min(280, g.size.width * 0.185))).background(Color.panel)
+          if layout.reverse ? !s.hideInspector : !s.hideMedia {
+            side(!layout.reverse, sizes)
             Divider()
           }
           Viewer()
-          if !s.hideInspector {
+          if layout.reverse ? !s.hideMedia : !s.hideInspector {
             Divider()
-            VStack(spacing: 12) {
-              Picker("", selection: $s.inspector) {
-                Text("Codex").tag(0)
-                Text("Inspector").tag(1)
-                Text("Audio").tag(2)
-                Text("Layers").tag(3)
-              }.labelsHidden().pickerStyle(.segmented)
-              if s.inspector == 0 {
-                AssistantPanel()
-              } else if s.inspector == 1 {
-                Inspector()
-              } else if s.inspector == 2 {
-                Mixer()
-              } else {
-                LayerPanel()
-              }
-            }.padding(15).frame(width: max(313, min(g.size.width * 0.244, 390))).background(
-              Color.panel)
+            side(layout.reverse, sizes)
           }
         }.frame(maxHeight: .infinity)
-        Divider()
-        TimelineView().frame(height: min(254, g.size.height * 0.32))
+        if !layout.timelineFirst {
+          Divider()
+          TimelineView().frame(height: sizes.track)
+        }
       }
     }.dropDestination(for: URL.self) { items, _ in
       s.importFiles(items)
@@ -336,14 +365,33 @@ struct Viewer: View {
         } label: {
           Image(systemName: "sidebar.left")
         }.buttonStyle(.plain).help("Toggle media panel")
-        Label(
-          s.player != nil ? "Program" : s.live ? "Shot loop" : "Source frame",
-          systemImage: "display"
-        ).lineLimit(1)
-        if s.player == nil {
+        if s.player != nil {
+          Label("Program", systemImage: "display")
+        } else {
+          if !s.live { Label("Source frame", systemImage: "display").lineLimit(1) }
           Toggle("Live", isOn: $s.live).toggleStyle(.button).help(
-            "Auto-refresh a muted preview of the selected shot, up to 8 seconds. Render Preview for transitions and audio."
-          )
+            "Automatically render a preview as you edit. Choose a shot, a sequence or the whole cut."
+          ).onChange(of: s.live) { _, on in if !on { s.liveAudio = false } }
+          if s.live {
+            Menu {
+              Picker("Live preview", selection: $s.liveScope) {
+                ForEach(PreviewScope.allCases) { mode in
+                  Text(mode.id + " · " + mode.note).tag(mode)
+                }
+              }.pickerStyle(.inline)
+            } label: {
+              Text(s.liveScope.id)
+            }.fixedSize().help(s.liveScope.note)
+            Button {
+              s.liveAudio.toggle()
+            } label: {
+              Image(systemName: s.liveAudio ? "speaker.wave.2.fill" : "speaker.slash")
+                .foregroundStyle(s.liveAudio ? Color.minty : Color.muted)
+            }.buttonStyle(.plain).help(
+              s.liveAudio ? "Mute live preview" : "Preview the mix with picture"
+            )
+            .accessibilityLabel(s.liveAudio ? "Mute live preview" : "Listen to live preview")
+          }
         }
         Spacer()
         Picker("", selection: $s.p.ratio) { ForEach(ratios, id: \.self) { Text($0) } }
@@ -364,8 +412,7 @@ struct Viewer: View {
           description: Text("Import a video, drop an image here or generate a visual."))
       }
       HStack {
-        Text(clock(s.start) + " / " + clock(s.p.duration)).font(.caption.monospacedDigit())
-          .foregroundStyle(Color.muted)
+        PlaybackClock()
         Spacer()
         Button {
           s.choose(s.selection - 1)
@@ -395,11 +442,12 @@ struct Viewer: View {
 }
 struct TimelineView: View {
   @EnvironmentObject var s: Studio
-  @State var zoom = 1.0
+  var zoom: Double { s.workspaceLayout.zoom }
   var body: some View {
     VStack(spacing: 6) {
       HStack(spacing: 17) {
         Text("Timeline").font(.headline)
+        EditingLayoutMenu()
         Button {
           s.present("Captions")
         } label: {
@@ -407,6 +455,7 @@ struct TimelineView: View {
         }.help("SRT and timed captions")
         Divider().frame(height: 18)
         Button {
+          s.hideInspector = false
           s.inspector = 1
         } label: {
           Label("Edit shot", systemImage: "slider.horizontal.3")
@@ -444,25 +493,38 @@ struct TimelineView: View {
         Text(s.current?.asset.name ?? "").lineLimit(1).foregroundStyle(Color.muted)
         Spacer()
         Image(systemName: "minus")
-        Slider(value: $zoom, in: 1...6).frame(width: 115)
+        Slider(value: $s.workspaceLayout.zoom, in: 1...32).frame(width: 115).help("Timeline zoom")
         Image(systemName: "plus")
       }.buttonStyle(.plain).padding(.horizontal, 18).frame(height: 36)
       Divider()
       GeometryReader { g in
-        let scale = max((g.size.width - 140) / max(s.p.duration, 1) * zoom, 1)
-        let film = max(36, g.size.height - 111)
+        let scale = max((g.size.width - 140) / max(s.p.duration, 1) * zoom, 0.05)
+        let width = max(1, s.p.duration * scale)
+        let layers = !s.p.layers.isEmpty
+        let rows = layers ? 1 : 0
+        let film = max(24, g.size.height - 108 - CGFloat(rows * 26))
         let starts = MediaCore.offsets(s.p.clips.map(\.seconds))
         HStack(spacing: 0) {
           VStack(alignment: .leading, spacing: 4) {
             Label("Time", systemImage: "timer").frame(height: 16)
             Label("Captions", systemImage: "captions.bubble").frame(height: 24)
             Label("Picture", systemImage: "film").frame(height: film)
+            if layers {
+              Button {
+                s.hideInspector = false
+                s.inspector = 3
+              } label: {
+                Label("Layers", systemImage: "square.3.layers.3d")
+              }.frame(height: 22)
+            }
             Button {
+              s.hideInspector = false
               s.inspector = 2
             } label: {
               Label("Voice / FX", systemImage: "mic")
             }.frame(height: 24)
             Button {
+              s.hideInspector = false
               s.inspector = 2
             } label: {
               Label("Music", systemImage: "music.note")
@@ -471,40 +533,50 @@ struct TimelineView: View {
             .frame(width: 126, alignment: .leading)
           ScrollView(.horizontal) {
             VStack(alignment: .leading, spacing: 4) {
+              TimelineRuler(scale: scale, width: width)
+              captionLane(scale, width)
               HStack(spacing: 0) {
                 ForEach(Array(s.p.clips.enumerated()), id: \.element.id) { i, c in
-                  let w = max(25, c.seconds * scale)
-                  VStack(spacing: 4) {
-                    Text(clock(starts[i])).font(
-                      .caption2.monospacedDigit()
-                    ).foregroundStyle(Color.muted).frame(
-                      width: w - 3, height: 16, alignment: .leading)
-                    Text(c.caption).lineLimit(1).font(.caption).frame(width: w - 3, height: 24)
-                      .background(Color(hex: "403955"), in: RoundedRectangle(cornerRadius: 4))
-                    Art(c.asset).frame(width: w - 3, height: film).overlay(
-                      alignment: .bottomLeading
-                    ) {
-                      Text(c.asset.name).font(.caption2).lineLimit(1).padding(3).background(
-                        .black.opacity(0.66))
-                    }.clipShape(RoundedRectangle(cornerRadius: 5)).overlay(
-                      RoundedRectangle(cornerRadius: 5).stroke(
-                        i == s.selection ? Color.minty : .clear, lineWidth: 2))
-                  }.frame(width: w).clipped().contentShape(Rectangle()).onTapGesture {
-                    s.choose(i)
-                    s.inspector = 1
-                  }
+                  let w = c.seconds * scale
+                  ClipStrip(clip: c, index: i, scale: scale, begin: starts[i], film: film)
+                    .frame(width: w, height: film).clipped()
                 }
               }
+              if layers { layerLane(scale, width) }
               audioLane(false, scale)
               audioLane(true, scale)
-            }
+            }.frame(width: width, alignment: .leading)
+              .overlay(alignment: .leading) { PlaybackClock(scale: scale).allowsHitTesting(false) }
           }
         }
       }.padding(.bottom, 7)
     }.background(Color.panel)
   }
+  func captionLane(_ scale: Double, _ width: Double) -> some View {
+    ZStack(alignment: .leading) {
+      Color.ink
+      ForEach(s.p.visibleCaptions) { item in
+        let w = max(0, (item.end - item.start) * scale - 1)
+        Text(item.text).lineLimit(1).font(.caption).frame(width: w, height: 24)
+          .background(Color(hex: "403955"), in: RoundedRectangle(cornerRadius: 4))
+          .clipped().offset(x: item.start * scale).help(item.text)
+      }
+    }.frame(width: width, height: 24).clipped().onTapGesture { s.present("Captions") }
+  }
+  func layerLane(_ scale: Double, _ width: Double) -> some View {
+    ZStack(alignment: .leading) {
+      Color.ink
+      ForEach(s.p.layers) { layer in
+        TrackBlock(
+          id: layer.id, title: layer.asset?.name ?? layer.text, color: Color(hex: "6e4c2d"),
+          start: layer.start, length: layer.duration, scale: scale, sound: nil
+        )
+        .opacity(layer.visible ? 1 : 0.38)
+      }
+    }.frame(width: width, height: 22).clipped()
+  }
   func audioLane(_ music: Bool, _ scale: Double) -> some View {
-    let width = max(300, s.p.duration * scale)
+    let width = max(1, s.p.duration * scale)
     return ZStack(alignment: .leading) {
       Color.ink
       if s.p.sounds.filter({ ($0.role == "Music") == music }).isEmpty {
@@ -512,13 +584,18 @@ struct TimelineView: View {
           .foregroundStyle(.secondary).padding(.leading, 10)
       }
       ForEach(s.p.sounds.filter { ($0.role == "Music") == music }) { sound in
-        Text(sound.asset.name).lineLimit(1).font(.caption).frame(
-          width: max(10, min(sound.length, s.p.duration - sound.offset) * scale), height: 24
-        ).background(
-          music ? Color(hex: "24416a") : Color(hex: "194b41"), in: RoundedRectangle(cornerRadius: 4)
-        ).overlay { if !sound.peaks.isEmpty { Wave(sound: sound).opacity(0.4) } }.offset(
-          x: sound.offset * scale)
+        TrackBlock(
+          id: sound.id, title: sound.asset.name,
+          color: music ? Color(hex: "24416a") : Color(hex: "194b41"),
+          start: sound.offset, length: sound.length, scale: scale, sound: sound)
       }
-    }.frame(width: width, height: 24).clipped().onTapGesture { s.inspector = 2 }
+    }.frame(width: width, height: 24).clipped().onTapGesture {
+      if s.p.sounds.filter({ ($0.role == "Music") == music }).isEmpty {
+        if music { s.page = 3 } else { s.openSound() }
+      } else {
+        s.hideInspector = false
+        s.inspector = 2
+      }
+    }
   }
 }

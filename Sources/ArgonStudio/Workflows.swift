@@ -94,11 +94,8 @@ extension Studio {
       if c.seconds < 0.3 { problems.append(prefix + "Review rapid cut.") }
     }
     problems += p.captionNotes
-    problems += p.soundWarnings
+    problems += p.soundWarnings + p.musicIssues
     for a in p.sounds {
-      if a.role == "Music" && a.license.isEmpty {
-        problems.append("Record rights for " + a.asset.name)
-      }
       if a.offset + a.length > p.duration {
         problems.append("Audio extends past picture · " + a.asset.name)
       }

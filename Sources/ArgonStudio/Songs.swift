@@ -72,11 +72,13 @@ extension Studio {
       if let i = project.sounds.firstIndex(where: {
         $0.asset.id == asset.id && $0.role == "Music" && $0.recording == nil
       }) {
-        sound.gain = project.sounds[i].gain
-        sound.offset = project.sounds[i].offset
-        sound.trim = project.sounds[i].trim
-        sound.license = project.sounds[i].license
-        project.sounds[i] = sound
+        // Linking a title should preserve the track identity, fades, mix and usage notes.
+        project.sounds[i].recording = record
+        if !sound.peaks.isEmpty {
+          project.sounds[i].beats = sound.beats
+          project.sounds[i].bpm = sound.bpm
+          project.sounds[i].peaks = sound.peaks
+        }
       } else {
         project.sounds.append(sound)
       }

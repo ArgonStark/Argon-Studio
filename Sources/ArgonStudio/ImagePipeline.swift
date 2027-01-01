@@ -112,9 +112,10 @@ struct ImagePipeline {
       + "crop=w='\(width)':h='\(height)':x='\(x)':y='\(y)':exact=1,scale=\(w):\(h):flags=lanczos"
   }
 
-  func camera(_ c: Clip, frames: Int) -> String {
+  func camera(_ c: Clip, frames: Int, motionFrames: Int? = nil, motionOffset: Int = 0) -> String {
     let photo = c.asset.kind == "image"
-    let f = "(on/\(max(1,frames-1)))"
+    let cursor = "(on+\(motionOffset))"
+    let f = "(\(cursor)/\(max(1,(motionFrames ?? frames)-1)))"
     var z = "1.15"
     var x = "0.5"
     var y = "0.5"
@@ -136,8 +137,8 @@ struct ImagePipeline {
       y = "0.73-0.56*sin(PI*\(f))"
     case "Handheld":
       z = "1.06"
-      x = "0.5+0.14*sin(on*7.0/\(fps))+0.11*sin(on*11.7/\(fps))"
-      y = "0.5+0.15*cos(on*5.2/\(fps))+0.09*cos(on*14.3/\(fps))"
+      x = "0.5+0.14*sin(\(cursor)*7.0/\(fps))+0.11*sin(\(cursor)*11.7/\(fps))"
+      y = "0.5+0.15*cos(\(cursor)*5.2/\(fps))+0.09*cos(\(cursor)*14.3/\(fps))"
     case "Ease in": z = "1+0.19*pow(\(f),2)"
     case "Ease out": z = "1+0.19*pow(1-\(f),2)"
     case "Follow left":
@@ -183,22 +184,97 @@ extension Clip {
 }
 
 extension Layer {
-  func positionExpression(horizontal: Bool) -> String {
-    let clock =
-      "((t-\(exact(start))+\(exact(timeOrigin ?? 0)))/\(exact(originalDuration ?? duration)))"
-    var previous = 0.0
-    var origin = horizontal ? x : y
-    var answer = exact(origin)
-    var nodes = points.sorted { $0.fraction < $1.fraction }
-    nodes.append(LayerKey(fraction: 1, x: endX, y: endY))
-    for node in nodes where node.fraction - previous >= 0.000001 {
-      let next = horizontal ? node.x : node.y
-      let phase = "clip((\(clock)-\(exact(previous)))/\(exact(node.fraction-previous)),0,1)"
-      let u = smooth == true ? "(0.5-0.5*cos(PI*\(phase)))" : phase
-      answer += "+(\(exact(next-origin)))*\(u)"
-      origin = next
-      previous = node.fraction
+  private func expression(global: Bool, value: (LayerKey) -> Double) -> String {
+    let offset = (timeOrigin ?? 0) - (global ? start : 0)
+    let seconds = originalDuration ?? duration
+    let clock = "((t+(\(exact(offset))))/\(exact(seconds)))"
+    let nodes = allKeys
+    var answer = exact(value(nodes[0]))
+    for (a, b) in zip(nodes, nodes.dropFirst()) {
+      let delta = value(b) - value(a)
+      if abs(delta) < 1e-7 { continue }
+      let phase =
+        "clip((\(clock)-\(exact(a.fraction)))/\(exact(max(1e-6,b.fraction-a.fraction))),0,1)"
+      let u: String
+      switch timing {
+      case .linear: u = phase
+      case .smooth: u = "(0.5-0.5*cos(PI*\(phase)))"
+      case .easeIn: u = "pow(\(phase),2)"
+      case .easeOut: u = "(1-pow(1-\(phase),2))"
+      case .hold: u = "gte(\(clock),\(exact(b.fraction)))"
+      }
+      answer += "+(\(exact(delta)))*\(u)"
     }
+    return answer
+  }
+
+  func positionExpression(horizontal: Bool) -> String {
+    let answer = expression(global: true) { horizontal ? $0.x : $0.y }
     return (horizontal ? "W" : "H") + "*(" + answer + ")" + (horizontal ? "-w/2" : "-h/2")
+  }
+
+  // Track alpha with one bounded command per visible change instead of evaluating a
+  // complete interpolation expression for every pixel of every video frame.
+  func alphaEvents(rate: Int, target: String) -> String {
+    let span = originalDuration ?? duration
+    let skip = timeOrigin ?? 0
+    let nodes = allKeys
+    var lastValue = -1
+    var script = ""
+    let fps = Double(rate)
+    for (a, b) in zip(nodes, nodes.dropFirst()) {
+      let left = a.fraction * span - skip
+      let right = b.fraction * span - skip
+      if right < 0 || left >= duration { continue }
+      let start = max(0, Int(ceil(left * fps)))
+      let stop = min(Int(ceil(duration * fps)), Int(ceil(right * fps)))
+      guard start < stop else { continue }
+      let delta = b.style.alpha - a.style.alpha
+      let interval =
+        abs(delta) < 1e-7 || timing == .hold ? stop - start : max(1, (stop - start) / 4096)
+      for frame in stride(from: start, to: stop, by: interval) {
+        let time = Double(frame) / fps
+        let u = timing.ease(min(1, max(0, (time - left) / max(0.000001, right - left))))
+        let current = Int(((a.style.alpha + u * delta) * opacity * 255).rounded())
+        guard current != lastValue else { continue }
+        lastValue = current
+        let trigger = max(0, time - 0.25 / fps)
+        script += "\(exact(trigger)) \(target) aa \(exact(Double(current)/255));\n"
+      }
+    }
+    return script
+  }
+
+  func transformFilters(width: Int, layer: Int, fps: Int, directory: URL) throws -> String {
+    let style = allKeys.map(\.style)
+    let rotation = style.contains { $0.angle != 0 }
+    var pipeline = "setpts=PTS-STARTPTS,scale=\(width):-2,format=rgba"
+    if chroma == true { pipeline += ",colorkey=0x00FF00:0.26:0.12" }
+    if rotation {
+      let degrees = expression(global: false) { $0.style.angle }
+      pipeline += ",rotate=angle='(\(degrees))*PI/180':ow='hypot(iw,ih)':oh=ow:c=none"
+    }
+    if style.allSatisfy({ $0.alpha == opening.alpha }) {
+      pipeline += ",colorchannelmixer=aa=\(exact(opacity*opening.alpha))"
+    } else {
+      let path = "alpha-\(layer).txt"
+      let target = "colorchannelmixer@alpha\(layer)"
+      let commands = alphaEvents(rate: fps, target: target)
+      if !commands.isEmpty {
+        try commands.write(
+          to: directory.appendingPathComponent(path), atomically: true, encoding: .utf8)
+        pipeline += ",sendcmd=f=\(path)"
+      }
+      pipeline += ",\(target)=aa=\(exact(opacity*opening.alpha))"
+    }
+    return pipeline
+  }
+
+  // Rotate, key and fade on a fixed canvas. Changing its bounds upstream of rotate
+  // would clip every later frame to the first frame's area.
+  var scaleFilter: String {
+    guard allKeys.contains(where: { $0.style.zoom != 1 }) else { return "" }
+    let multiplier = expression(global: false) { $0.style.zoom }
+    return ",setpts=PTS-STARTPTS,scale=w='max(2,trunc(iw*(\(multiplier))/2)*2)':h=-2:eval=frame"
   }
 }

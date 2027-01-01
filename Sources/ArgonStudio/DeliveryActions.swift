@@ -118,7 +118,8 @@ extension Studio {
     guard o.runModal() == .OK, let dir = o.url else { return }
     do {
       let folder = dir.appendingPathComponent("Argon-" + UUID().uuidString.prefix(8))
-      let jobs = try prepareJobs(config, variants: variants, folder: folder)
+      let draft = try prepareJobs(config, variants: variants, folder: folder)
+      guard let jobs = reviewedOutput(draft) else { return }
       guard !jobs.isEmpty else { throw Failure("Choose at least one destination.") }
       queue += jobs
       status = "Queued \(jobs.count) independent exports"

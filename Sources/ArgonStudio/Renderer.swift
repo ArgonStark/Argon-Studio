@@ -124,9 +124,15 @@ func dimensions(_ ratio: String, _ edge: Int) -> (Int, Int) {
 }
 extension Runner {
   func render(
-    _ project: Project, to url: URL, edge: Int = 720, progress: (String) -> Void = { _ in }
+    _ project: Project, to url: URL, edge: Int = 720, previewSource: Project? = nil,
+    previewSkip: Double = 0,
+    progress: (String) -> Void = { _ in }
   ) throws {
     let p = try project.checked()
+    let originalClips = Dictionary(
+      (previewSource?.clips ?? []).map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+    let originalSounds = Dictionary(
+      (previewSource?.sounds ?? []).map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
     guard !p.clips.isEmpty else { throw Failure("Add a shot first.") }
     let dir = try tempDir()
     defer { try? fm.removeItem(at: dir) }
@@ -158,7 +164,15 @@ extension Runner {
       var chain = "[\(v):v:0]settb=AVTB,setpts='\(c.playbackPTS)',"
       if !isPhoto { chain += "fps=\(fps),tpad=stop_mode=clone:stop_duration=1," }
       chain += pipeline.frame(c.tone, fit: p.fit) + ",setsar=1,format=yuv444p,"
-      chain += pipeline.camera(c, frames: n) + ","
+      // A preview ending partway through a move must keep the speed of the full shot.
+      var motionFrames: Int?
+      if let original = originalClips[c.id], original.seconds > c.seconds {
+        motionFrames = Int((original.seconds * rate).rounded())
+      }
+      chain +=
+        pipeline.camera(
+          c, frames: n, motionFrames: motionFrames,
+          motionOffset: i == 0 ? Int((previewSkip * rate).rounded()) : 0) + ","
       chain += try pipeline.color(c, shot: i)
       chain += ",trim=end_frame=\(n),settb=1/\(fps),setpts=N"
       if c.transition == "Fade" || c.transition == "White flash" {
@@ -250,13 +264,14 @@ extension Runner {
       }
       let width = fullText ? w : max(2, Int(Double(w) * layer.size) / 2 * 2)
       var effect =
-        "[\(index):v:0]fps=\(fps),scale=\(width):-2,format=rgba,colorchannelmixer=aa=\(number(layer.opacity))"
-      if layer.chroma == true { effect += ",colorkey=0x00FF00:0.26:0.12" }
+        "[\(index):v:0]fps=\(fps),"
+        + (try layer.transformFilters(width: width, layer: i, fps: fps, directory: dir))
       if layer.fade {
         let f = min(0.3, span * 0.25)
         effect +=
           ",setpts=PTS+\(exact(skip))/TB,fade=in:st=0:d=\(exact(f)):alpha=1,fade=out:st=\(exact(span-f)):d=\(exact(f)):alpha=1"
       }
+      effect += layer.scaleFilter
       let start = number(layer.start)
       let end = number(layer.start + layer.duration)
       let x = layer.positionExpression(horizontal: true)
@@ -274,13 +289,17 @@ extension Runner {
         "-protocol_whitelist", "file,pipe", "-i", s.asset.url.path,
       ]
       var dynamics = s.denoise ? "afftdn=nr=12:nf=-40," : ""
-      let length = min(s.length, p.duration - s.offset)
+      let original = originalSounds[s.id] ?? s
+      let length = min(original.length, (previewSource?.duration ?? p.duration) - original.offset)
+      let skip = max(0, s.trim - original.trim)
+      if skip > 0 { dynamics += "asetpts=PTS+\(exact(skip))/TB," }
       if let ease = s.fadeIn, ease > 0 {
         dynamics += "afade=t=in:st=0:d=\(exact(min(length,ease))),"
       }
       if let ease = s.fadeOut, ease > 0 {
         dynamics += "afade=t=out:st=\(exact(max(0,length-ease))):d=\(exact(min(length,ease))),"
       }
+      if skip > 0 { dynamics += "asetpts=PTS-STARTPTS," }
       if p.duck && s.role == "Music" {
         let ranges = p.sounds.filter { $0.role == "Voice" && $0.gain > 0 }.map {
           "between(t,\(number($0.offset-s.offset)),\(number($0.offset+$0.length-s.offset)))"

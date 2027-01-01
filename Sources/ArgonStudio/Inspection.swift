@@ -181,7 +181,7 @@ extension Runner {
     } else {
       msg.append(a.audio ? "Audio levels unavailable." : "No audio track.")
     }
-    var notes = report.findings + project.captionNotes
+    var notes = report.findings + project.captionNotes + project.musicIssues
     if !report.captionBand.isEmpty {
       for (i, cue) in project.visibleCaptions.enumerated() {
         let lo = max(0, Int(cue.start / report.step))

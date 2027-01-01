@@ -263,6 +263,24 @@ import SwiftUI
       }
       cache.clear()
       print("Muted live shot loop OK")
+      for layout in EditingLayout.defaults {
+        studio.applyLayout(layout)
+        let size = layout.sizes(
+          1100, height: 620, mediaHidden: layout.hideMedia, inspectorHidden: layout.hideInspector)
+        precondition(size.media + size.inspector <= 650 && size.track >= 180)
+      }
+      studio.workspaceLayout.timelineFirst = true
+      studio.saveLayout("Testing", asDefault: false)
+      precondition(studio.customLayouts.count == 1 && studio.customLayouts[0].timelineFirst)
+      studio.removeLayout("Testing")
+      studio.applyLayout(EditingLayout.defaults[0])
+      studio.seek(7.25)
+      precondition(studio.selection == 2 && studio.currentTime == 7.25)
+      studio.splitHere()
+      precondition(studio.p.clips[2].seconds == 1.25 && studio.p.clips.count == 7)
+      studio.undo()
+      precondition(studio.p.clips.count == 6)
+      print("Layout presets, timeline seek and split at exact frame OK")
       studio.choose(2)
       studio.page = 0
       studio.inspector = 1
@@ -351,6 +369,16 @@ import SwiftUI
     add(edit, "Copy", "c", #selector(NSText.copy(_:)))
     add(edit, "Paste", "v", #selector(NSText.paste(_:)))
     add(edit, "Select All", "a", #selector(NSText.selectAll(_:)))
+    let timeline = submenu("Timeline")
+    for (index, shortcut) in [
+      ("Split shot", "b"), ("Previous frame", "["), ("Next frame", "]"),
+      ("Previous shot", "{"), ("Next shot", "}"), ("Sound studio", "u"),
+    ].enumerated() {
+      let item = timeline.addItem(
+        withTitle: shortcut.0, action: #selector(action(_:)), keyEquivalent: shortcut.1)
+      item.target = self
+      item.tag = index + 12
+    }
     let w = submenu("Window")
     add(w, "Minimize", "m", #selector(NSWindow.miniaturize(_:)))
     add(w, "Close", "w", #selector(NSWindow.performClose(_:)))
@@ -374,6 +402,14 @@ import SwiftUI
     case 8: s.undo()
     case 9: s.redo()
     case 11: s.manage()
+    case 12: if s.page == 0 { s.splitHere() }
+    case 13, 14:
+      guard s.page == 0 else { return }
+      let distance = (sender.tag == 13 ? -1.0 : 1) / Double(s.p.fps)
+      s.seek((s.currentTime ?? s.start) + distance)
+    case 15, 16:
+      if s.page == 0 { s.choose(s.selection + (sender.tag == 15 ? -1 : 1)) }
+    case 17: s.openSound()
     default: s.present("Desk")
     }
   }

@@ -125,3 +125,92 @@ struct TrackRecord: Codable, Equatable, Identifiable {
     return merge(findings, into: [])
   }
 }
+
+/// Manually entered terms for the exact recording. A chart observation never grants a permission.
+struct TrackTerms: Codable, Equatable {
+  enum Basis: String, Codable, CaseIterable, Identifiable {
+    case unchecked = "To check"
+    case own = "Own recording"
+    case licensed = "Permission recorded"
+    case platform = "Add in platform only"
+    case excluded = "Do not use"
+    var id: String { rawValue }
+  }
+  static let outlets = [
+    "Instagram Reels", "Instagram feed", "TikTok", "YouTube Shorts", "YouTube", "X", "LinkedIn",
+    "Facebook", "Pinterest",
+  ]
+  var basis = Basis.unchecked
+  var outlets: [String] = []
+  var anyOutlet = false
+  var regions = ""
+  var paid = false
+  var expiration: Date?
+  var attribution = ""
+  var valid: Bool {
+    Set(outlets).count == outlets.count && outlets.allSatisfy(Self.outlets.contains)
+      && regions.count < 4096 && attribution.count < 8192
+      && abs(expiration?.timeIntervalSince1970 ?? 0) < 1e12
+  }
+  func concerns(destination: String, region: String, paidUse: Bool, date: Date = Date()) -> [String]
+  {
+    switch basis {
+    case .unchecked: return ["Check the recording's usage terms."]
+    case .platform: return ["Marked for addition inside the destination app only."]
+    case .excluded: return ["Marked do not use."]
+    case .own, .licensed: break
+    }
+    var issues = [String]()
+    if let expiration,
+      Calendar.current.compare(date, to: expiration, toGranularity: .day) == .orderedDescending
+    {
+      issues.append("The recorded end date has passed.")
+    }
+    if !anyOutlet {
+      if destination.isEmpty || destination == "Current frame" {
+        issues.append("Choose an outlet to check the recorded terms.")
+      } else if !outlets.contains(where: { $0.caseInsensitiveCompare(destination) == .orderedSame })
+      {
+        issues.append("No recorded permission for " + destination + ".")
+      }
+    }
+    if paidUse && !paid { issues.append("Paid placement is not marked as permitted.") }
+    let tags = Set(
+      regions.split(separator: ",").map {
+        $0.trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
+      }.filter { !$0.isEmpty })
+    let code = region.trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
+    if !tags.contains("*") {
+      if tags.isEmpty {
+        issues.append("Record territory coverage.")
+      } else if code.isEmpty {
+        issues.append("Set the target region for this export.")
+      } else if !tags.contains(code) {
+        issues.append("No recorded permission for region " + code + ".")
+      }
+    }
+    return issues
+  }
+}
+extension Sound {
+  var terms: TrackTerms {
+    get { musicTerms ?? TrackTerms() }
+    set { musicTerms = newValue }
+  }
+}
+extension Project {
+  var musicIssues: [String] {
+    sounds.filter { $0.role == "Music" && $0.offset < duration && $0.gain > 0 && $0.length > 0 }
+      .flatMap { sound in
+        let name = sound.recording?.label ?? sound.asset.name
+        return sound.terms.concerns(
+          destination: destination, region: publicationRegion ?? "",
+          paidUse: sponsored ?? false
+        ).map { name + " · " + $0 }
+      }
+  }
+  mutating func omitMusic() {
+    sounds.removeAll { $0.role == "Music" }
+    soundDraft = soundDraft?.filter { $0.kind != .music }
+  }
+}

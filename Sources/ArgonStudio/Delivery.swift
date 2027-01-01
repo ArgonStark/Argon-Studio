@@ -11,6 +11,7 @@ struct DeliveryRecipe: Codable, Equatable {
     case burn = "Burn captions"
     case plain = "Clean picture"
     case mute = "Mute source clips"
+    case noMusic = "Omit music tracks"
     var id: String { rawValue }
     var detail: String {
       switch self {
@@ -23,6 +24,9 @@ struct DeliveryRecipe: Codable, Equatable {
       case .burn: return "Include the current subtitles in the picture."
       case .plain: return "Keep the subtitles as a separate SRT."
       case .mute: return "Keep voice, music and effects on their own tracks."
+      case .noMusic:
+        return
+          "Leave out separate music tracks. Keep speech, effects and sound embedded in source clips."
       }
     }
   }
@@ -102,6 +106,7 @@ struct DeliveryRecipe: Codable, Equatable {
       case .burn: p.burn = true
       case .plain: p.burn = false
       case .mute: for i in p.clips.indices { p.clips[i].gain = 0 }
+      case .noMusic: p.omitMusic()
       case .look: for i in p.clips.indices { p.clips[i].grade = grade }
       case .fit:
         let tall = p.ratio == "9:16"

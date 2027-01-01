@@ -103,10 +103,10 @@ The main application is the native Mac editor. Read each row for the actual scop
 | 66 | Multi-Track Timeline | Local | A sequential picture track accepts overlapping graphics, captions and audio layers. Multiple independent magnetic video lanes are outside this version. |
 | 67 | AI-Powered Editing | Connected | Review a structured edit plan before applying it. A local command parser handles common changes without an account. |
 | 68 | Manual Editing Controls | Local | Change duration, source range, order, crop, rotation, scale and framing. Split or duplicate clips. |
-| 69 | Live Preview | Partial | The selected shot gets a short, muted rendered loop. Use full preview or export to check the entire mix and all joins. |
+| 69 | Live Preview | Local | Loop the shot, preview a 15-second run with joins or review the full cut. Opt in to hear the mix. Edits rebuild a reduced-resolution preview. |
 | 70 | Scene Editor | Local | Work on one shot at a time using the inspector, trim controls and local preview. |
 | 71 | Layer Management | Local | Control layer order, visibility, opacity, timing, content and position. |
-| 72 | Keyframe Editor | Partial | Place timed position keys and interpolate movement. Advanced curve editing and arbitrary property animation require an engine project. |
+| 72 | Keyframe Editor | Local | Move path points and interpolate position, size, rotation and opacity with linear, smooth, ease-in, ease-out or hold curves. |
 | 73 | Speed Control | Local | Set start and end speeds. The renderer adjusts video timing and source audio together. |
 | 74 | Automatic Reframing | Local | Estimate a framing center from sampled imagery, review the crop or fit the whole frame for screen recordings. |
 | 75 | Non-Destructive Editing | Local | Edit by reference, preserve original files and export to new destinations. |
@@ -133,7 +133,7 @@ The main application is the native Mac editor. Read each row for the actual scop
 | 91 | Audio Mixing | Local | Adjust gain, trim, offsets, fades and roles for voice, effects and imported music. |
 | 92 | Noise Reduction | Local | Apply the available FFmpeg noise reduction filter. Review speech for artifacts. |
 | 93 | Audio Waveform Visualization | Local | Show calculated waveforms and transient markers for analyzed sources. |
-| 94 | Music Licensing Management | Partial | Record source, usage terms and notes per track. Review clearance for each platform and account manually. |
+| 94 | Music Licensing Management | Local | Record permissions, destinations, region, end date, required credit and paid use. Flag delivery conflicts and omit separate music stems in affected copies. Verify all terms yourself. |
 
 ## 8. Viral Content & Trend Intelligence
 
@@ -206,5 +206,5 @@ The main application is the native Mac editor. Read each row for the actual scop
 | 139 | Local Database | Local | SQLite stores workspace records, version history, brand data and conversations. Media, preferences and creative indexes use separate stores. |
 | 140 | Plugin System | Partial | Extend the library with JSON, sync prompt catalogs, connect reviewed MCP tools or use external engines. There is no general binary plug-in SDK. |
 | 141 | Keyboard Shortcuts | Local | Use Mac menu shortcuts for project, editing and production tools. |
-| 142 | Customizable Workspace | Partial | Hide panels, change zoom and switch work areas. Arbitrary panel docking is unavailable. |
+| 142 | Customizable Workspace | Local | Swap side panels, change their widths, move the timeline, set zoom and save named layouts. Choose a layout to open on launch. |
 | 143 | Automation Workflows | Local | Save an ordered recipe with grading, framing, beat, caption, mix or logo steps. Run it across several delivery formats. |

@@ -1,38 +1,122 @@
 import Foundation
 
-extension Project {
-  func shotProxy(_ index: Int) -> Project {
-    var out = self
-    let cut = clips[index]
-    let start = MediaCore.offsets(clips.map(\.seconds))[index]
-    let duration = min(8, cut.seconds)
-    let end = start + duration
-    var clip = cut
-    if let endSpeed = clip.endSpeed {
-      clip.endSpeed = clip.speed + (endSpeed - clip.speed) * duration / clip.seconds
+enum PreviewScope: String, CaseIterable, Identifiable {
+  case shot = "Shot"
+  case sequence = "Sequence"
+  case full = "Full cut"
+  var id: String { rawValue }
+  var note: String {
+    switch self {
+    case .shot: return "8-second window in this shot"
+    case .sequence: return "15 seconds across consecutive shots"
+    case .full: return "Entire timeline at preview resolution"
     }
-    clip.seconds = duration
-    clip.gain = 0
-    clip.transition = "Cut"
-    if !cues.isEmpty { clip.caption = "" }
-    out.clips = [clip]
-    out.sounds = []
+  }
+}
+
+extension Project {
+  func previewSkip(_ index: Int, scope: PreviewScope, at head: Double?) -> Double {
+    guard scope != .full, clips.indices.contains(index), let head, head.isFinite else { return 0 }
+    let cap = scope == .shot ? 8.0 : 15.0
+    let inside = max(0, head - MediaCore.offsets(clips.map(\.seconds))[index])
+    guard inside >= cap else { return 0 }
+    let end = max(0, clips[index].seconds - 0.25)
+    let chunk = cap * (inside / cap).rounded(.down)
+    return min(chunk, max(0, min(end, clips[index].seconds - cap)))
+  }
+  func shotProxy(_ index: Int, scope: PreviewScope = .shot, audio: Bool = false, skip: Double = 0)
+    -> Project
+  {
+    var out = self
     out.hardware = false
+    let first = scope == .full ? 0 : index
+    guard clips.indices.contains(first) else {
+      out.clips = []
+      return out
+    }
+    let lead = scope == .full ? 0 : min(max(0, clips[first].seconds - 0.05), max(0, skip))
+    let start = MediaCore.offsets(clips.map(\.seconds))[first] + lead
+    let limit =
+      scope == .shot ? min(8, clips[first].seconds - lead) : scope == .sequence ? 15 : duration
+    var remaining = limit
+    out.clips = []
+    for (n, source) in clips[first...].enumerated() {
+      if remaining < 0.00001 || n > 0 && scope == .shot { break }
+      var clip = source
+      let offset = n == 0 ? lead : 0
+      let length = min(remaining, source.seconds - offset)
+      if source.asset.kind == "video" { clip.start += source.elapsedSource(offset) }
+      if let endSpeed = source.endSpeed, length < source.seconds {
+        let slope = (endSpeed - source.speed) / source.seconds
+        clip.speed = source.speed + slope * offset
+        clip.endSpeed = source.speed + slope * (offset + length)
+      }
+      clip.seconds = length
+      if !audio { clip.gain = 0 }
+      if n == 0 && scope != .full { clip.transition = "Cut" }
+      if !cues.isEmpty { clip.caption = "" }
+      out.clips.append(clip)
+      remaining -= length
+    }
+    let span = out.duration
+    let end = start + span
     out.cues = cues.filter { $0.start < end && $0.end > start }.map {
       Cue(
-        id: $0.id, start: max(0, $0.start - start), end: min(duration, $0.end - start),
+        id: $0.id, start: max(0, $0.start - start), end: min(span, $0.end - start),
         text: $0.text)
     }
+    out.sounds =
+      audio
+      ? sounds.compactMap { sound -> Sound? in
+        guard sound.gain > 0, sound.offset < end && sound.offset + sound.length > start else {
+          return nil
+        }
+        var updated = sound
+        let skip = max(0, start - sound.offset)
+        updated.trim += skip
+        updated.offset = max(0, sound.offset - start)
+        let length = min(sound.length - skip, span - updated.offset)
+        guard length >= 0.01 else { return nil }
+        updated.playFor = length
+        return updated
+      } : []
     out.layers = layers.filter { $0.visible && $0.start < end && $0.start + $0.duration > start }
       .map { l in
         var updated = l
         let skip = max(0, start - l.start)
         updated.start = max(0, l.start - start)
         updated.timeOrigin = (l.timeOrigin ?? 0) + skip
-        updated.duration = min(duration - updated.start, l.duration - skip)
+        updated.duration = min(span - updated.start, l.duration - skip)
         updated.originalDuration = l.originalDuration ?? l.duration
         return updated
       }
     return out
+  }
+}
+
+extension Project {
+  func shotAt(_ seconds: Double) -> Int {
+    let times = MediaCore.offsets(clips.map(\.seconds))
+    var low = 0
+    var high = clips.count
+    while low < high {
+      let index = (low + high) / 2
+      if seconds >= times[index + 1] { low = index + 1 } else { high = index }
+    }
+    return max(0, min(low, clips.count - 1))
+  }
+  mutating func splitShot(_ index: Int, at t: Double) -> Bool {
+    guard clips.indices.contains(index) else { return false }
+    let parts = split(clips[index], at: t)
+    guard parts.count == 2 else { return false }
+    if var plan = soundDraft {
+      for i in plan.indices where plan[i].shot == parts[0].id && plan[i].delay >= t {
+        plan[i].shot = parts[1].id
+        plan[i].delay -= t
+      }
+      soundDraft = plan
+    }
+    clips.replaceSubrange(index...index, with: parts)
+    return true
   }
 }

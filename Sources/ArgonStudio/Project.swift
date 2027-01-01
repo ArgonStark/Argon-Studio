@@ -213,6 +213,7 @@ struct Sound: Identifiable, Codable, Equatable {
   var denoise = false
   var license = ""
   var recording: TrackRecord?
+  var musicTerms: TrackTerms?
   var voiceLine: UUID?
   var generatedCue: UUID?
   var soundSource: String?
@@ -281,9 +282,39 @@ struct Cue: Identifiable, Codable, Equatable {
     return cues
   }
 }
+enum TimingCurve: String, Codable, CaseIterable, Identifiable {
+  case linear = "Linear"
+  case smooth = "Smooth"
+  case easeIn = "Ease in"
+  case easeOut = "Ease out"
+  case hold = "Hold"
+  var id: String { rawValue }
+  func ease(_ t: Double) -> Double {
+    switch self {
+    case .linear: return t
+    case .smooth: return 0.5 - 0.5 * cos(Double.pi * t)
+    case .easeIn: return t * t
+    case .easeOut: return t * (2 - t)
+    case .hold: return t >= 1 ? 1 : 0
+    }
+  }
+}
+
+struct LayerTransform: Equatable, Codable {
+  var zoom = 1.0, angle = 0.0, alpha = 1.0
+  var valid: Bool {
+    (0.05...2).contains(zoom) && (-720...720).contains(angle) && (0...1).contains(alpha)
+  }
+}
+
 struct LayerKey: Identifiable, Codable, Equatable {
   var id = UUID()
   var fraction = 0.5, x = 0.5, y = 0.5
+  var transform: LayerTransform?
+  var style: LayerTransform {
+    get { transform ?? LayerTransform() }
+    set { transform = newValue == LayerTransform() ? nil : newValue }
+  }
 }
 struct Layer: Identifiable, Codable, Equatable {
   var id = UUID()
@@ -298,15 +329,54 @@ struct Layer: Identifiable, Codable, Equatable {
   var design: String?
   var timeOrigin: Double?
   var originalDuration: Double?
+  var startStyle: LayerTransform?
+  var endStyle: LayerTransform?
+  var curve: TimingCurve?
+  var timing: TimingCurve {
+    get { curve ?? (smooth == true ? .smooth : .linear) }
+    set {
+      curve = newValue
+      smooth = newValue == .smooth
+    }
+  }
+  var opening: LayerTransform {
+    get { startStyle ?? LayerTransform() }
+    set { startStyle = newValue == LayerTransform() ? nil : newValue }
+  }
+  var closing: LayerTransform {
+    get { endStyle ?? LayerTransform() }
+    set { endStyle = newValue == LayerTransform() ? nil : newValue }
+  }
+  var allKeys: [LayerKey] {
+    [LayerKey(fraction: 0, x: x, y: y, transform: startStyle)]
+      + points.sorted { $0.fraction < $1.fraction }
+      + [LayerKey(fraction: 1, x: endX, y: endY, transform: endStyle)]
+  }
+  func key(at value: Double) -> LayerKey {
+    let ks = allKeys
+    let value = min(1, max(0, value))
+    for (a, b) in zip(ks, ks.dropFirst()) where b.fraction >= value {
+      let t = timing.ease((value - a.fraction) / max(0.000001, b.fraction - a.fraction))
+      func mix(_ x: Double, _ y: Double) -> Double { x + (y - x) * t }
+      let first = a.style
+      let last = b.style
+      let style = LayerTransform(
+        zoom: mix(first.zoom, last.zoom), angle: mix(first.angle, last.angle),
+        alpha: mix(first.alpha, last.alpha))
+      return LayerKey(fraction: value, x: mix(a.x, b.x), y: mix(a.y, b.y), transform: style)
+    }
+    return ks.last!
+  }
   var points: [LayerKey] {
     get { keys ?? [] }
     set { keys = newValue.isEmpty ? nil : newValue }
   }
   var validKeys: Bool {
     let nodes = points
-    return Set(nodes.map(\.id)).count == nodes.count
+    return opening.valid && closing.valid && nodes.count <= 128
+      && Set(nodes.map(\.id)).count == nodes.count
       && nodes.allSatisfy { node in
-        (0.001...0.999).contains(node.fraction)
+        node.style.valid && (0.001...0.999).contains(node.fraction)
           && [node.x, node.y].allSatisfy { (0...1).contains($0) }
       }
   }
@@ -343,6 +413,8 @@ struct CutVariant: Codable, Equatable, Identifiable {
 
 struct Project: Codable, Equatable {
   var episode: ContentBrief?
+  var publicationRegion: String?
+  var sponsored: Bool?
   var soundDraft: [SoundCue]?
   var soundNotes: String?
   var testCuts: [CutVariant]?
@@ -405,6 +477,7 @@ struct Project: Codable, Equatable {
       if let c = a.credit, used.insert(c.source + c.title).inserted { items.append(c.line) }
     }
     for sound in sounds {
+      if let credit = sound.musicTerms?.attribution, !credit.isEmpty { items.append(credit) }
       if let song = sound.recording {
         items.append(
           [
@@ -443,7 +516,8 @@ struct Project: Codable, Equatable {
     return p
   }
   func checked() throws -> Project {
-    guard episode?.valid != false, soundNotes?.count ?? 0 <= 32000,
+    guard episode?.valid != false, (publicationRegion?.count ?? 0) < 512,
+      soundNotes?.count ?? 0 <= 32000,
       soundDraft?.allSatisfy({ $0.valid }) != false, (soundDraft?.count ?? 0) <= 10000,
       Set((soundDraft ?? []).map(\.id)).count == (soundDraft?.count ?? 0),
       Set(variants.map(\.id)).count == variants.count,
@@ -459,7 +533,8 @@ struct Project: Codable, Equatable {
       (0...1).contains(position), (0.25...0.96).contains(textWidth),
       (0...1).contains(subtitleX ?? 0.5), budget >= 0, charges.values.allSatisfy({ $0 >= 0 }),
       sounds.allSatisfy({
-        (0...120).contains($0.fadeIn ?? 0) && (0...120).contains($0.fadeOut ?? 0)
+        $0.musicTerms?.valid != false && (0...120).contains($0.fadeIn ?? 0)
+          && (0...120).contains($0.fadeOut ?? 0)
           && (0.01...86400).contains($0.playFor ?? 1) && (0...1000).contains($0.bpm)
           && $0.peaks.allSatisfy { (0...1).contains($0) }
       }),

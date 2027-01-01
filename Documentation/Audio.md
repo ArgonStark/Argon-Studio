@@ -39,6 +39,16 @@ Reopen Studio. Select **Piper** in Sound studio. The default directory is `~/Lib
 
 For other languages, check the voice's language support independently of caption rendering. Create a version, translate timed text in the language tools, review the translation, then send the accepted lines to Sound studio. Keep the original audio available for comparison.
 
+## Monitor edits on the timeline
+
+Turn on **Live** above the viewer and choose **Shot**, **Sequence** or **Full cut**. The first two modes start at the selected shot and preview up to 8 or 15 seconds respectively. Select the speaker icon to include the mix. Studio renders a smaller proxy after changes, so a long timeline or a complex effect can take time. Full cut includes all joins. Check the final export at full size.
+
+## Deliver to more than one platform
+
+In the mixer's **Planned music use**, enter the destination, target region and whether the placement is paid. For each separate music track, open **Recording permissions**. Record what you verified about this particular recording, including the outlets, regions, end date and any required credit. An asterisk in regions means all regions. Use the same region codes on the license and the target.
+
+The checks compare your entries to the intended delivery. They do not obtain permission. An export warning lets you return to editing, keep a mix you have reviewed or omit music tracks only from flagged copies. The **Omit music tracks** step in a workflow leaves out separate music tracks on every output. Speech, effects and any sound already in your source clips remain. Check the actual audio before publishing. Track source notes and attribution can appear in Credits.txt. Keep private contracts and contact details elsewhere.
+
 ## Sound effects, source audio and music
 
 - Preview the twelve local, non-musical Rust effects or use the separately enabled [ElevenLabs sound effect service](https://elevenlabs.io/docs/api-reference/text-to-sound-effects/convert). Remote effects use a separate per-effect estimate. Check the descriptions before submission.

@@ -53,6 +53,9 @@ extension Project {
       q.sounds[i].peaks = []
       q.sounds[i].beats = []
       q.sounds[i].bpm = 0
+      if q.sounds[i].role == "Music" && old.path != incoming.path {
+        q.sounds[i].terms.basis = .unchecked
+      }
     }
     return try q.checked()
   }
@@ -66,7 +69,7 @@ extension Project {
       q.sounds = [
         Sound(
           asset: asset, role: sound.role, gain: sound.gain, license: sound.license,
-          recording: sound.recording)
+          recording: sound.recording, musicTerms: sound.musicTerms)
       ]
       q.destination = sound.role + " · " + notes(asset)
     }

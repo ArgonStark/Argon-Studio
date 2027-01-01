@@ -186,6 +186,46 @@ do {
   let still = try r.statistics(p.media[0])
   precondition(still.frames.count == 1 && (0...1).contains(still.center(\.focusX)))
   print("Rust image analysis, crop center and peak level QC OK")
+  let darkURL = home.appendingPathComponent("black.png")
+  let whiteURL = home.appendingPathComponent("white.png")
+  for (path, source) in [(darkURL, "black:s=320x180"), (whiteURL, "white:s=160x60")] {
+    try r.exec(
+      ff,
+      ["-v", "error", "-y", "-f", "lavfi", "-i", "color=c=" + source, "-frames:v", "1", path.path])
+  }
+  var animated = Project()
+  animated.ratio = "16:9"
+  animated.rate = 24
+  animated.clips = [Clip(asset: try r.probe(darkURL), seconds: 2)]
+  let high = LayerTransform(zoom: 1.5, angle: 90, alpha: 1)
+  let low = LayerTransform(zoom: 0.3, angle: 0, alpha: 0)
+  var badge = Layer(
+    asset: try r.probe(whiteURL), duration: 2, size: 0.25, fade: false,
+    keys: [LayerKey(fraction: 0.5, transform: high)], startStyle: low, endStyle: low)
+  for curve in TimingCurve.allCases {
+    badge.timing = curve
+    let quarter = badge.key(at: 0.25)
+    precondition(abs(quarter.style.alpha - curve.ease(0.5)) < 1e-5)
+    precondition(abs(badge.key(at: 0.5).style.angle - 90) < 1e-5)
+  }
+  badge.timing = .linear
+  animated.layers = [badge]
+  let layerMovie = home.appendingPathComponent("layer-keys.mp4")
+  try r.render(animated, to: layerMovie, edge: 180)
+  let pixels = try r.exec(
+    ff,
+    [
+      "-v", "error", "-i", layerMovie.path, "-vf", "scale=320:180", "-pix_fmt", "gray", "-f",
+      "rawvideo", "-",
+    ])
+  precondition(pixels.count == 320 * 180 * 48)
+  func level(_ n: Int, _ x: Int = 160, _ y: Int = 90) -> UInt8 { pixels[(n * 180 + y) * 320 + x] }
+  print(
+    "Layer levels", level(0), level(12), level(24), level(24, 160, 42), level(24, 111, 90),
+    level(47))
+  precondition(level(0) < 18 && (80...185).contains(level(12)) && level(24) > 230 && level(47) < 30)
+  precondition(level(24, 160, 42) > 210 && level(24, 111, 90) < 40)
+  print("Per-frame scale, rotation and alpha verified against decoded pixels")
   print("Speed ramp, color blend, motion, RTL word highlights and keyframes OK")
   mix = Project()
   mix.rate = 25
@@ -204,9 +244,93 @@ do {
   print("All grades, motion presets, transitions, and effects compiled at 25 fps")
   var proxyTest = Project.demo()
   proxyTest.layers = [Layer(asset: overlay, start: 2.4, duration: 1.3)]
+  var catalogCut = Project.demo()
+  catalogCut.publicationRegion = "IT"
+  let clearance = TrackTerms(
+    basis: .licensed, outlets: ["YouTube"], regions: "IT, DE", attribution: "Audio test credit")
+  catalogCut.sounds = [
+    Sound(asset: testAudio, role: "Music", musicTerms: clearance),
+    Sound(asset: testAudio, role: "Voice"),
+  ]
+  let youtube = try DeliveryRecipe().make(catalogCut, target: .init(outlet: .youtube))
+  var shorts = try DeliveryRecipe().make(catalogCut, target: .init(outlet: .shorts))
+  precondition(youtube.musicIssues.isEmpty && youtube.credits.contains("Audio test credit"))
+  precondition(shorts.musicIssues.count == 1)
+  shorts.sponsored = true
+  shorts.publicationRegion = "FR"
+  shorts.sounds[0].terms.expiration = Date(timeIntervalSince1970: 0)
+  precondition(shorts.musicIssues.count == 4)
+  let stem = try DeliveryRecipe(steps: [.noMusic]).make(catalogCut, target: .init(outlet: .tiktok))
+  precondition(
+    stem.sounds.count == 1 && stem.sounds[0].role == "Voice" && catalogCut.sounds.count == 2)
+  precondition(stem.credits.isEmpty && stem.musicIssues.isEmpty)
+  let reopened = try JSONDecoder().decode(Project.self, from: JSONEncoder().encode(shorts))
+  precondition(reopened.musicIssues == shorts.musicIssues)
+  print("Music notes by outlet, end date, region, paid use and music-free delivery copy OK")
   let proxy = proxyTest.shotProxy(1)
   precondition(abs((proxy.layers.first?.timeOrigin ?? 0) - 0.6) < 0.01)
   try r.render(proxy, to: home.appendingPathComponent("proxy.mp4"), edge: 270)
+  proxyTest.sounds = [
+    Sound(asset: testAudio, role: "Music", offset: 0.25, gain: 0.15, fadeIn: 1, fadeOut: 0.6),
+    Sound(asset: testAudio, offset: 6.4, trim: 1.5, playFor: 2.02),
+    Sound(asset: testAudio, role: "Effect", offset: 23),
+  ]
+  proxyTest.clips[2].transition = "Dissolve"
+  proxyTest.cues = [
+    Cue(start: 1.25, end: 5.0, text: "Sample caption"), Cue(start: 10, end: 13.2, text: "Second"),
+  ]
+  var precise = Project.demo()
+  let anchor = SoundCue(kind: .effect, shot: precise.clips[2].id, delay: 2.7, duration: 0.3)
+  precise.soundDraft = [anchor]
+  precondition(
+    precise.shotAt(0) == 0 && precise.shotAt(3) == 1 && precise.shotAt(precise.duration) == 5)
+  precondition(precise.splitShot(2, at: 1.25))
+  precondition(precise.soundDraft?[0].shot == precise.clips[3].id)
+  precondition(abs(precise.soundDraft![0].start(precise)! - 8.7) < 0.0001)
+  print("Seek and sound placement survive a split")
+  let sequence = proxyTest.shotProxy(1, scope: .sequence, audio: true)
+  precondition(sequence.sounds.count == 2 && sequence.clips.count == 3 && sequence.duration == 15)
+  precondition(sequence.cues.first?.start == 0 && sequence.cues.first?.end == 2)
+  precondition(sequence.sounds[0].trim == 2.75 && abs(sequence.sounds[0].length - 2.25) < 0.01)
+  precondition(abs(sequence.sounds[1].offset - 3.4) < 0.01)
+  let listeningURL = home.appendingPathComponent("listening.mp4")
+  try r.render(sequence, to: listeningURL, edge: 180, previewSource: proxyTest)
+  let listening = try r.probe(listeningURL)
+  precondition(listening.audio && abs(listening.length - 15) < 0.055)
+  let entire = proxyTest.shotProxy(5, scope: .full, audio: true)
+  precondition(
+    entire.sounds.count == 3 && entire.duration == proxyTest.duration && entire.clips.count == 6)
+  precondition(proxyTest.shotProxy(1).sounds.isEmpty)
+  var long = Project.demo()
+  long.clips = Array(long.clips.prefix(1))
+  long.clips[0].seconds = 23
+  long.clips[0].motion = "Pan right"
+  long.sounds = [Sound(asset: testAudio, role: "Voice", offset: 14)]
+  long.cues = [Cue(start: 16, end: 18, text: "Later in the recording")]
+  let lead = long.previewSkip(0, scope: .shot, at: 20)
+  precondition(lead == 15 && long.previewSkip(0, scope: .sequence, at: 22) == 8)
+  precondition(long.previewSkip(0, scope: .full, at: 16) == 0)
+  let window = long.shotProxy(0, scope: .shot, audio: true, skip: lead)
+  precondition(
+    window.duration == 8 && window.cues.first?.start == 1 && window.sounds.first?.trim == 1)
+  try r.render(
+    window, to: home.appendingPathComponent("Long shot.mp4"), edge: 180, previewSource: long,
+    previewSkip: lead)
+  var ramped = long
+  ramped.clips[0].asset.kind = "video"
+  ramped.clips[0].asset.length = 65
+  ramped.clips[0].start = 2
+  ramped.clips[0].speed = 0.5
+  ramped.clips[0].endSpeed = 1.75
+  let moving = ramped.shotProxy(0, skip: 8).clips[0]
+  for t in [0.0, 4.0, 8.0] {
+    precondition(
+      abs(moving.start + moving.elapsedSource(t) - 2 - ramped.clips[0].elapsedSource(t + 8))
+        < 0.0001)
+  }
+  print(
+    "Live preview, long-shot windows, sequence joins, synced audio ranges, captions and full cut OK"
+  )
   let exportFolder = home.appendingPathComponent("Share")
   try generated.package(at: exportFolder)
   let (shared, portable) = try Project.loadFile(

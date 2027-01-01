@@ -76,6 +76,9 @@ struct PlatformOverlay: View {
 struct LiveShotKey: Equatable {
   var selection: Int
   var revision: UInt64
+  var scope: PreviewScope
+  var skip: Double
+  var audio: Bool
 }
 @MainActor final class QuickPlayer: ObservableObject {
   @Published var view: AVQueuePlayer?
@@ -98,7 +101,9 @@ struct LiveShotKey: Equatable {
     asset = nil
     updating = false
   }
-  func refresh(project: Project, shot: Int) async {
+  func refresh(
+    project: Project, shot: Int, scope: PreviewScope = .shot, audio: Bool = false, skip: Double = 0
+  ) async {
     clear()
     issue = ""
     guard project.clips.indices.contains(shot) else { return }
@@ -110,10 +115,10 @@ struct LiveShotKey: Equatable {
     do {
       try await Task.sleep(nanoseconds: 300_000_000)
       try Task.checkCancellation()
-      let proxy = project.shotProxy(shot)
+      let proxy = project.shotProxy(shot, scope: scope, audio: audio, skip: skip)
       try await withTaskCancellationHandler {
         try await Task.detached(priority: .userInitiated) {
-          try process.render(proxy, to: url, edge: 270)
+          try process.render(proxy, to: url, edge: 270, previewSource: project, previewSkip: skip)
         }.value
       } onCancel: {
         process.cancel()
@@ -126,7 +131,7 @@ struct LiveShotKey: Equatable {
       try Task.checkCancellation()
       guard ticket == current else { throw CancellationError() }
       let queue = AVQueuePlayer()
-      queue.isMuted = true
+      queue.isMuted = !audio
       looper = AVPlayerLooper(player: queue, templateItem: AVPlayerItem(asset: video))
       asset = url
       view = queue
@@ -144,6 +149,7 @@ struct LiveShotKey: Equatable {
 struct LiveShot: View {
   @EnvironmentObject var s: Studio
   @StateObject private var local = QuickPlayer()
+  var lead: Double { s.p.previewSkip(s.selection, scope: s.liveScope, at: s.playhead) }
   var body: some View {
     ZStack {
       if let preview = local.view {
@@ -159,9 +165,23 @@ struct LiveShot: View {
             .black.opacity(0.8), in: RoundedRectangle(cornerRadius: 10))
         }
       }
-    }.task(id: LiveShotKey(selection: s.selection, revision: s.previewRevision)) {
-      await local.refresh(project: s.p, shot: s.selection)
-    }.onDisappear { local.clear() }
+    }.task(
+      id: LiveShotKey(
+        selection: s.liveScope == .full ? 0 : s.selection, revision: s.previewRevision,
+        scope: s.liveScope, skip: lead, audio: s.liveAudio)
+    ) {
+      let skip = lead
+      await local.refresh(
+        project: s.p, shot: s.selection, scope: s.liveScope, audio: s.liveAudio, skip: skip)
+      if !Task.isCancelled, let queue = local.view {
+        s.liveStart = s.liveScope == .full ? 0 : s.start + skip
+        s.livePlayer = queue
+        if let head = s.playhead { s.jump(queue, to: head - s.liveStart) }
+      }
+    }.onDisappear {
+      if s.livePlayer === local.view { s.livePlayer = nil }
+      local.clear()
+    }
   }
 }
 struct ViewerImage: View {
@@ -176,7 +196,7 @@ struct ViewerImage: View {
         } else if s.live {
           LiveShot()
         } else if let c = s.current {
-          Art(c.asset).overlay {
+          Art(c.asset, time: s.sourceFrameTime).overlay {
             GeometryReader { g in
               if s.p.burn && s.p.cues.isEmpty && !c.caption.isEmpty {
                 Text(c.caption).font(
