@@ -1,0 +1,22 @@
+{
+  "id": "feature-in-ten",
+  "title": "One feature in ten seconds",
+  "category": "Product",
+  "author": "Argon Studio",
+  "summary": "Turn a screen recording into a focused demonstration.",
+  "tags": [
+    "saas",
+    "onboarding",
+    "screen recording"
+  ],
+  "template": "Show a single feature of {{subject}} to {{audience}}. Establish the problem for two seconds. Use five seconds for one real interaction and three for its result. Keep the pointer visible, crop notifications and replace personal information with demo data. Write one verb-led caption for each action. Match the actual UI. End on the result.",
+  "subject": "an app that groups scattered notes",
+  "check": "Verify labels against the recording and check for private data.",
+  "example": "feature",
+  "look": {
+    "ratio": "9:16",
+    "grade": "Original",
+    "camera": "Still",
+    "transition": "Cut"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "clean-conversation",
+  "title": "Keep the speaker’s cadence",
+  "category": "Interviews",
+  "author": "Argon Studio",
+  "summary": "Tighten an answer without making the delivery sound synthetic.",
+  "tags": [
+    "talking head",
+    "pacing",
+    "jump cuts"
+  ],
+  "template": "Tighten {{subject}} to {{seconds}} seconds. Start by marking repetitions, false starts and setup phrases. Preserve intentional pauses, inhalations and uncertainty. Use one gentle crop on a genuine change of idea. Avoid rapid alternation between close and wide. Return a cut list with a reason for each deletion and flag any sentence that loses context.",
+  "subject": "a founder explaining a hard decision",
+  "check": "Listen without looking. Check that breaths sound continuous and no new statement was implied.",
+  "example": "speaking-cut",
+  "look": {
+    "ratio": "9:16",
+    "grade": "Original",
+    "camera": "Still",
+    "transition": "Cut"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "soft-unbox",
+  "title": "A tactile unboxing",
+  "category": "Product",
+  "author": "Argon Studio",
+  "summary": "Let texture and controlled light replace sales copy.",
+  "tags": [
+    "luxury",
+    "advertising",
+    "texture"
+  ],
+  "template": "Cut {{subject}} for {{platform}}. Hold on a material detail before revealing the whole object. Keep one movement in each frame. Show the package, the release, an edge in sidelight and the object in use. Use a warm neutral base and a stable white point. Keep recorded handling sounds if available. Restrict typography to the name and one verified material fact in {{language}}.",
+  "subject": "a ceramic coffee dripper",
+  "check": "Compare white surfaces side by side and remove unsupported claims.",
+  "example": "quiet-luxury",
+  "look": {
+    "ratio": "9:16",
+    "grade": "Amber glass",
+    "camera": "Slow push",
+    "transition": "Dissolve"
+  }
+}

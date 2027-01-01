@@ -1,0 +1,22 @@
+{
+  "id": "slow-and-snap",
+  "title": "Anticipate the handoff",
+  "category": "Animation",
+  "author": "Argon Studio",
+  "summary": "Give an action weight with anticipation and recovery.",
+  "tags": [
+    "drawn",
+    "character",
+    "physics"
+  ],
+  "template": "Plan hand-drawn action for {{subject}}. Establish the silhouettes and line of action. Delay the second character’s reaction by a few frames. Show a two-hand grip before weight transfers. Let knees bend and clothing follow the torso. Give contact, extreme and breakdown drawings with frame numbers. Keep the camera locked for the transfer.",
+  "subject": "two original characters passing a heavy box",
+  "check": "The object should never float between grips. Check both feet against the ground line.",
+  "example": "anim-traditional",
+  "look": {
+    "ratio": "16:9",
+    "grade": "Original",
+    "camera": "Still",
+    "transition": "Cut"
+  }
+}

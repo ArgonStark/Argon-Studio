@@ -1,0 +1,22 @@
+{
+  "id": "clay-walk",
+  "title": "A clay walk with weight",
+  "category": "Animation",
+  "author": "Argon Studio",
+  "summary": "Design a believable handmade walk cycle.",
+  "tags": [
+    "clay",
+    "stop motion",
+    "character"
+  ],
+  "template": "Design a clay animation about {{subject}}. Describe an original character from simple masses. Plan a two-second walk in contact, passing and push-off poses. Animate on twos at 24 fps. Keep each planted foot fixed in world space and compress the body slightly when weight arrives. Preserve fingerprints and consistent table lighting. Give a repeatable frame-by-frame pose plan.",
+  "subject": "a clay seedling crossing a table",
+  "check": "Onion-skin contact frames and look for sliding feet or sudden changes in volume.",
+  "example": "anim-clay",
+  "look": {
+    "ratio": "16:9",
+    "grade": "Original",
+    "camera": "Still",
+    "transition": "Cut"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "persian-why",
+  "title": "What changed between the shots?",
+  "category": "Persian hooks",
+  "author": "Argon Studio",
+  "summary": "Ask viewers to notice a framing change.",
+  "tags": [
+    "persian",
+    "filmmaking",
+    "comparison",
+    "rtl"
+  ],
+  "template": "یک ریلز فارسی برای {{subject}} بساز. با «این دو تا قاب فقط یه فرق دارن، دیدیش؟» شروع کن. دو نما رو با نور یکسان و فاصلهٔ زمانی برابر نشون بده. با یک نشانهٔ ساده تفاوت رو روشن کن. دلیل تأثیرش روی حس تصویر رو در یک جمله بگو. در پایان بپرس «تو کدوم قاب رو انتخاب می‌کنی؟». اگر دو نمای مناسب نداریم، دقیق بگو چه نمایی کم داریم.",
+  "subject": "two framings of the same cup",
+  "check": "Only the variable being taught should change between the frames.",
+  "example": "frame-fa",
+  "look": {
+    "ratio": "9:16",
+    "grade": "Original",
+    "camera": "Still",
+    "transition": "Cut"
+  }
+}

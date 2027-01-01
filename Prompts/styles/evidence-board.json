@@ -1,0 +1,22 @@
+{
+  "id": "evidence-board",
+  "title": "A claim you can check",
+  "category": "Documentary",
+  "author": "Argon Studio",
+  "summary": "Pair each factual claim with visible evidence.",
+  "tags": [
+    "research",
+    "sources",
+    "history"
+  ],
+  "template": "Turn {{subject}} into a {{seconds}}-second mini-documentary for {{audience}}. Lead with a concrete object and a question. For each sentence, name the supplied source that supports it and what the viewer should see. Keep source names legible. Separate observation from inference. Identify missing evidence instead of filling gaps with invented archive shots. End with one specific finding and an open question.",
+  "subject": "the history of a neighborhood railway",
+  "check": "Check every date, quotation and caption against its source. Mark reconstructions clearly.",
+  "example": "evidence",
+  "look": {
+    "ratio": "16:9",
+    "grade": "Archive 70",
+    "camera": "Slow push",
+    "transition": "Cut"
+  }
+}

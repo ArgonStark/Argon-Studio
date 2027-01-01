@@ -1,0 +1,22 @@
+{
+  "id": "cut-the-run",
+  "title": "Action you can follow",
+  "category": "Sports",
+  "author": "Argon Studio",
+  "summary": "Preserve direction and timing through a fast sequence.",
+  "tags": [
+    "sports",
+    "action",
+    "replay"
+  ],
+  "template": "Edit {{subject}} into a {{seconds}}-second highlight. Establish travel direction in a wide shot. Mark takeoff and landing. Keep the critical action in one continuous angle at real speed. Use a single replay from a relevant second angle and label it. Choose a reaction recorded after the event. Include a short list of shots to omit.",
+  "subject": "a skateboarder crossing a small ramp",
+  "check": "Check that the replay does not read as a second event and the landing is visible.",
+  "example": "sport",
+  "look": {
+    "ratio": "9:16",
+    "grade": "Original",
+    "camera": "Follow left",
+    "transition": "Cut"
+  }
+}

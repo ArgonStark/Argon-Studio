@@ -1,0 +1,22 @@
+{
+  "id": "hidden-door",
+  "title": "Hide the change behind an object",
+  "category": "Transitions",
+  "author": "Argon Studio",
+  "summary": "Use an actual foreground wipe to hide the edit.",
+  "tags": [
+    "wipe",
+    "camera",
+    "transition"
+  ],
+  "template": "Find a foreground object in {{subject}} that crosses the lens and covers the frame. Mark the heaviest occlusion in each take. Match the direction and velocity of the moving edge, cut inside the cover and preserve the reveal. If I do not have a matching wipe, describe a safe pickup shot and offer a straight-cut version.",
+  "subject": "walking between two different rooms",
+  "check": "Check that the object enters and leaves in the same direction and no blank frame appears.",
+  "example": "fxcut-foreground",
+  "look": {
+    "ratio": "9:16",
+    "grade": "Original",
+    "camera": "Still",
+    "transition": "Wipe"
+  }
+}

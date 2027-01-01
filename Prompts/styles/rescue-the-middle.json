@@ -1,0 +1,22 @@
+{
+  "id": "rescue-the-middle",
+  "title": "Find the weak middle",
+  "category": "Retention",
+  "author": "Argon Studio",
+  "summary": "Repair a slow section while preserving its point.",
+  "tags": [
+    "pacing",
+    "re-edit",
+    "analytics"
+  ],
+  "template": "Review {{subject}}. Mark stretches where the claim, framing and action repeat. If I supplied retention data, list its timestamps separately from visual observations. Describe the original and a tighter version. Move one proof shot earlier, trim an idle pause and retain any pause needed for understanding. Protect qualifiers and estimate the new running time.",
+  "subject": "a sixty-second making-of",
+  "check": "Check the cut for missing context. Compare both versions with the same opening.",
+  "example": "retain-dip",
+  "look": {
+    "ratio": "9:16",
+    "grade": "Original",
+    "camera": "Still",
+    "transition": "Cut"
+  }
+}

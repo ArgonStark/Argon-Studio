@@ -1,0 +1,22 @@
+{
+  "id": "screen-walkthrough",
+  "title": "A cursor-led tutorial",
+  "category": "Tutorial",
+  "author": "Argon Studio",
+  "summary": "Keep a software walkthrough readable on small screens.",
+  "tags": [
+    "demo",
+    "education",
+    "screen capture"
+  ],
+  "template": "Edit a screen tutorial about {{subject}} for {{audience}} on {{platform}}. First show the output. Trace the complete path through the UI using supplied frames. Establish the full window before a crop. Avoid moving the camera during pointer travel. Reveal each menu before naming its option. Hold the selection, then show the file. Deliver crop notes and concise captions in {{language}}.",
+  "subject": "exporting a transparent title",
+  "check": "Watch at 360 px wide. Verify every target remains visible during its click.",
+  "example": "tutorial",
+  "look": {
+    "ratio": "16:9",
+    "grade": "Original",
+    "camera": "Still",
+    "transition": "Cut"
+  }
+}

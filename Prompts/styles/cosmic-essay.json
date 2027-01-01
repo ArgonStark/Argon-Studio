@@ -1,0 +1,22 @@
+{
+  "id": "cosmic-essay",
+  "title": "One change of scale",
+  "category": "Documentary",
+  "author": "Argon Studio",
+  "summary": "Move between a human detail and a very large idea.",
+  "tags": [
+    "space",
+    "essay",
+    "cinematic"
+  ],
+  "template": "Write a {{seconds}}-second film about {{subject}}. Open with an everyday object. Expand the field of view over three shots until scale becomes the subject. Use one copper light cue to connect the cuts. Hold the widest view in silence. Return to the object with one concise line in {{language}}. List which images document reality and which would be illustrations.",
+  "subject": "the curve of Earth at the horizon",
+  "check": "Confirm the narration does not attribute an invented scene to a real mission.",
+  "example": "solar-dusk",
+  "look": {
+    "ratio": "16:9",
+    "grade": "Solar dusk",
+    "camera": "Slow push",
+    "transition": "Dissolve"
+  }
+}

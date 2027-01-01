@@ -1,0 +1,25 @@
+{
+  "id": "type-orbits",
+  "title": "A sentence in three moves",
+  "category": "Motion design",
+  "author": "Argon Studio",
+  "summary": "Use three short statements to make one idea memorable.",
+  "tags": [
+    "kinetic type",
+    "code",
+    "remotion",
+    "reel"
+  ],
+  "template": "Turn {{subject}} into three beats of 2.4, 2.8 and 2.4 seconds. Start with one observation, give a surprising consequence and end with a short question. Limit each title to seven words. Use orbital linework above the title and a progress bar below it. Pick one accent per beat. Deliver copy, duration and hex color for each panel of the Remotion Story kit.",
+  "subject": "a design system release",
+  "check": "Read each panel once at phone width before the next one enters.",
+  "example": "custom",
+  "look": {
+    "ratio": "9:16",
+    "grade": "Original",
+    "camera": "Still",
+    "transition": "Cut"
+  },
+  "mediaLicense": "MIT",
+  "mediaCredit": "Argon Studio · Original procedural animation"
+}

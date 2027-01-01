@@ -1,0 +1,22 @@
+{
+  "id": "daylight-swap",
+  "title": "A desk at two times of day",
+  "category": "Color",
+  "author": "Argon Studio",
+  "summary": "Connect two lighting moods in a locked frame.",
+  "tags": [
+    "lighting",
+    "time",
+    "match cut"
+  ],
+  "template": "Compare two moments in {{subject}}. Match the position of the desk and background first. Use a fixed crop across the cut. Keep the window exposure under control while preserving the actual daylight shift. Add a small label for the time only if it is known. Offer a direct cut and a short dissolve.",
+  "subject": "the same workspace at dawn and dusk",
+  "check": "Look for a jump in furniture edges and unnatural changes in skin tone.",
+  "example": "light-window",
+  "look": {
+    "ratio": "16:9",
+    "grade": "Original",
+    "camera": "Still",
+    "transition": "Dissolve"
+  }
+}

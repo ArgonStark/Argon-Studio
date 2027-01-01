@@ -1,0 +1,22 @@
+{
+  "id": "parallel-days",
+  "title": "Two lives, one clock",
+  "category": "Documentary",
+  "author": "Argon Studio",
+  "summary": "Combine two stories using repeated actions.",
+  "tags": [
+    "structure",
+    "parallel editing",
+    "match cut"
+  ],
+  "template": "Intercut two real strands of {{subject}}. Introduce both places and establish when each event happened. Match a hand movement, then a doorway, then the start of work. Give each strand one uninterrupted moment. Finish on a shared visual shape. Describe the tie between each pair of shots without implying simultaneity when the source times are unknown.",
+  "subject": "the morning routines of a baker and a courier",
+  "check": "Mute the cut. Can a new viewer still tell the two strands apart?",
+  "example": "parallel",
+  "look": {
+    "ratio": "16:9",
+    "grade": "Original",
+    "camera": "Still",
+    "transition": "Cut"
+  }
+}

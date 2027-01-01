@@ -1,0 +1,23 @@
+{
+  "id": "persian-workflow",
+  "title": "A practical before and after",
+  "category": "Persian hooks",
+  "author": "Argon Studio",
+  "summary": "Show one real improvement in a repeatable workflow.",
+  "tags": [
+    "persian",
+    "software",
+    "comparison",
+    "creator"
+  ],
+  "template": "برای {{subject}} یک آموزش کوتاه فارسی بده. اول بپرس «هنوز این کار رو دونه‌دونه انجام می‌دی؟» روش قبلی رو در یک نما نشون بده. بعد با ضبط واقعی صفحه مسیر کوتاه‌تر رو قدم‌به‌قدم نمایش بده. نشانهٔ کلیک فقط موقع نیاز ظاهر بشه. هر دو نتیجه رو کنار هم بذار. اگه زمان واقعی نداریم، دربارهٔ مقدار صرفه‌جویی عدد نساز. آخر ویدیو نکته رو در پنج کلمه جمع کن.",
+  "subject": "organizing project clips",
+  "check": "Verify both paths accomplish the same task. Remove unmeasured time claims.",
+  "example": "workflow-fa",
+  "look": {
+    "ratio": "9:16",
+    "grade": "Original",
+    "camera": "Still",
+    "transition": "Cut"
+  }
+}

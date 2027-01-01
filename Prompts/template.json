@@ -1,0 +1,18 @@
+{
+  "id": "sample-before-after",
+  "title": "Start with the finished result",
+  "category": "Product",
+  "author": "Your public handle",
+  "summary": "Demonstrate a change in three short shots.",
+  "tags": ["product", "comparison", "demo"],
+  "template": "Make a {{seconds}}-second demo for {{subject}} on {{platform}}. Show the result, match back to the original state, then reveal one action that caused the change. Keep framing and lighting fixed. Use my supplied footage. Name any missing shot and give a short caption in {{language}}.",
+  "subject": "folding a reusable shopping bag",
+  "check": "Compare the before and after frames. Only the product should move.",
+  "example": "product",
+  "look": {
+    "ratio": "9:16",
+    "grade": "Original",
+    "camera": "Still",
+    "transition": "Cut"
+  }
+}

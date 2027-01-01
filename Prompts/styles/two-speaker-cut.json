@@ -1,0 +1,22 @@
+{
+  "id": "two-speaker-cut",
+  "title": "Cut to the listener",
+  "category": "Interviews",
+  "author": "Argon Studio",
+  "summary": "Use genuine reactions without implying a different conversation.",
+  "tags": [
+    "podcast",
+    "dialogue",
+    "continuity"
+  ],
+  "template": "Edit {{subject}} for {{platform}} from synchronized sources. Put the question on the person asking it and cut to the listener only for a reaction that belongs to that moment. Keep overlapping speech in real time. Give each speaker a stable label in {{language}}. Keep their eye lines opposite. Suggest one place where holding the two-shot explains the disagreement better.",
+  "subject": "two guests disagreeing about a design",
+  "check": "Check synchronization and attribution against the source cameras.",
+  "example": "two-speakers",
+  "look": {
+    "ratio": "16:9",
+    "grade": "Original",
+    "camera": "Still",
+    "transition": "Cut"
+  }
+}

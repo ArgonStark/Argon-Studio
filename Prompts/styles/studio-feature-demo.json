@@ -1,0 +1,20 @@
+{
+  "id": "studio-feature-demo",
+  "title": "Six screens, one product story",
+  "category": "Product",
+  "author": "Argon Studio",
+  "summary": "Turn real screens into a product walkthrough with a clear opening and six editable steps.",
+  "template": "Create a 26-second 16:9 product video about {{subject}} for {{audience}}. Use six approved screenshots in this order. Start with the result, set up the brief, show a useful template, demonstrate the main creative step, show the voice controls and return to the final result. Hold the steps for 4, 4, 4.75, 5, 4.5 and 3.75 seconds. Keep all actual controls readable and unobstructed. Give each screen one short verb-led heading and one practical action. Use a stable frame, quiet motion on entry and a six-part progress marker. Preserve brand colors. Keep the silent edit understandable. Do not invent interface details, claims, figures or testimonials. Flag any missing recording and ask for it instead of substituting stock footage.",
+  "subject": "creating a video in Argon Studio",
+  "check": "Play it on mute and verify that the viewer can follow the task, see the actual result and identify each next action.",
+  "tags": ["walkthrough", "demo", "launch", "screens", "capture"],
+  "example": "custom",
+  "mediaCredit": "Argon Studio · Native sample windows and original typography rendered in Tools/Walkthrough.swift. Provider marks belong to their owners.",
+  "mediaLicense": "MIT",
+  "look": {
+    "ratio": "16:9",
+    "grade": "Original",
+    "camera": "Still",
+    "transition": "Cut"
+  }
+}

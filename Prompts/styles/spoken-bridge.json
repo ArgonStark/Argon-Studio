@@ -1,0 +1,22 @@
+{
+  "id": "spoken-bridge",
+  "title": "Lead with room tone",
+  "category": "Interviews",
+  "author": "Argon Studio",
+  "summary": "Move into an interview through a genuine sound cue.",
+  "tags": [
+    "j cut",
+    "voice",
+    "room tone"
+  ],
+  "template": "Use the supplied sound from {{subject}}. Find one natural ambient event just before the first complete answer. Start that sound while the previous picture is still on screen, then reveal the source. Keep the speaker’s actual words intact. Describe the overlap in milliseconds, the room-tone bed and the first subtitle timing. If the source is silent, propose a visual bridge instead.",
+  "subject": "a ceramic artist opening the kiln",
+  "check": "Compare both channels in headphones and confirm no words are cut off.",
+  "example": "j-cut",
+  "look": {
+    "ratio": "9:16",
+    "grade": "Original",
+    "camera": "Still",
+    "transition": "Cut"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "minimal-travel",
+  "title": "A place through three details",
+  "category": "Documentary",
+  "author": "Argon Studio",
+  "summary": "Show a trip without listing destinations.",
+  "tags": [
+    "travel",
+    "montage",
+    "diary"
+  ],
+  "template": "Build a {{seconds}}-second diary around {{subject}}. Introduce the place with a sign, a movement and a small local routine. Return to one detail at the end. Leave real ambience where available. Use brief first-person captions in {{language}} only for observations supported by my notes. Avoid attributing an identity or conversation to passersby.",
+  "subject": "a morning at a train station",
+  "check": "Remove one generic wide shot and see whether the place still feels specific.",
+  "example": "travel",
+  "look": {
+    "ratio": "9:16",
+    "grade": "Original",
+    "camera": "Drift",
+    "transition": "Cut"
+  }
+}

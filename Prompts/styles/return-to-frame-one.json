@@ -1,0 +1,22 @@
+{
+  "id": "return-to-frame-one",
+  "title": "Return to frame one",
+  "category": "Retention",
+  "author": "Argon Studio",
+  "summary": "Find a clean seam in a repeating action.",
+  "tags": [
+    "loop",
+    "repeat",
+    "seam"
+  ],
+  "template": "Create a loop around {{subject}}. Choose a start and end with the same object, scale and motion direction. Cut after the shared action starts. Avoid a repeated frame at the seam. For a close match, propose a short blend with enough headroom. Move speech and text away from the seam. Give start, end, overlap and final duration.",
+  "subject": "a hand rolling a green marble",
+  "check": "Play three repetitions and check motion plus any supplied audio.",
+  "example": "loop",
+  "look": {
+    "ratio": "9:16",
+    "grade": "Original",
+    "camera": "Still",
+    "transition": "Cut"
+  }
+}

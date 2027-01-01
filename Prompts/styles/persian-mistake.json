@@ -1,0 +1,23 @@
+{
+  "id": "persian-mistake",
+  "title": "Catch a Persian learner’s mistake",
+  "category": "Persian hooks",
+  "author": "Argon Studio",
+  "summary": "Teach one correction through an everyday exchange.",
+  "tags": [
+    "persian",
+    "rtl",
+    "language",
+    "hook"
+  ],
+  "template": "یک ویدیوی عمودی {{seconds}} ثانیه‌ای دربارهٔ {{subject}} برای {{audience}} بساز. بگو «تو این جمله کدوم کلمه رو عوض می‌کنی؟» یک مثال کوتاه با یک اشتباه مشخص نشون بده. دو ثانیه مکث کن. نسخهٔ درست رو با همون قاب و فقط یک تغییر نشون بده. آخرش یک مثال تازه برای تمرین بده. فارسی رو محاوره‌ای بنویس و متن انگلیسی رو در یک خط جدا بذار.",
+  "subject": "the difference between work and job",
+  "check": "Read the Persian naturally, check joining and keep English examples on a separate line.",
+  "example": "mistake-fa",
+  "look": {
+    "ratio": "9:16",
+    "grade": "Original",
+    "camera": "Still",
+    "transition": "Cut"
+  }
+}

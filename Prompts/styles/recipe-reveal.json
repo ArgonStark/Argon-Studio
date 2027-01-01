@@ -1,0 +1,23 @@
+{
+  "id": "recipe-reveal",
+  "title": "The finished object first",
+  "category": "Product",
+  "author": "Argon Studio",
+  "summary": "Lead with a visible outcome, then prove how it works.",
+  "tags": [
+    "demo",
+    "feature",
+    "handheld",
+    "match cut"
+  ],
+  "template": "Edit a {{seconds}}-second {{platform}} video about {{subject}} for {{audience}}. Use only my footage. Start with the finished result in a hand for 1.2 seconds. Match the position of the thumb into the setup. Remove repeated gestures. Leave the decisive action at normal speed. End on an unbroken view of the result and one invitation to try it. Flag missing shots. Give exact in and out points.",
+  "subject": "a foldable travel lamp",
+  "check": "A viewer should understand the benefit without the caption or sound.",
+  "example": "product",
+  "look": {
+    "ratio": "9:16",
+    "grade": "Original",
+    "camera": "Push in",
+    "transition": "Cut"
+  }
+}

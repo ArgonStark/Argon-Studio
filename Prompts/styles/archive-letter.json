@@ -1,0 +1,22 @@
+{
+  "id": "archive-letter",
+  "title": "Photographs in their own time",
+  "category": "Color",
+  "author": "Argon Studio",
+  "summary": "Create a measured archival passage.",
+  "tags": [
+    "archive",
+    "photo",
+    "history"
+  ],
+  "template": "Plan a photo sequence for {{subject}}. Work on copies. Preserve original dates and borders, keep handwritten marks readable and avoid adding damage. Use a gentle warm grade on matching material. Pan once from a signature to the detail it explains. Label any missing provenance and identify simulated movement as an editorial choice.",
+  "subject": "a family history told through letters",
+  "check": "Compare against the originals and confirm that dates, ink color and picture edges remain intelligible.",
+  "example": "archive-70",
+  "look": {
+    "ratio": "16:9",
+    "grade": "Archive 70",
+    "camera": "Slow push",
+    "transition": "Dissolve"
+  }
+}

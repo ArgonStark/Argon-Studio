@@ -1,0 +1,25 @@
+{
+  "id": "orbit-identity",
+  "title": "Orbit identity",
+  "category": "Motion design",
+  "author": "Argon Studio",
+  "summary": "Introduce a mark with one continuous 3D move.",
+  "tags": [
+    "3d",
+    "brand",
+    "blender",
+    "loop"
+  ],
+  "template": "Plan a four-second looping ident for {{subject}}. Keep a single mark facing the viewer on a glazed ceramic core. Rotate three rings at different tilts around it. Send a copper counterweight around the outer ring. Use a gentle camera arc and two narrow softboxes. Return to the starting pose on the frame just after the last exported frame. Give materials and keyframes for the Blender Orbit kit.",
+  "subject": "a new productivity app",
+  "check": "Compare the first frame to the frame after the exported range. Verify the mark stays readable at thumbnail size.",
+  "example": "custom",
+  "look": {
+    "ratio": "16:9",
+    "grade": "Original",
+    "camera": "Still",
+    "transition": "Cut"
+  },
+  "mediaLicense": "MIT",
+  "mediaCredit": "Argon Studio · Original procedural animation"
+}

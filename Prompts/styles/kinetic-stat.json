@@ -1,0 +1,22 @@
+{
+  "id": "kinetic-stat",
+  "title": "A number that holds still",
+  "category": "Motion design",
+  "author": "Argon Studio",
+  "summary": "Animate one comparison using the supplied values.",
+  "tags": [
+    "data",
+    "chart",
+    "explainer"
+  ],
+  "template": "Make a clear chart for {{subject}}. First inspect the supplied data. Preserve dates, units and uncertainty. If they are missing, list the exact fields needed. Animate comparable bars from a common zero baseline, then keep both values still for two seconds. Add source and date in readable type. Give the numeric series in display order for the Motion studio chart.",
+  "subject": "comparing energy use in two rooms",
+  "check": "Compare every displayed value with the input and verify the vertical scale.",
+  "example": "mg-chart",
+  "look": {
+    "ratio": "9:16",
+    "grade": "Original",
+    "camera": "Still",
+    "transition": "Cut"
+  }
+}

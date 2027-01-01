@@ -1,0 +1,22 @@
+{
+  "id": "satellite-match",
+  "title": "Match a circle to a different world",
+  "category": "Transitions",
+  "author": "Argon Studio",
+  "summary": "Join distant subjects with a shared silhouette.",
+  "tags": [
+    "shape match",
+    "graphic",
+    "transition"
+  ],
+  "template": "Find two shapes in {{subject}} with nearly equal curvature. Align their centers and match their screen diameter. Start the incoming shot at a similar brightness. Test a direct cut, then a short iris reveal. Let the new context appear before adding any text. Give the pair of source frames and crop centers.",
+  "subject": "a coffee cup and a circular planet",
+  "check": "Toggle the two match frames. Their shared contour should remain still.",
+  "example": "fxcut-shape",
+  "look": {
+    "ratio": "9:16",
+    "grade": "Original",
+    "camera": "Still",
+    "transition": "Iris reveal"
+  }
+}

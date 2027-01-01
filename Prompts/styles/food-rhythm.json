@@ -1,0 +1,22 @@
+{
+  "id": "food-rhythm",
+  "title": "Five textures, one recipe",
+  "category": "Tutorial",
+  "author": "Argon Studio",
+  "summary": "Use visible changes to condense a process.",
+  "tags": [
+    "food",
+    "process",
+    "b-roll"
+  ],
+  "template": "Edit {{subject}} for {{platform}} in {{seconds}} seconds. Open on the finished dish, then rewind to the ingredients with a clean match cut. Show five visible changes in texture, keeping all quantities from the source intact. Preserve real waiting times in captions even when compressing the action. Finish on the first serving and invite one substitution idea.",
+  "subject": "preparing a winter citrus salad",
+  "check": "Watch for skipped steps and quantities hidden by platform controls.",
+  "example": "process",
+  "look": {
+    "ratio": "9:16",
+    "grade": "Amber glass",
+    "camera": "Still",
+    "transition": "Cut"
+  }
+}

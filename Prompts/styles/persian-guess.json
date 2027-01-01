@@ -1,0 +1,23 @@
+{
+  "id": "persian-guess",
+  "title": "Name the missing word",
+  "category": "Persian hooks",
+  "author": "Argon Studio",
+  "summary": "Lead a bilingual fill-the-gap challenge.",
+  "tags": [
+    "persian",
+    "quiz",
+    "bilingual",
+    "rtl"
+  ],
+  "template": "برای {{subject}} یک چالش کوتاه فارسی طراحی کن. اول بگو «اگه جای من بودی، اینجا چی می‌گفتی؟» تصویر موقعیت رو قبل از جمله نشون بده. یک جای خالی و دو انتخاب کوتاه بذار. فرصت جواب دادن بده. بعد عبارت درست رو در یک گفت‌وگوی طبیعی استفاده کن. سه شات با زمان و متن دقیق هر زیرنویس بده.",
+  "subject": "ordering tea at a café",
+  "check": "The answer should match the situation. Keep the blank visible long enough for a guess.",
+  "example": "guess-fa",
+  "look": {
+    "ratio": "9:16",
+    "grade": "Original",
+    "camera": "Still",
+    "transition": "Cut"
+  }
+}

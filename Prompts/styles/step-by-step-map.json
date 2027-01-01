@@ -1,0 +1,22 @@
+{
+  "id": "step-by-step-map",
+  "title": "A route in three landmarks",
+  "category": "Motion design",
+  "author": "Argon Studio",
+  "summary": "Use stable map scale and one clear path.",
+  "tags": [
+    "map",
+    "travel",
+    "explainer"
+  ],
+  "template": "Story-map {{subject}}. Establish north, the start and the destination in the first frame. Trace a route only along verified directions. Pause at up to three landmarks and introduce one label per pause. Cut from each point to the corresponding ground-level image, then return at the same map scale. If no route is supplied, propose a clearly labeled schematic.",
+  "subject": "the walk from a station to the seafront",
+  "check": "Read landmark labels on a phone and verify route order against the provided map.",
+  "example": "mg-map",
+  "look": {
+    "ratio": "16:9",
+    "grade": "Original",
+    "camera": "Still",
+    "transition": "Cut"
+  }
+}

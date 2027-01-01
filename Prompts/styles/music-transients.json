@@ -1,0 +1,22 @@
+{
+  "id": "music-transients",
+  "title": "Cut to a supplied recording",
+  "category": "Retention",
+  "author": "Argon Studio",
+  "summary": "Choose meaningful accents from a user-provided track.",
+  "tags": [
+    "beat",
+    "authorized audio",
+    "rhythm"
+  ],
+  "template": "Edit {{subject}} to the local music file I provide. If it is missing, return the visual plan and identify where accents would help. For available markers, name the actual time of each candidate cut. Anchor the strongest accent to the biggest movement, preserve one full phrase of action and leave at least one beat uncut. Keep a silent master and a separate licensing note.",
+  "subject": "a sequence of four dance rehearsals",
+  "check": "Check the original recording’s permissions and listen for a late cut after encoding.",
+  "example": "sync",
+  "look": {
+    "ratio": "9:16",
+    "grade": "Original",
+    "camera": "Still",
+    "transition": "Cut"
+  }
+}

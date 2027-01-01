@@ -1,0 +1,22 @@
+{
+  "id": "word-by-word",
+  "title": "Emphasis on the stressed word",
+  "category": "Motion design",
+  "author": "Argon Studio",
+  "summary": "Move emphasis in step with the actual voice.",
+  "tags": [
+    "words",
+    "accessibility",
+    "transcript"
+  ],
+  "template": "Caption {{subject}} for {{platform}} in {{language}}. Use supplied word timestamps. Group words into short stable lines and emphasize only the word being spoken. Do not shift the rest of the phrase. If only sentence timing is available, identify estimates and request transcription before final timing. Include a readable static-caption option.",
+  "subject": "a spoken practice sentence",
+  "check": "Scrub through one syllable at a time and check that the text never jumps sideways.",
+  "example": "cap-words",
+  "look": {
+    "ratio": "9:16",
+    "grade": "Original",
+    "camera": "Still",
+    "transition": "Cut"
+  }
+}

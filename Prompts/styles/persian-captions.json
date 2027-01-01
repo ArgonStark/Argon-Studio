@@ -1,0 +1,23 @@
+{
+  "id": "persian-captions",
+  "title": "Readable Persian dialogue",
+  "category": "Persian hooks",
+  "author": "Argon Studio",
+  "summary": "Protect speech rhythm and right-to-left text.",
+  "tags": [
+    "persian",
+    "subtitles",
+    "accessibility",
+    "rtl"
+  ],
+  "template": "زیرنویس فارسی {{subject}} رو از روی متن و زمان‌های ورودی مرتب کن. واژه‌ها رو از وسط نشکن. جملهٔ طولانی رو سر مکث طبیعی به دو سطر تقسیم کن. اعداد و نام‌های لاتین رو کنار جملهٔ درست نگه دار. اگر دو نفر حرف می‌زنن، عوض‌شدن گوینده رو مشخص کن. زمان هر جمله رو حفظ کن و بخش‌هایی رو که برای خواندن زیادی سریع‌اند، جدا گزارش بده.",
+  "subject": "a two-person conversation",
+  "check": "Inspect punctuation, half spaces and Latin names in the render.",
+  "example": "fa-dialogue",
+  "look": {
+    "ratio": "9:16",
+    "grade": "Original",
+    "camera": "Still",
+    "transition": "Cut"
+  }
+}

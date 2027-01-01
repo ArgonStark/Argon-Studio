@@ -1,0 +1,22 @@
+{
+  "id": "cut-on-action",
+  "title": "Continue a movement across cameras",
+  "category": "Transitions",
+  "author": "Argon Studio",
+  "summary": "Select the exact action frame for an invisible cut.",
+  "tags": [
+    "continuity",
+    "match",
+    "action"
+  ],
+  "template": "Edit the two angles of {{subject}}. Mark the first shared movement and match its direction, speed and position. Cut midway through the action. Compare a direct match with a cut one frame earlier. Leave the original sound continuous only when both takes are synchronized. If no matching frames exist, ask for a neutral cutaway.",
+  "subject": "turning a handle and entering a workshop",
+  "check": "Scrub six frames on each side of the cut to catch duplicate motion or a missing hand position.",
+  "example": "fxcut-motion",
+  "look": {
+    "ratio": "9:16",
+    "grade": "Original",
+    "camera": "Still",
+    "transition": "Cut"
+  }
+}

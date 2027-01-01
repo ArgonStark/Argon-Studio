@@ -1,0 +1,22 @@
+{
+  "id": "cold-open",
+  "title": "The strongest answer first",
+  "category": "Interviews",
+  "author": "Argon Studio",
+  "summary": "Make an interview excerpt stand on its own.",
+  "tags": [
+    "podcast",
+    "dialogue",
+    "documentary"
+  ],
+  "template": "Find a self-contained answer in the transcript of {{subject}}. Open on the speaker’s most concrete sentence. Preserve the exact quote, the qualification that follows and enough of the question to establish context. Use supplied B-roll to cover one edit. Hold on the face for the last sentence. Give original timecodes and a separate list of omissions. Aim for {{seconds}} seconds.",
+  "subject": "an interview with an independent filmmaker",
+  "check": "Compare the excerpt with the full answer and confirm the meaning and attribution survived.",
+  "example": "interview",
+  "look": {
+    "ratio": "16:9",
+    "grade": "Original",
+    "camera": "Still",
+    "transition": "Cut"
+  }
+}

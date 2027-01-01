@@ -1,0 +1,22 @@
+{
+  "id": "make-it-move",
+  "title": "A paper cutout that bends",
+  "category": "Animation",
+  "author": "Argon Studio",
+  "summary": "Plan a layered paper animation with visible joints.",
+  "tags": [
+    "2d",
+    "cutout",
+    "rig"
+  ],
+  "template": "Create a short original cutout animation for {{subject}}. List separate vector parts, their overlap and pivot points. Plan a neutral pose, anticipation, movement and settling pose. Keep paper fibers attached to each part. Light the layers from the upper left and maintain the shadow direction. Specify key poses, frame numbers at 24 fps and two check frames.",
+  "subject": "a paper bird learning to fly",
+  "check": "Check overlap at the extreme poses and inspect the silhouette without surface texture.",
+  "example": "anim-cutout",
+  "look": {
+    "ratio": "16:9",
+    "grade": "Original",
+    "camera": "Still",
+    "transition": "Cut"
+  }
+}

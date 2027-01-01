@@ -1,0 +1,22 @@
+{
+  "id": "night-shift",
+  "title": "A night through reflections",
+  "category": "Documentary",
+  "author": "Argon Studio",
+  "summary": "Build a nocturnal montage from available light.",
+  "tags": [
+    "night",
+    "street",
+    "lighting"
+  ],
+  "template": "Create a {{seconds}}-second city portrait about {{subject}}. Start outside with a window reflection, enter through a motivated cut and finish in the empty street. Preserve practical lights and the darkest useful shadow detail. Keep faces neutral. Introduce a second location only after a recognizable landmark. Return a shot order, brief grade notes and any pickup shots needed.",
+  "subject": "closing time on a city street",
+  "check": "Check clipped signs and skin tone under mixed light on a second display.",
+  "example": "light-practical",
+  "look": {
+    "ratio": "16:9",
+    "grade": "Lunar silver",
+    "camera": "Drift",
+    "transition": "Dissolve"
+  }
+}

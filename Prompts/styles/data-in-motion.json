@@ -1,0 +1,25 @@
+{
+  "id": "data-in-motion",
+  "title": "Four beats of motion",
+  "category": "Motion design",
+  "author": "Argon Studio",
+  "summary": "Build a silent short from four procedural scenes.",
+  "tags": [
+    "rust",
+    "generative",
+    "graphic",
+    "vertical"
+  ],
+  "template": "Create a 14-second vertical visual essay about {{subject}}. Plan four shots lasting 3, 4, 4 and 3 seconds. Use the Motion studio scenes Kinetic balance, Ringed orbit, Tidal field and Radial identity in that order. Give each a different visual role. Connect them with two restrained dissolves and one iris reveal. Place one short caption above each action and a progress bar below. Give a shot list I can recreate without footage.",
+  "subject": "how a small action can spread",
+  "check": "Check the caption area across the full cycle of each shape. Keep the final ring clear.",
+  "example": "custom",
+  "look": {
+    "ratio": "9:16",
+    "grade": "Original",
+    "camera": "Still",
+    "transition": "Cut"
+  },
+  "mediaLicense": "MIT",
+  "mediaCredit": "Argon Studio · Original procedural animation"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "grade-a-rainy-day",
+  "title": "A blue hour with natural skin",
+  "category": "Color",
+  "author": "Argon Studio",
+  "summary": "Give wet surfaces a cool reflection and avoid blue skin.",
+  "tags": [
+    "grade",
+    "night",
+    "skin"
+  ],
+  "template": "Match the shots of {{subject}} before styling them. Identify a neutral object and a representative skin sample where available. Keep highlight detail in wet pavement. Cool the shadows slightly and keep the subject’s midtones clean. Compare the base and treated shots side by side. Flag lighting differences that a single grade cannot solve.",
+  "subject": "a rain-soaked commute",
+  "check": "Check the brightest reflection and a face in every shot. Try the look at half strength.",
+  "example": "glacial-blue",
+  "look": {
+    "ratio": "16:9",
+    "grade": "Glacial blue",
+    "camera": "Still",
+    "transition": "Dissolve"
+  }
+}

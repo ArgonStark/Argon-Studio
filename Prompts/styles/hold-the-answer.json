@@ -1,0 +1,22 @@
+{
+  "id": "hold-the-answer",
+  "title": "Give viewers a real pause",
+  "category": "Retention",
+  "author": "Argon Studio",
+  "summary": "Give a prediction challenge a fair reveal.",
+  "tags": [
+    "interactive",
+    "question",
+    "lesson"
+  ],
+  "template": "Make a {{seconds}}-second prediction short about {{subject}}. Show the evidence before a clear question in {{language}}. Offer two plausible answers of similar length. Hold long enough for an attempt. Reveal the result in one decisive shot and point to the resolving clue. Avoid hints from color, layout or focus.",
+  "subject": "which glass fills first",
+  "check": "A viewer should be able to find the clue before the reveal.",
+  "example": "interrupt-predict",
+  "look": {
+    "ratio": "9:16",
+    "grade": "Original",
+    "camera": "Still",
+    "transition": "Cut"
+  }
+}

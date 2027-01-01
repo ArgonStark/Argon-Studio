@@ -1,0 +1,23 @@
+{
+  "id": "first-frame-test",
+  "title": "Question or proof",
+  "category": "Retention",
+  "author": "Argon Studio",
+  "summary": "Make a controlled two-version opening test.",
+  "tags": [
+    "ab test",
+    "opening",
+    "hook",
+    "thumbnail"
+  ],
+  "template": "Build two versions of {{subject}} for {{platform}}. Hold crop, duration, caption placement and all content from second three onward constant. Use a concrete question in A and a visible outcome in B. Write one thumbnail title per version in {{language}}. Specify which metric and time window to compare. Avoid promising reach.",
+  "subject": "repairing a scratched lens filter",
+  "check": "Play both versions in sync. Confirm all frames after second three are identical.",
+  "example": "retain-intro",
+  "look": {
+    "ratio": "9:16",
+    "grade": "Original",
+    "camera": "Still",
+    "transition": "Cut"
+  }
+}
