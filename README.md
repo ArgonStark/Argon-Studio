@@ -16,11 +16,17 @@ In **Create → Project content**, choose **Feature demo**. Import a recording o
 2. Open **Sound studio**. Plan voice, effects or the placement of an imported music track. Adjust a cue and regenerate that line alone.
 3. Review the cut on mute and with sound. Save a version, try a second opening and export. Reuse the identity for the next episode.
 
-[Ten production workflows](Documentation/UseCases.md) · [Speech and sound](Documentation/Audio.md) · [Platform and creative references](Documentation/LibrarySources.md)
+[Ten production workflows](Documentation/UseCases.md) · [Review your footage](Documentation/UsingFootage.md) · [Speech and sound](Documentation/Audio.md) · [Platform and creative references](Documentation/LibrarySources.md)
 
 | Start with evidence | Place sound by shot |
 | --- | --- |
 | ![Feature brief](Documentation/Images/brief.jpg) | ![Voice and effects](Documentation/Images/sound.jpg) |
+
+### Turn a recording into shots
+
+Open **Create → Review frames**. Sample a recording and search for on-screen labels locally. Use the selected timestamps to set in points on a draft. You can also send just the reviewed pictures to a visual model for a storyboard or ask which shot makes the result clearest.
+
+![Review frames sampled from a product tour](Documentation/Images/frames.jpg)
 
 ## What is in the Mac app
 

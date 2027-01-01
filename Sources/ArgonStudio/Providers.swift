@@ -216,15 +216,54 @@ struct Client {
     else { throw Failure("Enter a valid model or voice ID.") }
     return value
   }
-  func chat(_ input: String) async throws -> String {
-    var body: Map = ["model": config.model, "messages": [["role": "user", "content": input]]]
+  static func verifyStills(_ pictures: [Data]) throws {
+    guard pictures.count <= 12,
+      pictures.allSatisfy({
+        $0.starts(with: [0xff, 0xd8, 0xff]) && $0.suffix(2) == Data([0xff, 0xd9])
+          && $0.count <= 1_200_000
+      }), pictures.reduce(0, { $0 + $1.count }) <= 8_000_000
+    else {
+      throw Failure("Use up to 12 reviewed JPEG samples totaling at most 8 MB.")
+    }
+  }
+  func chatBody(_ input: String, pictures: [Data]) throws -> Map {
+    try Self.verifyStills(pictures)
+    let encoded = pictures.map { $0.base64EncodedString() }
+    if provider == .google {
+      var parts: [Map] = [["text": input]]
+      for jpeg in encoded {
+        parts.append(["inlineData": ["mimeType": "image/jpeg", "data": jpeg]])
+      }
+      return ["contents": [["role": "user", "parts": parts]]]
+    }
+    var content: Any = input
+    if !encoded.isEmpty {
+      var blocks: [Map] = [["type": "text", "text": input]]
+      for jpeg in encoded {
+        if provider == .claude {
+          blocks.append([
+            "type": "image",
+            "source": ["type": "base64", "media_type": "image/jpeg", "data": jpeg],
+          ])
+        } else {
+          blocks.append([
+            "type": "image_url", "image_url": ["url": "data:image/jpeg;base64," + jpeg],
+          ])
+        }
+      }
+      content = blocks
+    }
+    return ["model": config.model, "messages": [["role": "user", "content": content]]]
+  }
+  func chat(_ input: String, pictures: [Data] = []) async throws -> String {
+    var body = try chatBody(input, pictures: pictures)
     var answer: String?
     switch provider {
     case .google:
       let result = try await json(
         request(
           "https://generativelanguage.googleapis.com/v1beta/models/\(clean(config.model)):generateContent",
-          body: ["contents": [["role": "user", "parts": [["text": input]]]]]))
+          body: body))
       let content = (result["candidates"] as? [Map])?.first?["content"] as? Map
       answer = (content?["parts"] as? [Map])?.compactMap { $0["text"] as? String }.joined()
     case .claude:

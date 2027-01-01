@@ -74,16 +74,21 @@ struct CreateView: View {
                 } label: {
                   Label("Review director request", systemImage: "text.magnifyingglass")
                 }
-                if a == .codexCLI {
+                if a == .codexCLI && s.requestFrames.items.isEmpty {
                   Toggle("Use specialist agents", isOn: $s.group)
                 } else {
-                  PriceSuggestion(
-                    provider: a,
-                    input: Storyboard.prompt(
-                      s.creativePrompt, s.p, requestFootage: s.production != .local,
-                      prior: s.reviseMode ? s.p.storyboard : nil, references: s.referenceCards))
-                  LabeledContent("Estimate $") {
-                    TextField("", value: $s.estimate, format: .number).frame(width: 91)
+                  if a != .codexCLI {
+                    if s.requestFrames.items.isEmpty {
+                      PriceSuggestion(provider: a, input: s.directorRequest)
+                    } else {
+                      Text("Include image charges in your estimate.").font(.caption)
+                        .foregroundStyle(Color.muted)
+                    }
+                    LabeledContent("Estimate $") {
+                      TextField("", value: $s.estimate, format: .number).frame(width: 91)
+                    }
+                  } else {
+                    Text("Single director for frame review.").font(.caption)
                   }
                 }
                 if !s.p.allowed.contains(a.id) {
@@ -98,7 +103,23 @@ struct CreateView: View {
             }
             Divider()
             VStack(alignment: .leading, spacing: 11) {
-              Text("Footage").kicker()
+              HStack {
+                Text("Footage").kicker()
+                Spacer()
+                Button {
+                  s.openFrames()
+                } label: {
+                  Label(
+                    s.requestFrames.items.isEmpty
+                      ? "Review frames" : "\(s.requestFrames.items.count) frames attached",
+                    systemImage: "photo.stack")
+                }.foregroundStyle(s.requestFrames.items.isEmpty ? Color.muted : Color.minty).help(
+                  "Select exact moments from a recording or compare source pictures")
+              }
+              if !s.requestFrames.items.isEmpty {
+                FrameStrip(items: s.requestFrames.items)
+                Button("Remove attachments") { s.stagedFrames = nil }
+              }
               Picker("Source", selection: $s.sourceMode) {
                 ForEach(ProductionChoice.allCases, id: \.rawValue) { option in
                   Text(option.label).tag(option.rawValue)
@@ -169,6 +190,7 @@ struct CreateView: View {
         Text(
           "Review the full storyboard prompt, including project context, source details and any previous draft. No request has been sent."
         ).foregroundStyle(Color.muted)
+        if !s.requestFrames.items.isEmpty { FrameStrip(items: s.requestFrames.items) }
         ScrollView {
           Text(s.directorRequest).font(.system(.body, design: .monospaced))
             .textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading)

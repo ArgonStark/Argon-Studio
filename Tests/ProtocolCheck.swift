@@ -34,6 +34,13 @@ import Foundation
     let mock = URL(fileURLWithPath: fm.currentDirectoryPath).appendingPathComponent(
       "Tests/AppServerFixture.py"
     ).path
+    let image = Data([255, 216, 255, 4, 255, 217])
+    let reviewed = try runner.appServer(
+      .turn, prompt: "Inspect.", pictures: [image], executable: mock)
+    precondition(reviewed.reply.hasSuffix("/Frame-1.jpg") && !fm.fileExists(atPath: reviewed.reply))
+    precondition(
+      (try? runner.appServer(.turn, team: true, pictures: [image], executable: mock)) == nil)
+    print("Isolated Codex JPEG review and cleanup OK")
     let turn = try runner.appServer(
       .turn, prompt: "Plan a narration.", bridge: options, executable: mock)
     precondition(

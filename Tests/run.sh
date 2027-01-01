@@ -19,3 +19,4 @@ python3 Tools/community.py --check --media
 zsh Tests/community.sh
 
 zsh Tests/sound.sh
+zsh Tests/frames.sh

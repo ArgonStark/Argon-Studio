@@ -114,6 +114,7 @@ struct Root: View {
         case 9: CommunityRoom(hub: s.community)
         case 10: SoundRoom()
         case 11: ContentRoom()
+        case 12: FrameRoom()
         default: Editor()
         }
       }.disabled(s.busy)
@@ -170,6 +171,7 @@ struct Root: View {
       Menu {
         Button("Projects and versions…") { s.manage() }
         Button("Project content") { s.openEpisode() }
+        Button("Review source frames") { s.openFrames() }
         Button("Next episode…") { s.freshEpisode() }
         Button("Sound studio") { s.openSound() }
         Button("Community Prompts") { s.page = 9 }
@@ -212,7 +214,9 @@ struct Root: View {
                 ][n])
           }
           .buttonStyle(
-            ActionStyle(active: s.page == n || (s.page == 9 && n == 1) || (s.page == 11 && n == 4)))
+            ActionStyle(
+              active: s.page == n || (s.page == 9 && n == 1)
+                || ([11, 12].contains(s.page) && n == 4)))
         }
       }.padding(4).background(Color.ink, in: RoundedRectangle(cornerRadius: 11))
       Spacer()

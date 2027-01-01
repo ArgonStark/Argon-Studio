@@ -8,6 +8,12 @@ Use **Create → Project content → From notes** to select a UTF-8 README, Mark
 
 For a project with several assets, choose the permitted visuals in source order. With no explicit selection, the brief uses imported visuals other than the logo. New episode briefs describe them by number, type and length. Enable **Include filenames in AI briefs** if the names are informative and safe. A general Create request outside a project brief includes media names. **Review director request** shows the full storyboard prompt, including the project directions, selected references and any draft being revised.
 
+### Optional image input
+
+[Review source frames](UsingFootage.md) to select up to 12 JPEGs, 8 MB total. Apple Vision text detection runs locally when requested. Only selected re-encoded stills are eligible for an image request. The text detected locally is excluded from the request, though visible text is readable from the image itself. A dedicated review sends its displayed prompt with source numbers, timestamps, approximate color and exposure measurements, and the chosen frames. An attachment to a storyboard instead goes with the displayed storyboard brief. No audio or original recording is attached by either action. Changing provider discards the attachment.
+
+Choose an image-capable model. Codex receives temporary local inputs through [App Server](https://developers.openai.com/codex/app-server/). A frame request uses an isolated turn with external tools and web research disabled. Direct API routes use image content blocks for [OpenRouter](https://openrouter.ai/docs/guides/overview/multimodal/image-understanding), [OpenAI](https://developers.openai.com/api/docs/guides/images-vision/), [Anthropic](https://platform.claude.com/docs/en/build-with-claude/vision), [Google AI](https://ai.google.dev/api/generate-content), and a compatible custom HTTPS chat endpoint. Actual provider fees and model limits vary. Include image input in your estimate.
+
 ## Pick a route
 
 | Service | Supported use in the Mac client | Setup and scope |

@@ -2,6 +2,7 @@
 """Local stdio protocol fixture. No account or network access required."""
 import json
 import sys
+from pathlib import Path
 
 
 def send(message):
@@ -54,6 +55,17 @@ if "dynamicTools" not in params:
     sys.exit(0)
 
 assert params["isolatedDynamicTools"] and params["environments"] == []
+if not params["dynamicTools"]:
+    start = expect("turn/start")
+    text, jpeg = start["params"]["input"]
+    assert text == {"type":"text","text":"Inspect."}
+    local = Path(jpeg["path"])
+    assert jpeg["type"] == "localImage" and local.parent == Path(params["cwd"])
+    assert local.name == "Frame-1.jpg" and local.read_bytes() == bytes([255,216,255,4,255,217])
+    reply(start, {})
+    send({"method":"item/completed","params":{"item":{"type":"agentMessage","text":str(local)}}})
+    send({"method":"turn/completed","params":{"turn":{"status":"completed"}}})
+    sys.exit(0)
 assert params["dynamicTools"][0]["name"] == "stage_production_request"
 reply(expect("turn/start"), {})
 send({"method": "item/commandExecution/requestApproval", "id": 705, "params": {}})

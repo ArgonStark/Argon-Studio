@@ -6,6 +6,12 @@ import UniformTypeIdentifiers
   lazy var community = CommunityHub(test: test)
   @Published var page = 0
   @Published var episodeForm = ContentBrief()
+  @Published var sourceSamples = [FrameSample]()
+  @Published var sampleQuestion = ""
+  @Published var sampleNotes = ""
+  @Published var study = SampleStudy.demo
+  @Published var stagedFrames: Provider?
+  @Published var sampleID: UUID?
   @Published var voiceOptions = VoiceOptions()
   @Published var voiceDirectory = [VoiceCatalogItem]()
   @Published var systemVoices = [SystemVoice]()
@@ -47,7 +53,9 @@ import UniformTypeIdentifiers
   @Published var savedOnly = false
   @Published var library = [Resource]()
   @Published var creativePrompt = ""
-  @Published var creativeModel = "On device"
+  @Published var creativeModel = "On device" {
+    didSet { if oldValue != creativeModel { stagedFrames = nil } }
+  }
   @Published var sourceMode = 0
   @Published var reviseMode = false
   @Published var stockPolicy = StockPolicy.attribution
@@ -84,6 +92,15 @@ import UniformTypeIdentifiers
   @Published var p = Project.demo() {
     didSet {
       guard oldValue != p else { return }
+      if oldValue.media != p.media || oldValue.episode?.sources != p.episode?.sources {
+        let before = Dictionary(
+          oldValue.media.map { ($0.id, $0.path) }, uniquingKeysWith: { a, _ in a })
+        let after = Dictionary(p.media.map { ($0.id, $0.path) }, uniquingKeysWith: { a, _ in a })
+        sourceSamples.removeAll {
+          before[$0.source] == nil || before[$0.source] != after[$0.source]
+        }
+        stagedFrames = nil
+      }
       if !restoring
         && (oldValue.soundDraft != p.soundDraft || oldValue.cues != p.cues
           || oldValue.layers != p.layers || oldValue.clips != p.clips
@@ -397,6 +414,7 @@ import UniformTypeIdentifiers
     }
     invalidate()
     proposals = []
+    clearFrames()
     languageSelection = nil
     stagedID = nil
     liveAudio = false

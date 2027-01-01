@@ -93,6 +93,23 @@ final class MockHTTP: URLProtocol {
         case .file(let data, _): precondition(String(decoding: data, as: UTF8.self) == "bytes")
         }
       }
+      if a.tasks.contains("Write") {
+        let image = Data([255, 216, 255, 7, 255, 217])
+        let payload = try c.chatBody("Test", pictures: [image, image])
+        let data = try JSONSerialization.data(
+          withJSONObject: payload, options: .withoutEscapingSlashes)
+        let json = String(decoding: data, as: UTF8.self)
+        let element = a == .google ? "inlineData" : a == .claude ? "media_type" : "image_url"
+        precondition(
+          json.contains(element)
+            && json.components(separatedBy: image.base64EncodedString()).count == 3)
+        precondition((try? c.chatBody("bad", pictures: [Data()])) == nil)
+        precondition(
+          (try? c.chatBody("large", pictures: Array(repeating: image, count: 13))) == nil)
+        let reply = try await c.chat("review", pictures: [image])
+        precondition(reply == "test")
+        print("Reviewed frame request OK", a.id)
+      }
       if let selected = VoiceService(a), a != .open {
         var opts = VoiceOptions()
         opts.service = selected

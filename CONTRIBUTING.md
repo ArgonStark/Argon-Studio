@@ -54,6 +54,7 @@ Use `zsh Tools/Perf/run.sh` for the local timing comparison. It checks specific 
 - `zsh Tests/community.sh --live` fetches the public prompt catalog and sample files.
 - `zsh Tests/protocol.sh --cli` checks a local Codex installation, account protocol and empty ephemeral threads. `--live-demo` sends a short sample storyboard prompt using your signed-in account and may consume account capacity.
 - `zsh Tests/sound.sh --mac-voice` synthesizes a sample locally. `--directory` reads the public OpenRouter speech catalog.
+- `zsh Tests/frames.sh --ocr` checks text recognition locally. `--live` sends three public Argon Studio demonstration frames to an isolated Codex turn using the signed-in account.
 - `zsh Tests/live-film.sh --live` uses a connected account and public footage services. Review the source, usage and output before running. Keep downloaded material outside the repository.
 
 ### Rebuild examples

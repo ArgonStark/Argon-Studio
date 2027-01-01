@@ -100,7 +100,7 @@ import SwiftUI
       else { throw Failure("Missing creative library") }
       let dir = URL(fileURLWithPath: CommandLine.arguments.last!)
       studio.checkFolder = dir
-      for i in 0...22 {
+      for i in 0...23 {
         if i == 6 {
           studio.setBoard(
             Storyboard.local("یک ریلز ۱۵ ثانیه‌ای فارسی از غروب با رنگ گرم بساز", project: studio.p))
@@ -130,6 +130,32 @@ import SwiftUI
           studio.soundModel = "Codex"
           guard studio.cueList.count == 7 else { throw Failure("Sound draft incomplete.") }
           print("Project use cases, sound cues and screen framing OK")
+        } else if i == 23 {
+          let tour = resources.appendingPathComponent("Prompts/media/studio-feature-demo.mp4")
+          let media = try Runner().probe(tour)
+          studio.p.media.append(media)
+          studio.openFrames()
+          studio.makeSamples(media, from: 1, to: 24, count: 8, recognize: false)
+          while studio.busy { try await Task.sleep(nanoseconds: 50_000_000) }
+          guard studio.sourceSamples.count == 8 else {
+            throw Failure("Sampling failed · " + (studio.error ?? "no samples"))
+          }
+          for n in [1, 3, 5] { studio.toggleFrame(studio.sourceSamples[n].id) }
+          studio.sampleID = studio.sourceSamples[3].id
+          studio.creativeModel = "Codex"
+          guard studio.requestFrames.items.isEmpty && studio.reviewedFrames.items.count == 3 else {
+            throw Failure("Unexpected automatic upload")
+          }
+          studio.attachSamples()
+          precondition(
+            studio.directorRequest.contains("Image 2 = source 1")
+              && studio.requestFrames.pictures.count == 3)
+          studio.creativeModel = "OpenRouter"
+          precondition(studio.requestFrames.pictures.isEmpty)
+          studio.openFrames()
+          studio.creativeModel = "Codex"
+          studio.sampleQuestion = "Which frame makes the result clear first?"
+          print("Explicit attachments, sample scoping and visual review OK")
         } else if i >= 18 {
           studio.page = 9
           studio.community.load()

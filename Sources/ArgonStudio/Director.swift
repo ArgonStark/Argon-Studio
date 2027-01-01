@@ -48,7 +48,7 @@ extension Studio {
     Storyboard.prompt(
       creativePrompt.trimmingCharacters(in: .whitespacesAndNewlines), p,
       requestFootage: production != .local, prior: reviseMode ? p.storyboard : nil,
-      references: referenceCards)
+      references: referenceCards) + requestFrames.storyboardGuide
   }
   func direct() {
     guard !busy else { return }
@@ -61,7 +61,12 @@ extension Studio {
     let mode = production
     let project = p
     let permission = stockPolicy
-    let team = group
+    let frames = requestFrames
+    let team = group && frames.items.isEmpty
+    do { try Client.verifyStills(frames.pictures) } catch {
+      self.error = error.localizedDescription
+      return
+    }
     let previous = reviseMode ? project.storyboard : nil
     if let a = model {
       guard keys.contains(a.id), p.allowed.contains(a.id) else {
@@ -86,7 +91,10 @@ extension Studio {
           project.episode != nil && project.episode?.includeFilenames != true
           ? "numbered media types and lengths" : "media names and lengths"
         notes.append(
-          "Send prompt, brand direction, selected style notes, \(media)\(previous != nil ? " and previous draft":"") to \(a.id). No media files are sent."
+          "Send prompt, brand direction, selected style notes, \(media)\(previous != nil ? " and previous draft":"") to \(a.id). "
+            + (frames.items.isEmpty
+              ? "No media files are sent."
+              : "Send \(frames.items.count) selected JPEGs and timestamps. Check for private information inside each picture. Only use a model with image input. No video or audio files are sent.")
         )
         notes.append(
           a == .codexCLI
@@ -120,6 +128,7 @@ extension Studio {
       p.charges[a.id, default: 0] += charge
     }
     let config = model.map { self.config($0) }
+    stagedFrames = nil
     startJob("Planning the shots") { runner in
       let board: Storyboard
       if let model, let config {
@@ -127,13 +136,15 @@ extension Studio {
         if model == .codexCLI {
           reply = try await Task.detached {
             try runner.appServer(
-              .turn, prompt: input, model: config.model, team: team, research: false
+              .turn, prompt: input, model: config.model, team: team, research: false,
+              pictures: frames.pictures
             ) { msg in
               Task { @MainActor in self.log(msg) }
             }.reply
           }.value
         } else {
-          reply = try await Client(provider: model, config: config, key: key).chat(input)
+          reply = try await Client(provider: model, config: config, key: key).chat(
+            input, pictures: frames.pictures)
         }
         try Task.checkCancellation()
         self.history.add(project.name + " · Director · " + model.id, text, reply)

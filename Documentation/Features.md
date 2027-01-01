@@ -55,10 +55,10 @@ The main application is the native Mac editor. Read each row for the actual scop
 | 33 | Moodboard Builder | Local | Save library favorites and use reference images and brand colors alongside the project. The board is a collection. |
 | 34 | Style Mixer | Local | Combine saved directions in a prompt and blend grading treatments on a shot. |
 | 35 | Style Comparison | Local | Render and compare two grade treatments of the selected clip. |
-| 36 | Reference Analyzer | Partial | Inspect a local source for cuts, pacing, palette, lighting, contrast, composition and sound levels. Narrative and animation interpretation require review. |
+| 36 | Reference Analyzer | Connected | Measure cuts, pacing, color and sound locally. Ask a visual model to explain story, animation and treatment from selected frames. Check motion in playback. |
 | 37 | Creative Recommendation Engine | Local | Use the project brief to rank related library entries or ask a director to recommend a direction. |
 | 38 | Visual Experimentation Lab | Local | Test alternative grades, hooks, title and framing approaches on copies of the current cut. |
-| 39 | Creative Consistency Checker | Partial | Check sampled color and light changes, compare cast notes and ask for a continuity review. Character identity is not tracked between frames. |
+| 39 | Creative Consistency Checker | Connected | Compare measured light and color changes across selected frames. Use Continuity to flag differences in original character design, props, lighting and visual direction. No biometric identity matching. |
 | 40 | Audience Targeting | Local | Save audience and destination in a brand kit and use them in episode prompts. |
 | 41 | Emotional Direction | Local | Describe mood and tone in the brief or project direction. Use these notes to choose a look and sound. |
 | 42 | Platform Simulator | Local | Preview interface-safe framing guides. Verify the actual published layout in each destination. |
@@ -146,7 +146,7 @@ The main application is the native Mac editor. Read each row for the actual scop
 | 99 | Pattern Interrupt Library | Local | Browse 18 pattern interrupt studies with sample timing and three-beat examples. |
 | 100 | CTA Generator | Local | Generate or edit a closing invitation for each version of a campaign. |
 | 101 | Seamless Loop Creator | Local | Produce a looped version with picture and audio blending. Check the seam on the target player. |
-| 102 | Competitor Content Analyzer | Partial | Analyze imported, permitted reference files and run public research. No account scraping or privileged competitor analytics. |
+| 102 | Competitor Content Analyzer | Connected | Compare permitted reference edits, study visible patterns and propose opening experiments. Pair these observations with public research. No account scraping or private analytics. |
 | 103 | A/B Variant Generator | Local | Produce separate versions with opening graphics, closing lines, titles, covers and destination settings. |
 | 104 | Trend Research History | Local | Preserve dated song observations, source links, shortlists and research conversations. Import or export metadata. |
 | 105 | Performance Analytics | Local | Add observations manually or import CSV. Compare view-weighted watch time and share rate. Results are descriptive. |
